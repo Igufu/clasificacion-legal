@@ -9,13 +9,15 @@
     AttrObject / DeonticObject), plus a detail row per span. Rows whose
     cells exist in Excel but didn't land literally in the text are listed
     separately with the reason;
-  - the full document text from Capítulo III onward with every span
-    highlighted inline, each with a chip pointing back to its statement.
-
-Everything is one HTML page -- no mode toggle. There is only one version.
+  - the full document text with every span highlighted inline. Two
+    optional overlays, togglable in the filter bar:
+      * "Gold" (triples.ann)         — colored underline, chip with Stmt no.
+      * "Predictions" (if available) — dashed-outline box, same role color.
+    Overlapping spans from different sources are shown independently.
 """
 from __future__ import annotations
 
+import argparse
 import html
 import json
 import re
@@ -31,6 +33,9 @@ from paths import (  # noqa: E402
     TRIPLES_TXT_PATH,
     TRIPLES_VIZ_HTML_PATH,
 )
+
+REPO_DIR = Path(__file__).resolve().parent.parent
+DEFAULT_PRED_ANN = REPO_DIR / "token_classifier" / "predictions" / "predictions_literal_only.ann"
 
 TLINE = re.compile(r"^(T\d+)\t(\S+) (\d+) (\d+)\t(.*)$")
 RLINE = re.compile(r"^(R\d+)\t(\S+) Arg1:(T\d+) Arg2:(T\d+)$")
@@ -327,19 +332,27 @@ def slice_from_chapter_iii(text):
     return text[idx:], idx
 
 
-def render_annotated_text(text, terms, offset, tid_to_stmt, tid_to_tier):
-    """Overlay every span onto the raw text, nesting with the split-and-reopen
-    technique so overlapping spans produce valid HTML. Each inline span
-    carries its role (so the role filter can hide it) and its match tier
-    (verbatim = solid underline; fuzzy = dashed underline + ~ marker)."""
-    unique = {}
-    for t in terms.values():
-        if t["start"] < offset or t["end"] > offset + len(text):
-            continue
-        key = (t["type"], t["start"], t["end"])
-        unique.setdefault(key, {"type": t["type"], "start": t["start"],
-                                "end": t["end"], "tids": []})["tids"].append(t["id"])
-    spans = list(unique.values())
+def render_annotated_text(text, gold_terms, pred_terms, offset, tid_to_stmt, tid_to_tier):
+    """Overlay every gold + prediction span onto the raw text. Overlapping
+    spans use the split-and-reopen technique so the HTML stays valid.
+    Each inline span carries:
+      - its role (so the role filter can hide it)
+      - its match tier (verbatim/fuzzy — only for gold)
+      - its source ("gold" or "pred")."""
+    # Group identical (type, start, end) across sources so each physical span
+    # is one wrapper regardless of how many T ids point at it.
+    def collect(terms, source):
+        unique = {}
+        for t in terms.values():
+            if t["start"] < offset or t["end"] > offset + len(text):
+                continue
+            key = (source, t["type"], t["start"], t["end"])
+            unique.setdefault(key, {"source": source, "type": t["type"],
+                                     "start": t["start"], "end": t["end"],
+                                     "tids": []})["tids"].append(t["id"])
+        return list(unique.values())
+
+    spans = collect(gold_terms, "gold") + collect(pred_terms, "pred")
 
     boundaries = []
     for s in spans:
@@ -352,6 +365,8 @@ def render_annotated_text(text, terms, offset, tid_to_stmt, tid_to_tier):
     ))
 
     def _stmt_label(s):
+        if s["source"] != "gold":
+            return ""
         stmt_nos = sorted({tid_to_stmt.get(tid) for tid in s["tids"] if tid in tid_to_stmt})
         stmt_nos = [n for n in stmt_nos if n is not None]
         return "St. " + ",".join(str(n) for n in stmt_nos) if stmt_nos else ""
@@ -360,7 +375,9 @@ def render_annotated_text(text, terms, offset, tid_to_stmt, tid_to_tier):
                      "DirectObject": "object"}
 
     def _span_tier(s):
-        """verbatim beats fuzzy if a single physical span was tagged twice."""
+        """Gold spans carry a tier; predictions don't — mark them 'pred'."""
+        if s["source"] != "gold":
+            return "pred"
         tiers = {tid_to_tier.get(tid) for tid in s["tids"]}
         tiers.discard(None)
         if "verbatim" in tiers:
@@ -372,15 +389,23 @@ def render_annotated_text(text, terms, offset, tid_to_stmt, tid_to_tier):
     def open_tag(s):
         tids = ",".join(s["tids"])
         tier = _span_tier(s)
-        title = f'{tids} · {s["type"]} · {tier} · {_stmt_label(s)}'
         role_key = label_to_role.get(s["type"], "")
-        return (f'<span class="ann ann-{role_key} ann-tier-{tier}" '
+        if s["source"] == "pred":
+            title = f'PRED · {tids} · {s["type"]}'
+            return (f'<span class="ann ann-{role_key} ann-source-pred" '
+                    f'style="--role-color:{role_color(s["type"])}"'
+                    f' title="{html.escape(title)}">')
+        title = f'{tids} · {s["type"]} · {tier} · {_stmt_label(s)}'
+        return (f'<span class="ann ann-{role_key} ann-source-gold ann-tier-{tier}" '
                 f'style="background:{role_color(s["type"])}"'
                 f' title="{html.escape(title)}">')
 
     def close_tag(s, final):
         if not final:
             return "</span>"
+        if s["source"] == "pred":
+            marker = '<sup class="pred-marker" title="model prediction">P</sup>'
+            return f'{marker}</span>'
         chip = _stmt_label(s)
         marker = '<sup class="fuzzy-marker" title="fuzzy match (case/accent-folded)">~</sup>' \
             if _span_tier(s) == "fuzzy" else ""
@@ -511,10 +536,13 @@ HTML_SHELL = """<!doctype html>
 
   /* --- Annotated-text view --- */
   .passage {{ line-height: 2.3; font-size: 15px; white-space: pre-wrap; }}
-  .passage .ann {{ padding: 1px 3px; border-radius: 3px;
-                    box-shadow: inset 0 -2px 0 rgba(0,0,0,.08);
-                    cursor: help; }}
-  .passage .ann .ann {{ box-shadow: inset 0 -4px 0 rgba(0,0,0,.08); }}
+  .passage .ann {{ padding: 1px 3px; border-radius: 3px; cursor: help; }}
+  .passage .ann.ann-source-gold {{
+    box-shadow: inset 0 -2px 0 rgba(0,0,0,.08);
+  }}
+  .passage .ann-source-gold .ann-source-gold {{
+    box-shadow: inset 0 -4px 0 rgba(0,0,0,.08);
+  }}
   .passage .ann sup.eid {{ font-family: ui-monospace, monospace;
                             font-size: 9px; margin-left: 2px;
                             color: #333; opacity: .75;
@@ -522,14 +550,23 @@ HTML_SHELL = """<!doctype html>
                             padding: 0 2px; border-radius: 2px;
                             vertical-align: super; }}
   .passage .ann.hidden-role,
-  .passage .ann.hidden-tier {{ background: transparent !important;
-                                box-shadow: none; cursor: text; }}
-  .passage .ann.hidden-role sup, .passage .ann.hidden-tier sup {{ display: none; }}
-  /* Verbatim: solid underline (default inherited look). */
-  .passage .ann-tier-verbatim {{ box-shadow: inset 0 -2px 0 rgba(30, 80, 30, .55); }}
-  .passage .ann .ann-tier-verbatim {{ box-shadow: inset 0 -4px 0 rgba(30, 80, 30, .55); }}
-  /* Fuzzy: dashed underline + small ~ marker so a reviewer can skim for them. */
-  .passage .ann-tier-fuzzy {{
+  .passage .ann.hidden-tier,
+  .passage .ann.hidden-source {{ background: transparent !important;
+                                  box-shadow: none; cursor: text;
+                                  border: none !important;
+                                  background-image: none !important; }}
+  .passage .ann.hidden-role sup,
+  .passage .ann.hidden-tier sup,
+  .passage .ann.hidden-source sup {{ display: none; }}
+  /* Gold / verbatim: solid underline (default inherited look). */
+  .passage .ann-source-gold.ann-tier-verbatim {{
+    box-shadow: inset 0 -2px 0 rgba(30, 80, 30, .55);
+  }}
+  .passage .ann-source-gold .ann-source-gold.ann-tier-verbatim {{
+    box-shadow: inset 0 -4px 0 rgba(30, 80, 30, .55);
+  }}
+  /* Gold / fuzzy: dashed underline + small ~ marker. */
+  .passage .ann-source-gold.ann-tier-fuzzy {{
     box-shadow: inset 0 -2px 0 rgba(140, 100, 20, .9);
     background-image: linear-gradient(90deg,
         rgba(140,100,20,.9) 50%, transparent 50%);
@@ -537,12 +574,25 @@ HTML_SHELL = """<!doctype html>
     background-size: 6px 2px;
     background-position: 0 100%;
   }}
+  /* Predictions: dashed outlined box in the role color, no fill. */
+  .passage .ann-source-pred {{
+    background: transparent;
+    border: 1.5px dashed var(--role-color, #777);
+    padding: 0 2px;
+    margin: 0 1px;
+  }}
   .passage .fuzzy-marker {{ font-family: ui-monospace, monospace;
                              font-size: 10px; color: #8a5a10;
                              background: rgba(255,255,255,.7);
                              padding: 0 2px; margin-left: 2px;
                              border-radius: 2px; border: 1px solid rgba(140,100,20,.4);
                              vertical-align: super; }}
+  .passage .pred-marker {{ font-family: ui-monospace, monospace;
+                            font-size: 9px; color: #333;
+                            background: #fff; padding: 0 3px;
+                            margin-left: 2px; border-radius: 2px;
+                            border: 1px solid #999;
+                            vertical-align: super; font-weight: 600; }}
 
   .filter-bar {{ margin: .5rem 0 1rem; display: flex; gap: .75rem 1rem;
                   flex-wrap: wrap; align-items: center;
@@ -553,6 +603,8 @@ HTML_SHELL = """<!doctype html>
   .filter-bar .filter-group {{ display: inline-flex; gap: .75rem;
                                  align-items: center; }}
   .filter-bar .sep {{ color: #ccc; }}
+  .pred-missing {{ color: #a06060; font-style: italic; font-size: 13px;
+                    margin-left: .5rem; }}
 </style></head><body>
 <h1>Triples — DTO-31_24</h1>
 <p class="muted">Each Excel row looked up literally in its statement's text.
@@ -595,40 +647,58 @@ no match = bracketed/implicit cell, or value not present in the statement at all
 <div id="rows">{cards}</div>
 
 <h2>Full text with inline spans</h2>
-<p class="muted">From {chapter_marker} onwards; the earlier chapters are prelude and carry no tags.</p>
+<p class="muted">From {chapter_marker} onwards; the earlier chapters are prelude and carry no gold tags.</p>
+<div class="filter-bar">
+  <strong>Overlay:</strong>
+  <div class="filter-group">
+    <label><input type="checkbox" class="source-toggle" data-source="gold" checked>
+      Gold <span class="muted small">(colored underline · {n_gold} spans)</span></label>
+    <label><input type="checkbox" class="source-toggle" data-source="pred" {pred_checked}>
+      Predictions <span class="muted small">(dashed outline · {n_pred_label})</span></label>
+  </div>
+  {pred_missing_note}
+</div>
 <div class="passage">{passage}</div>
 
 <script>
 (function () {{
-  var ROLES = ["attribute", "deontic", "object"];
-  var TIERS = ["verbatim", "fuzzy", "non_literal"];
-  var roleBoxes = {{}}, tierBoxes = {{}};
+  var ROLES   = ["attribute", "deontic", "object"];
+  var TIERS   = ["verbatim", "fuzzy", "non_literal"];
+  var SOURCES = ["gold", "pred"];
+  var roleBoxes = {{}}, tierBoxes = {{}}, sourceBoxes = {{}};
   ROLES.forEach(function (r) {{
     roleBoxes[r] = document.querySelector('input.role-toggle[data-role="' + r + '"]');
   }});
   TIERS.forEach(function (t) {{
     tierBoxes[t] = document.querySelector('input.tier-toggle[data-tier="' + t + '"]');
   }});
+  SOURCES.forEach(function (s) {{
+    sourceBoxes[s] = document.querySelector('input.source-toggle[data-source="' + s + '"]');
+  }});
   var hideEmpty = document.getElementById("hide-empty");
 
   function apply() {{
-    var roleOn = {{}}, tierOn = {{}};
-    ROLES.forEach(function (r) {{ roleOn[r] = roleBoxes[r].checked; }});
-    TIERS.forEach(function (t) {{ tierOn[t] = tierBoxes[t].checked; }});
+    var roleOn = {{}}, tierOn = {{}}, sourceOn = {{}};
+    ROLES.forEach(function (r)   {{ roleOn[r]   = roleBoxes[r].checked; }});
+    TIERS.forEach(function (t)   {{ tierOn[t]   = tierBoxes[t].checked; }});
+    SOURCES.forEach(function (s) {{ sourceOn[s] = sourceBoxes[s] ? sourceBoxes[s].checked : false; }});
 
-    // Hide role-specific inline annotations in the passage.
+    // Role filter (passage).
     ROLES.forEach(function (r) {{
       document.querySelectorAll('.passage .ann-' + r).forEach(function (el) {{
         el.classList.toggle('hidden-role', !roleOn[r]);
       }});
     }});
-
-    // Tier filter applies to the passage too (verbatim / fuzzy). The
-    // "no match" tier is only ever a row-card state (no inline span to
-    // hide), so it's skipped here.
+    // Tier filter (only applies to gold spans — predictions don't have a tier).
     ["verbatim", "fuzzy"].forEach(function (t) {{
       document.querySelectorAll('.passage .ann-tier-' + t).forEach(function (el) {{
         el.classList.toggle('hidden-tier', !tierOn[t]);
+      }});
+    }});
+    // Source filter (gold / pred).
+    SOURCES.forEach(function (s) {{
+      document.querySelectorAll('.passage .ann-source-' + s).forEach(function (el) {{
+        el.classList.toggle('hidden-source', !sourceOn[s]);
       }});
     }});
 
@@ -646,7 +716,9 @@ no match = bracketed/implicit cell, or value not present in the statement at all
     }});
   }}
 
-  Object.values(roleBoxes).concat(Object.values(tierBoxes))
+  Object.values(roleBoxes)
+    .concat(Object.values(tierBoxes))
+    .concat(Object.values(sourceBoxes).filter(Boolean))
     .concat([hideEmpty])
     .forEach(function (b) {{ b.addEventListener("change", apply); }});
   apply();
@@ -690,11 +762,37 @@ def _literacy_card(role_info):
 
 
 def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--predictions", type=str, default=None,
+                    help=f"Path to a predictions .ann file. If omitted, "
+                         f"auto-detects {DEFAULT_PRED_ANN}.")
+    args = ap.parse_args()
+
     terms, _ = parse_ann(TRIPLES_ANN_PATH)
     with open(TRIPLES_JSONL_PATH, encoding="utf-8") as f:
         rows = [json.loads(line) for line in f]
     with open(LITERACY_JSON_PATH, encoding="utf-8") as f:
         literacy = json.load(f)
+
+    pred_path = Path(args.predictions) if args.predictions else DEFAULT_PRED_ANN
+    if pred_path.exists():
+        pred_terms, _ = parse_ann(pred_path)
+        n_pred = len(pred_terms)
+        pred_missing_note = ""
+        pred_checked = "checked"
+        n_pred_label = f"{n_pred} spans"
+        print(f"Loaded {n_pred} prediction spans from {pred_path}")
+    else:
+        pred_terms = {}
+        n_pred = 0
+        pred_missing_note = (
+            f'<span class="pred-missing">no predictions found at '
+            f'<code>{html.escape(str(pred_path))}</code> — run '
+            f'<code>token_classifier/predict.py --format brat</code> first</span>'
+        )
+        pred_checked = ""
+        n_pred_label = "none loaded"
+        print(f"No predictions .ann at {pred_path}; viz will offer a disabled toggle.")
 
     tid_to_stmt, tid_to_tier = {}, {}
     for row in rows:
@@ -712,7 +810,8 @@ def main():
 
     rows_visible = [r for r in rows if r["status"] != "all_cells_empty"]
     cards = "".join(render_row_card(r, terms) for r in rows_visible)
-    passage = render_annotated_text(text, terms, offset, tid_to_stmt, tid_to_tier)
+    passage = render_annotated_text(text, terms, pred_terms, offset,
+                                     tid_to_stmt, tid_to_tier)
 
     legend = " ".join(
         f'<span class="chip" style="background:{c}">{label}</span>'
@@ -722,6 +821,10 @@ def main():
         _literacy_card(literacy["roles"][role])
         for role in ("attribute", "deontic", "object")
     )
+
+    # Count visible gold spans in the sliced passage (what's actually overlaid).
+    n_gold = sum(1 for t in terms.values()
+                 if offset <= t["start"] and t["end"] <= offset + len(text))
 
     TRIPLES_VIZ_HTML_PATH.parent.mkdir(parents=True, exist_ok=True)
     TRIPLES_VIZ_HTML_PATH.write_text(
@@ -733,6 +836,10 @@ def main():
             n_rows_shown=len(rows_visible),
             n_rows_total=len(rows),
             chapter_marker=CHAPTER_MARKER,
+            n_gold=n_gold,
+            n_pred_label=n_pred_label,
+            pred_checked=pred_checked,
+            pred_missing_note=pred_missing_note,
         ),
         encoding="utf-8",
     )

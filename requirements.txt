@@ -1,10 +1,12 @@
-pandas
 openpyxl
-google-genai
 pdfplumber
-tabulate
-pydantic
+
+# token_classifier
 transformers
 datasets
 torch
-dotenv
+accelerate
+spacy
+# plus: python -m spacy download es_core_news_sm
+# (span-level metrics are implemented inline in token_classifier/_metrics.py
+#  so there is no `seqeval` dependency.)
