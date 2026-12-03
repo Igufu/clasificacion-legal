@@ -5,7 +5,7 @@ Layout:
     inputs/              raw sources (xml, pdf, xlsx)
     statements/
       scripts/           this file + .py modules
-      data/              document.txt, statements.json, triples.*, filtered.*
+      data/              document.txt, statements.json, ig_components.*, filtered.*
       reports/           csv/json/md
     visualization/       viz output
 """
@@ -32,10 +32,15 @@ RAW_XML_PATH = INPUTS_DIR / "leychile_raw.xml"
 DOC_TXT_PATH         = DATA_DIR / "document.txt"
 STATEMENTS_JSON_PATH = DATA_DIR / "statements.json"
 
-# triples (build_triples.py outputs)
-TRIPLES_ANN_PATH   = DATA_DIR / "triples.ann"
-TRIPLES_TXT_PATH   = DATA_DIR / "triples.txt"
-TRIPLES_JSONL_PATH = DATA_DIR / "triples.jsonl"
+# IG components (build_triples.py outputs): one standoff file for all roles
+IG_ANN_PATH   = DATA_DIR / "ig_components.ann"
+IG_TXT_PATH   = DATA_DIR / "ig_components.txt"
+IG_JSONL_PATH = DATA_DIR / "ig_components.jsonl"
+# Where ig_components.txt starts inside document.txt (offset shift)
+IG_OFFSET_JSON_PATH = DATA_DIR / "ig_components_offset.json"
+# Same T lines (same ids), no R lines: spans only, for NER
+IG_SPANS_ANN_PATH = DATA_DIR / "ig_components_spans.ann"
+IG_SPANS_TXT_PATH = DATA_DIR / "ig_components_spans.txt"
 JOIN_CSV_PATH       = REPORTS_DIR / "join.csv"
 EDGE_CASES_CSV_PATH = REPORTS_DIR / "edge_cases.csv"
 LITERACY_JSON_PATH  = REPORTS_DIR / "literacy.json"
@@ -46,6 +51,16 @@ FILTERED_ANN_PATH    = DATA_DIR / "filtered.ann"
 FILTERED_TXT_PATH    = DATA_DIR / "filtered.txt"
 FILTERED_ID_MAP_PATH = DATA_DIR / "filtered_id_map.csv"
 FILTER_LOG_PATH      = REPORTS_DIR / "filter_log.json"
+
+# inception_import/brat_to_tsv.py outputs (WebAnno TSV 3.3)
+INCEPTION_DIR             = REPO_DIR / "inception_import"
+INCEPTION_TSV_PATH        = INCEPTION_DIR / "ig_components.tsv"
+INCEPTION_SAMPLE_TSV_PATH = INCEPTION_DIR / "ig_components_sample.tsv"
+INCEPTION_SPANS_TSV_PATH  = INCEPTION_DIR / "ig_components_spans.tsv"
+INCEPTION_GUIDE_HTML_PATH = INCEPTION_DIR / "instrucciones_inception.html"
+INCEPTION_GUIDE_PDF_PATH  = INCEPTION_DIR / "instrucciones_inception.pdf"
+INCEPTION_REVIEW_XLSX_PATH = INCEPTION_DIR / "lista_revision.xlsx"
+INCEPTION_BUNDLE_DIR      = INCEPTION_DIR / "paquete_inception"
 
 # validate_report.py outputs
 VALIDATION_JSON_PATH = REPORTS_DIR / "validation.json"

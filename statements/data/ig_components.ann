@@ -1,0 +1,1058 @@
+T1	Attribute 84 89	buses
+T2	Attribute 2008 2013	buses
+T3	Attribute 2984 3107	Ministerio de Transportes y Telecomunicaciones, en conjunto con el Ministerio del Medio Ambiente y el Ministerio de Energía
+T4	Attribute 3569 3615	Ministerio de Transportes y Telecomunicaciones
+T5	Attribute 3725 3961	Ministerio de Transportes y Telecomunicaciones, a través del Programa de Vialidad y Transporte Urbano de la Secretaría de Planificación de Transporte (SECTRA), en colaboración con el Directorio de Transporte Público Metropolitano (DTPM)
+T6	Attribute 4090 4095	buses
+T7	Attribute 4520 4615	Ministerio de Transportes y Telecomunicaciones en conjunto con el Ministerio del Medio Ambiente
+T8	Attribute 5156 5202	Ministerio de Transportes y Telecomunicaciones
+T9	Attribute 6142 6151	vehículos
+T10	Attribute 6918 6940	Ministerio de Hacienda
+T11	Attribute 7321 7367	Ministerio de Transportes y Telecomunicaciones
+T12	Attribute 7875 7971	vehículo comercial, transporte de carga y transporte de pasajeros, incluyendo furgones escolares
+T13	Attribute 8291 8348	Carabineros de Chile e inspectores fiscales y municipales
+T14	Attribute 8646 8704	vehículos motorizados de encendido por chispa (ciclo Otto)
+T15	Attribute 8798 8820	vehículos motor diésel
+T16	Attribute 9027 9084	Carabineros de Chile e inspectores fiscales y municipales
+T17	Attribute 9299 9393	Ministerio de Medio Ambiente en conjunto con el Ministerio de Transportes y Telecomunicaciones
+T18	Attribute 10304 10385	Ministerio del Medio Ambiente y el Ministerio de Transportes y Telecomunicaciones
+T19	Attribute 10738 10779	vehículos motorizados livianos y medianos
+T20	Attribute 11089 11181	Ministerio de Obras Públicas, el Ministerio de Vivienda y Urbanismo y el Ministerio de Salud
+T21	Attribute 12320 12350	maquinaria móvil fuera de ruta
+T22	Attribute 12833 12863	maquinaria móvil fuera de ruta
+T23	Attribute 13132 13162	maquinaria móvil fuera de ruta
+T24	Attribute 13570 13690	fabricantes de maquinaria móvil fuera de ruta nueva o sus representantes legales en Chile, distribuidores o importadores
+T25	Attribute 14148 14183	Superintendencia del Medio Ambiente
+T26	Attribute 14285 14300	petróleo diésel
+T27	Attribute 15457 15465	gasolina
+T28	Attribute 16496 16593	Superintendencia de Electricidad y Combustibles, previa consulta al Ministerio del Medio Ambiente
+T29	Attribute 16736 16758	petróleos combustibles
+T30	Attribute 17393 17401	kerosene
+T31	Attribute 18300 18323	gas licuado de petróleo
+T32	Attribute 18704 18727	gas licuado de petróleo
+T33	Attribute 19308 19355	Superintendencia de Electricidad y Combustibles
+T34	Attribute 20115 20136	Ministerio de Energía
+T35	Attribute 21268 21324	instalaciones de almacenamiento de combustibles líquidos
+T36	Attribute 22000 22029	instalaciones de distribución
+T37	Attribute 22218 22268	equipos de recuperación y/o eliminación de vapores
+T38	Attribute 22624 22645	Ministerio de Energía
+T39	Attribute 22750 22793	tanques que almacenen combustibles líquidos
+T40	Attribute 23240 23275	sistemas de recuperación de vapores
+T41	Attribute 23435 23451	camiones tanques
+T42	Attribute 24672 24719	Superintendencia de Electricidad y Combustibles
+T43	Attribute 25089 25136	Superintendencia de Electricidad y Combustibles
+T44	Attribute 25678 25725	Superintendencia de Electricidad y Combustibles
+T45	Attribute 26119 26140	fuentes estacionarias
+T46	Attribute 26369 26385	hornos panaderos
+T47	Attribute 26488 26496	calderas
+T48	Attribute 26661 26669	calderas
+T49	Attribute 27089 27097	calderas
+T50	Attribute 27926 27961	Superintendencia del Medio Ambiente
+T51	Attribute 28203 28224	fuentes estacionarias
+T52	Attribute 28523 28531	calderas
+T53	Attribute 28782 28803	fuentes estacionarias
+T54	Attribute 29178 29199	fuentes estacionarias
+T55	Attribute 29649 29684	Superintendencia del Medio Ambiente
+T56	Attribute 30403 30424	fuentes estacionarias
+T57	Attribute 31113 31134	fuentes estacionarias
+T58	Attribute 32310 32318	calderas
+T59	Attribute 33099 33129	fuentes estacionarias emisoras
+T60	Attribute 33535 33543	calderas
+T61	Attribute 33821 33856	Superintendencia del Medio Ambiente
+T62	Attribute 34139 34157	SEREMI de Salud RM
+T63	Attribute 34432 34466	titulares de fuentes estacionarias
+T64	Attribute 35399 35420	fuentes estacionarias
+T65	Attribute 35730 35764	calderas y procesos con combustión
+T66	Attribute 36129 36163	calderas y procesos con combustión
+T67	Attribute 36923 36958	Superintendencia del Medio Ambiente
+T68	Attribute 37084 37108	titulares de las fuentes
+T69	Attribute 37360 37367	fuentes
+T70	Attribute 37541 37548	fuentes
+T71	Attribute 37674 37708	calderas y procesos con combustión
+T72	Attribute 38063 38098	Superintendencia del Medio Ambiente
+T73	Attribute 39066 39082	Superintendencia
+T74	Attribute 41420 41449	Ministerio del Medio Ambiente
+T75	Attribute 41841 41865	grandes establecimientos
+T76	Attribute 42831 42855	grandes establecimientos
+T77	Attribute 43623 43647	grandes establecimientos
+T78	Attribute 43872 43901	Ministerio del Medio Ambiente
+T79	Attribute 44038 44067	Ministerio del Medio Ambiente
+T80	Attribute 44271 44308	titulares de grandes establecimientos
+T81	Attribute 45997 46032	Superintendencia del Medio Ambiente
+T82	Attribute 46346 46381	Superintendencia del Medio Ambiente
+T83	Attribute 46877 46902	SEREMI del Medio Ambiente
+T84	Attribute 46925 46960	Superintendencia del Medio Ambiente
+T85	Attribute 48631 48638	fuentes
+T86	Attribute 50662 50746	establecimientos que no pertenecen al listado de grandes establecimientos existentes
+T87	Attribute 51028 51053	Seremi del Medio Ambiente
+T88	Attribute 57170 57226	titulares de establecimientos industriales o comerciales
+T89	Attribute 57773 57802	Ministerio del Medio Ambiente
+T90	Attribute 58528 58547	grupos electrógenos
+T91	Attribute 59102 59121	grupos electrógenos
+T92	Attribute 59910 59929	grupos electrógenos
+T93	Attribute 61335 61367	titulares de grupos electrógenos
+T94	Attribute 61826 61861	Superintendencia del Medio Ambiente
+T95	Attribute 62111 62130	grupos electrógenos
+T96	Attribute 63741 63762	planteles de porcinos
+T97	Attribute 64584 64619	Superintendencia del Medio Ambiente
+T98	Attribute 65248 65269	planteles de porcinos
+T99	Attribute 65622 65649	planteles de aves de corral
+T100	Attribute 65895 65922	planteles de aves de corral
+T101	Attribute 66468 66495	planteles de aves de corral
+T102	Attribute 67004 67031	planteles de aves de corral
+T103	Attribute 67459 67486	planteles de aves de corral
+T104	Attribute 67729 67758	Ministerio del Medio Ambiente
+T105	Attribute 69878 69918	Secretaría Regional Ministerial de Salud
+T106	Attribute 70066 70078	calefactores
+T107	Attribute 70234 70274	Secretaría Regional Ministerial de Salud
+T108	Attribute 70385 70414	Ministerio del Medio Ambiente
+T109	Attribute 71173 71191	SEREMI de Salud RM
+T110	Attribute 71701 71735	hoteles u otra clase de hospedajes
+T111	Attribute 71785 71797	calefactores
+T112	Attribute 72153 72171	SEREMI de Salud RM
+T113	Attribute 72366 72378	calefactores
+T114	Attribute 72436 72454	SEREMI de Salud RM
+T115	Attribute 72565 72590	SEREMI del Medio Ambiente
+T116	Attribute 72876 72901	SEREMI del Medio Ambiente
+T117	Attribute 73270 73299	Ministerio del Medio Ambiente
+T118	Attribute 74208 74220	calefactores
+T119	Attribute 74635 74647	calefactores
+T120	Attribute 75011 75058	Superintendencia de Electricidad y Combustibles
+T121	Attribute 75189 75218	Ministerio del Medio Ambiente
+T122	Attribute 75546 75593	Superintendencia de Electricidad y Combustibles
+T123	Attribute 75911 75940	Ministerio del Medio Ambiente
+T124	Attribute 76289 76293	leña
+T125	Attribute 76617 76642	SEREMI del Medio Ambiente
+T126	Attribute 76955 76975	comerciantes de leña
+T127	Attribute 77328 77348	comerciantes de leña
+T128	Attribute 77730 77764	Ministerio de Vivienda y Urbanismo
+T129	Attribute 78044 78078	Ministerio de Vivienda y Urbanismo
+T130	Attribute 78650 78679	Ministerio del Medio Ambiente
+T131	Attribute 78909 78944	Servicio de Vivienda y Urbanización
+T132	Attribute 79273 79302	Ministerio del Medio Ambiente
+T133	Attribute 79554 79623	Ministerio del Medio Ambiente con el apoyo de la SEREMI de Energía RM
+T134	Attribute 80060 80094	Ministerio de Vivienda y Urbanismo
+T135	Attribute 80298 80421	Ministerio del Medio Ambiente en conjunto con el Ministerio de Energía y la Superintendencia de Electricidad y Combustibles
+T136	Attribute 81205 81275	Ministerio del Medio Ambiente en conjunto con el Ministerio de Energía
+T137	Attribute 82962 82994	SAG en coordinación con la CONAF
+T138	Attribute 83298 83323	Ministerio de Agricultura
+T139	Attribute 84139 84182	Gobierno Regional Metropolitano de Santiago
+T140	Attribute 86197 86222	SEREMI del Medio Ambiente
+T141	Attribute 86552 86653	Gobierno Regional Metropolitano de Santiago, en coordinación con la SEREMI de Vivienda y Urbanismo RM
+T142	Attribute 86964 87007	Gobierno Regional Metropolitano de Santiago
+T143	Attribute 87216 87259	Gobierno Regional Metropolitano de Santiago
+T144	Attribute 88278 88426	Ministerio de Vivienda y Urbanismo, el Ministerio de Obras Públicas y las demás instituciones con atribuciones en la construcción de infraestructura
+T145	Attribute 89158 89204	Ministerio de Transportes y Telecomunicaciones
+T146	Attribute 89600 89646	Ministerio de Transportes y Telecomunicaciones
+T147	Attribute 89831 89912	Ministerio del Medio Ambiente y el Ministerio de Transportes y Telecomunicaciones
+T148	Attribute 90234 90263	Ministerio del Medio Ambiente
+T149	Attribute 90606 90652	Ministerio de Transportes y Telecomunicaciones
+T150	Attribute 90976 91091	Ministerio del Medio Ambiente, junto con la Intendencia Regional Metropolitana, Ministerios y Servicios competentes
+T151	Attribute 91417 91484	SEREMI del Medio Ambiente en conjunto con la SEREMI de Educación RM
+T152	Attribute 92376 92401	SEREMI del Medio Ambiente
+T153	Attribute 93649 93674	SEREMI del Medio Ambiente
+T154	Attribute 94401 94426	SEREMI del Medio Ambiente
+T155	Attribute 94586 94607	Ministerio de Energía
+T156	Attribute 95032 95061	Ministerio del Medio Ambiente
+T157	Attribute 95858 95923	SEREMI del Medio Ambiente con el apoyo de la Intendencia Regional
+T158	Attribute 97370 97526	Superintendencia del Medio Ambiente y la colaboración del Intendente, la SEREMI del Medio Ambiente y los órganos de la Administración del Estado competentes
+T159	Attribute 97771 97792	servicios competentes
+T160	Attribute 98056 98164	Ministerio de Transportes y Telecomunicaciones, a través de la SEREMI de Transportes y Telecomunicaciones RM
+T161	Attribute 99250 99296	Ministerio de Transportes y Telecomunicaciones
+T162	Attribute 99613 99721	Ministerio de Transportes y Telecomunicaciones, a través de la SEREMI de Transportes y Telecomunicaciones RM
+T163	Attribute 100325 100371	Ministerio de Transportes y Telecomunicaciones
+T164	Attribute 100679 100688	viviendas
+T165	Attribute 101464 101510	Ministerio de Transportes y Telecomunicaciones
+T166	Attribute 102060 102091	calefactores de uso residencial
+T167	Attribute 102350 102368	SEREMI de Salud RM
+T168	Attribute 102465 102487	SEREMI de Educación RM
+T169	Attribute 102744 102766	SEREMI de Educación RM
+T170	Attribute 103089 103145	Gobierno Regional de la Región Metropolitana de Santiago
+T171	Attribute 103737 103783	Ministerio de Transportes y Telecomunicaciones
+T172	Attribute 103958 104066	Ministerio de Transportes y Telecomunicaciones, a través de la SEREMI de Transportes y Telecomunicaciones RM
+T173	Attribute 105347 105365	SEREMI de Salud RM
+T174	Attribute 105462 105484	SEREMI de Educación RM
+T175	Attribute 105741 105763	SEREMI de Educación RM
+T176	Attribute 106086 106142	Gobierno Regional de la Región Metropolitana de Santiago
+T177	Attribute 106740 106786	Ministerio de Transportes y Telecomunicaciones
+T178	Attribute 107063 107171	Ministerio de Transportes y Telecomunicaciones, a través de la SEREMI de Transportes y Telecomunicaciones RM
+T179	Attribute 108870 108892	SEREMI de Educación RM
+T180	Attribute 109679 109704	SEREMI del Medio Ambiente
+T181	Attribute 109987 109997	Intendente
+T182	Attribute 110574 110584	Intendente
+T183	Attribute 110998 111008	Intendente
+T184	Attribute 111389 111399	Intendente
+T185	Attribute 111810 111845	Superintendencia del Medio Ambiente
+T186	Attribute 111964 111999	Superintendencia del Medio Ambiente
+T187	Attribute 112127 112145	servicios públicos
+T188	Attribute 112514 112543	Ministerio del Medio Ambiente
+T189	Attribute 112658 112676	servicios públicos
+T190	Attribute 124757 124856	Ministerio del Medio Ambiente en coordinación con el Ministerio de Transportes y Telecomunicaciones
+T191	AttributeProperty 90 235	destinados a la prestación de servicios de locomoción colectiva urbana en la Provincia de Santiago y en las comunas de San Bernardo y Puente Alto
+T192	AttributeProperty 4096 4166	destinados a la prestación de servicios de locomoción colectiva urbana
+T193	AttributeProperty 8705 8778	que circulen por las vías públicas de la Región Metropolitana de Santiago
+T194	AttributeProperty 10782 10920	que se hace referencia en los Decretos Supremos números 211 de 1991 y 54 de 1994, ambos del Ministerio de Transportes y Telecomunicaciones
+T195	AttributeProperty 12351 12356	nueva
+T196	AttributeProperty 15466 15501	para motores de ignición por chispa
+T197	AttributeProperty 17402 17450	empleado como combustible doméstico e industrial
+T198	AttributeProperty 18324 18340	de uso vehicular
+T199	AttributeProperty 18728 18768	de uso doméstico, industrial y comercial
+T200	AttributeProperty 21325 21358	derivados del petróleo de Clase I
+T201	AttributeProperty 22030 22068	de la Región Metropolitana de Santiago
+T202	AttributeProperty 22803 22939	existentes y los que se instalen con posterioridad a la entrada en vigencia del presente Decreto, en la Región Metropolitana de Santiago
+T203	AttributeProperty 23456 23497	suministren combustibles líquidos Clase I
+T204	AttributeProperty 24313 24362	que operen en la Región Metropolitana de Santiago
+T205	AttributeProperty 27098 27108	existentes
+T206	AttributeProperty 27110 27152	de potencia mayor a 1 MWt y menor a 20 MWt
+T207	AttributeProperty 28532 28600	que utilicen un combustible gaseoso de manera exclusiva y permanente
+T208	AttributeProperty 28633 28770	biomasa no tratada (según define D.S. N° 29, de 2013, de Ministerio del Medio Ambiente) como combustible de manera exclusiva y permanente
+T209	AttributeProperty 28804 28885	sujetas al cumplimiento del D.S. N° 13, de 2011, de Ministerio del Medio Ambiente
+T210	AttributeProperty 32319 32325	nuevas
+T211	AttributeProperty 32326 32391	que no utilicen combustible gaseoso y de potencia menor a 300 kWt
+T212	AttributeProperty 33544 33571	de potencia menor a 300 kWt
+T213	AttributeProperty 35421 35468	que no sean calderas ni procesos con combustión
+T214	AttributeProperty 35765 35798	de potencia térmica menor a 20MWt
+T215	AttributeProperty 36164 36215	de potencia menor a 20 MWt y mayor o igual a 10 MWt
+T216	AttributeProperty 37368 37460	que cuenten con autorización para disponer de emisiones no canalizadas en ductos o chimeneas
+T217	AttributeProperty 37709 37751	de potencia térmica mayor o igual a 20 MWt
+T218	AttributeProperty 38694 38764	reguladas por el D.S. N°13, de 2011, del Ministerio del Medio Ambiente
+T219	AttributeProperty 41866 41876	existentes
+T220	AttributeProperty 43648 43654	nuevos
+T221	AttributeProperty 44309 44319	existentes
+T222	AttributeProperty 57276 57349	que utilicen más de 50 toneladas anuales de solventes por establecimiento
+T223	AttributeProperty 58548 58554	nuevos
+T224	AttributeProperty 59122 59128	nuevos
+T225	AttributeProperty 59930 59936	nuevos
+T226	AttributeProperty 60743 60813	de desplazamiento volumétrico por cilindro del motor menor a 30 litros
+T227	AttributeProperty 61368 61446	de desplazamiento volumétrico por cilindro del motor mayor o igual a 30 litros
+T228	AttributeProperty 62151 62214	de potencia neta del motor superior o igual a 50 kilowatts (kW)
+T229	AttributeProperty 63183 63300	que cuente con planteles en la Región Metropolitana de engorda, crianza, reproductoras, o bien del tipo destete-venta
+T230	AttributeProperty 63784 63885	que posean método de crianza de camas calientes y que por tanto se asocia a un sistema seco de manejo
+T231	AttributeProperty 63906 63978	que posean sistemas de tratamiento de purines aerobios y/o biodigestores
+T232	AttributeProperty 64764 64770	nuevos
+T233	AttributeProperty 65923 65948	para producción de huevos
+T234	AttributeProperty 65950 65993	que no posean instalaciones de aves en piso
+T235	AttributeProperty 66496 66521	para producción de huevos
+T236	AttributeProperty 66523 66563	que posean instalaciones de aves en piso
+T237	AttributeProperty 70079 70085	nuevos
+T238	AttributeProperty 100689 100778	ubicadas fuera de la provincia de Santiago y de las comunas de Puente Alto y San Bernardo
+T239	Deontic 444 451	deberán
+T240	Deontic 2640 2646	podrán
+T241	Deontic 2841 2848	deberán
+T242	Deontic 3184 3190	deberá
+T243	Deontic 4167 4178	sólo podrán
+T244	Deontic 4616 4623	deberán
+T245	Deontic 6328 6335	deberán
+T246	Deontic 7411 7417	deberá
+T247	Deontic 10386 10393	deberán
+T248	Deontic 10961 10968	deberán
+T249	Deontic 11220 11227	deberán
+T250	Deontic 11527 11533	deberá
+T251	Deontic 11774 11780	podrán
+T252	Deontic 12358 12364	deberá
+T253	Deontic 12864 12870	deberá
+T254	Deontic 13163 13169	deberá
+T255	Deontic 13692 13699	deberán
+T256	Deontic 14184 14190	deberá
+T257	Deontic 14368 14374	deberá
+T258	Deontic 15569 15575	deberá
+T259	Deontic 16643 16651	no podrá
+T260	Deontic 16927 16934	deberán
+T261	Deontic 17520 17526	deberá
+T262	Deontic 18410 18416	deberá
+T263	Deontic 18837 18843	deberá
+T264	Deontic 19894 19900	podrán
+T265	Deontic 20172 20177	podrá
+T266	Deontic 20694 20702	no podrá
+T267	Deontic 20955 20960	podrá
+T268	Deontic 21481 21488	deberán
+T269	Deontic 21596 21602	podrán
+T270	Deontic 21858 21865	deberán
+T271	Deontic 22069 22076	deberán
+T272	Deontic 22269 22276	deberán
+T273	Deontic 22396 22402	podrán
+T274	Deontic 22646 22651	podrá
+T275	Deontic 22941 22948	deberán
+T276	Deontic 23276 23283	deberán
+T277	Deontic 23580 23587	deberán
+T278	Deontic 24084 24091	deberán
+T279	Deontic 24364 24371	deberán
+T280	Deontic 25219 25225	deberá
+T281	Deontic 25544 25550	deberá
+T282	Deontic 26141 26148	deberán
+T283	Deontic 27154 27160	podrán
+T284	Deontic 27518 27523	deben
+T285	Deontic 28226 28233	deberán
+T286	Deontic 29353 29358	deben
+T287	Deontic 29685 29691	deberá
+T288	Deontic 30425 30432	deberán
+T289	Deontic 30831 30836	deben
+T290	Deontic 31135 31142	deberán
+T291	Deontic 31743 31749	deberá
+T292	Deontic 32393 32400	deberán
+T293	Deontic 33130 33137	deberán
+T294	Deontic 33302 33309	deberán
+T295	Deontic 33611 33618	deberán
+T296	Deontic 33857 33863	deberá
+T297	Deontic 33954 33960	deberá
+T298	Deontic 34158 34164	deberá
+T299	Deontic 34467 34474	deberán
+T300	Deontic 35077 35082	podrá
+T301	Deontic 35469 35476	deberán
+T302	Deontic 35800 35807	deberán
+T303	Deontic 36217 36224	deberán
+T304	Deontic 37753 37760	deberán
+T305	Deontic 38208 38215	deberán
+T306	Deontic 38513 38520	deberán
+T307	Deontic 38861 38868	deberán
+T308	Deontic 39083 39089	deberá
+T309	Deontic 40655 40661	deberá
+T310	Deontic 41011 41017	deberá
+T311	Deontic 41450 41456	deberá
+T312	Deontic 41877 41883	podrán
+T313	Deontic 43662 43669	deberán
+T314	Deontic 43902 43908	deberá
+T315	Deontic 44068 44074	deberá
+T316	Deontic 44320 44327	deberán
+T317	Deontic 44423 44429	podrán
+T318	Deontic 44534 44540	deberá
+T319	Deontic 44674 44680	deberá
+T320	Deontic 46382 46388	deberá
+T321	Deontic 48581 48587	podrán
+T322	Deontic 50419 50426	deberán
+T323	Deontic 50754 50761	deberán
+T324	Deontic 51136 51143	deberán
+T325	Deontic 54989 54996	deberán
+T326	Deontic 55332 55339	deberán
+T327	Deontic 55571 55581	solo podrá
+T328	Deontic 57444 57451	deberán
+T329	Deontic 57803 57809	deberá
+T330	Deontic 58629 58636	deberán
+T331	Deontic 59129 59136	deberán
+T332	Deontic 59937 59944	deberán
+T333	Deontic 60884 60891	deberán
+T334	Deontic 61448 61455	deberán
+T335	Deontic 61982 61989	deberán
+T336	Deontic 62254 62261	deberán
+T337	Deontic 62447 62454	deberán
+T338	Deontic 63075 63082	deberán
+T339	Deontic 63402 63408	podrán
+T340	Deontic 64275 64282	deberán
+T341	Deontic 64805 64812	deberán
+T342	Deontic 65333 65340	deberán
+T343	Deontic 65651 65658	deberán
+T344	Deontic 65995 66002	deberán
+T345	Deontic 66565 66572	deberán
+T346	Deontic 67061 67068	deberán
+T347	Deontic 67488 67495	deberán
+T348	Deontic 71988 71997	no podrán
+T349	Deontic 72902 72908	deberá
+T350	Deontic 74221 74228	deberán
+T351	Deontic 76976 76983	deberán
+T352	Deontic 77349 77356	deberán
+T353	Deontic 78985 78990	podrá
+T354	Deontic 80096 80101	podrá
+T355	Deontic 82632 82637	podrá
+T356	Deontic 87888 87894	deberá
+T357	Deontic 88428 88435	deberán
+T358	Deontic 98783 98788	podrá
+T359	Deontic 99723 99729	deberá
+T360	Deontic 99986 99992	deberá
+T361	Deontic 100372 100378	deberá
+T362	Deontic 102036 102045	No podrán
+T363	Deontic 102489 102494	podrá
+T364	Deontic 102767 102772	podrá
+T365	Deontic 104068 104074	deberá
+T366	Deontic 104253 104260	Deberán
+T367	Deontic 105057 105066	No podrán
+T368	Deontic 105486 105491	podrá
+T369	Deontic 105764 105769	podrá
+T370	Deontic 107173 107179	deberá
+T371	Deontic 107359 107366	Deberán
+T372	Deontic 108164 108173	No podrán
+T373	Deontic 108893 108898	podrá
+T374	Deontic 111009 111014	podrá
+T375	Deontic 112146 112153	deberán
+T376	Deontic 112677 112684	deberán
+T377	DirectObject 466 471	motor
+T378	DirectObject 2737 2773	reconocimiento del estándar superior
+T379	DirectObject 3202 3277	Programa de Incentivos de Reducción de Emisiones y de Eficiencia Energética
+T380	DirectObject 3975 4067	Programa de Seguimiento Anual de las emisiones vehiculares del Sistema de Buses Transantiago
+T381	DirectObject 5215 5251	modelo de fiscalización automatizada
+T382	DirectObject 5368 5402	recursos en la Ley de Presupuestos
+T383	DirectObject 6348 6355	límites
+T384	DirectObject 8263 8269	medida
+T385	DirectObject 8437 8467	infracciones o contravenciones
+T386	DirectObject 8521 8565	emisión continua de humo visible negro, gris
+T387	DirectObject 8568 8572	azul
+T388	DirectObject 8999 9005	medida
+T389	DirectObject 9139 9169	infracciones o contravenciones
+T390	DirectObject 9720 9746	desarrollo de instrumentos
+T391	DirectObject 9748 9758	protocolos
+T392	DirectObject 9761 9787	límites máximos permitidos
+T393	DirectObject 10409 10454	características e información de una etiqueta
+T394	DirectObject 11233 11330	filtros de partículas cerrados para el total de la maquinaria móvil fuera de ruta de construcción
+T395	DirectObject 11490 11526	obligación de utilización de filtros
+T396	DirectObject 12022 12071	Municipios de la Región Metropolitana de Santiago
+T397	DirectObject 12415 12579	límites máximos de emisión de monóxido de carbono (CO), hidrocarburos (HC), hidrocarburos no metánicos (HCNM), óxidos de nitrógeno (NOx) y material particulado (MP)
+T398	DirectObject 13269 13438	Tabla III-9: Límites máximos de emisión provenientes del sistema de escape en gramos por kilowatt hora (g/kWh) y en gramos por caballos de fuerza al freno hora (g/bhp-h)
+T399	DirectObject 13446 13557	Tabla III-10: Límites máximos de emisión provenientes del sistema de escape en gramos por kilowatt hora (g/kWh)
+T400	DirectObject 14205 14231	protocolo de certificación
+T401	DirectObject 15740 15758	gasolina con plomo
+T402	DirectObject 15914 15985	compuestos fosforados a la gasolina para motores de ignición por chispa
+T403	DirectObject 19443 19498	cumplimiento de la calidad de los combustibles líquidos
+T404	DirectObject 19501 19509	gaseosos
+T405	DirectObject 19729 19737	gaseosos
+T406	DirectObject 20371 20393	excepciones temporales
+T407	DirectObject 20718 20768	límite del contenido de azufre del petróleo diésel
+T408	DirectObject 20975 20994	estado de excepción
+T409	DirectObject 21500 21551	tanques de almacenamiento de techo flotante externo
+T410	DirectObject 21610 21631	tanques de techo fijo
+T411	DirectObject 22412 22446	equipos de incineración de vapores
+T412	DirectObject 22659 22681	normas complementarias
+T413	DirectObject 22960 22993	sistemas de recuperación de vapor
+T414	DirectObject 23175 23229	sistema de medición remota (entre otros, telemedición)
+T415	DirectObject 23597 23652	de equipos de captura y posterior recuperación de vapor
+T416	DirectObject 23688 23737	elementos necesarios para una eficiente operación
+T417	DirectObject 24107 24188	procedimientos autorizados por la Superintendencia de Electricidad y Combustibles
+T418	DirectObject 24812 24868	catastro del actual sistema de recuperación de emisiones
+T419	DirectObject 25150 25161	diagnóstico
+T420	DirectObject 25164 25201	rediseño del sistema de fiscalización
+T421	DirectObject 25513 25543	nuevo sistema de fiscalización
+T422	DirectObject 25743 25765	plataforma informática
+T423	DirectObject 25896 25920	reportes de cumplimiento
+T424	DirectObject 27535 27550	demandas reales
+T425	DirectObject 28897 28908	excepciones
+T426	DirectObject 31589 31664	gases y partículas no efectuadas a través de chimeneas o ductos de descarga
+T427	DirectObject 31763 31796	modalidad del proceso a ser usado
+T428	DirectObject 31954 31998	uso exclusivo y permanente de un combustible
+T429	DirectObject 32483 32530	nivel de eficiencia térmica mayor o igual a 80%
+T430	DirectObject 33152 33161	emisiones
+T431	DirectObject 33290 33298	análisis
+T432	DirectObject 33463 33505	de la utilización de los métodos indicados
+T433	DirectObject 33980 34047	resultados de las acreditaciones históricas asociadas a cada fuente
+T434	DirectObject 34299 34365	información histórica de las fuentes fijas que se hayan registrado
+T435	DirectObject 35089 35132	a una capacidad de funcionamiento diferente
+T436	DirectObject 36237 36263	instrumentación industrial
+T437	DirectObject 37166 37182	a esta exigencia
+T438	DirectObject 37776 37805	sistema de monitoreo continuo
+T439	DirectObject 38505 38512	valores
+T440	DirectObject 39356 39366	obligación
+T441	DirectObject 40674 40707	emisiones de material particulado
+T442	DirectObject 40763 40778	meta de emisión
+T443	DirectObject 41031 41061	plan de reducción de emisiones
+T444	DirectObject 41586 41647	nueva emisión másica anual autorizada de material particulado
+T445	DirectObject 43683 43709	totalidad de sus emisiones
+T446	DirectObject 43922 44011	lista de los grandes establecimientos sujetos a la exigencia de cumplimiento de reducción
+T447	DirectObject 44342 44374	planes de reducción de emisiones
+T448	DirectObject 46250 46288	proceso anual de revisión de emisiones
+T449	DirectObject 46454 46533	informe con el estado de cumplimiento de la meta de emisión por establecimiento
+T450	DirectObject 46821 46859	programas de compensación de emisiones
+T451	DirectObject 48606 48615	emisiones
+T452	DirectObject 50771 50830	información que permita acreditar y verificar sus emisiones
+T453	DirectObject 50946 50971	compensación de emisiones
+T454	DirectObject 55010 55054	estimación de sus emisiones de contaminantes
+T455	DirectObject 55126 55147	metodología utilizada
+T456	DirectObject 55152 55202	cantidad de emisiones a compensar por contaminante
+T457	DirectObject 55208 55239	anexo con la memoria de cálculo
+T458	DirectObject 55424 55459	programa de compensación definitivo
+T459	DirectObject 55596 55629	obligación de compensar emisiones
+T460	DirectObject 55636 55673	montos por los que se deberá realizar
+T461	DirectObject 57020 57069	propuesta del Programa de Compensación respectivo
+T462	DirectObject 57652 57668	emisiones de COV
+T463	DirectObject 59182 59269	Límites máximos de emisión para grupos electrógenos en gramos por kilowatt hora (g/kWh)
+T464	DirectObject 59621 59721	Tabla VI-17: Límites máximos de emisión para grupos electrógenos en gramos por kilowatt hora (g/kWh)
+T465	DirectObject 59725 59862	en gramos por caballos de fuerza al freno hora (g/bhp-h) para desplazamiento volumétrico por cilindro del motor mayor o igual a 30 litros
+T466	DirectObject 60015 60102	Límites máximos de emisión para grupos electrógenos en gramos por kilowatt hora (g/kWh)
+T467	DirectObject 60558 60695	en gramos por caballos de fuerza al freno hora (g/bhp-h) para desplazamiento volumétrico por cilindro del motor mayor o igual a 30 litros
+T468	DirectObject 60914 60935	certificado de origen
+T469	DirectObject 61953 61981	resultados de las mediciones
+T470	DirectObject 62275 62320	mantenciones al motor y todos sus componentes
+T471	DirectObject 62509 62550	informe acerca de la mantención realizada
+T472	DirectObject 63099 63125	medidas de reducción de NH
+T473	DirectObject 63390 63401	reducciones
+T474	DirectObject 63719 63725	medida
+T475	DirectObject 64850 64900	sistemas de limpieza al interior de los pabellones
+T476	DirectObject 64903 64930	alojamiento de los animales
+T477	DirectObject 65353 65362	cubiertas
+T478	DirectObject 66026 66043	guano del plantel
+T479	DirectObject 66228 66251	pre limpieza anticipada
+T480	DirectObject 66596 66613	guano del plantel
+T481	DirectObject 66742 66747	plazo
+T482	DirectObject 67190 67195	plazo
+T483	DirectObject 67572 67597	Plan de Gestión del Guano
+T484	DirectObject 67856 67900	sistema de registro de emisiones de amoníaco
+T485	DirectObject 69405 69448	calderas de calefacción de uso domiciliario
+T486	DirectObject 69522 69534	calefactores
+T487	DirectObject 69537 69544	cocinas
+T488	DirectObject 69702 69731	artefactos a pellet de madera
+T489	DirectObject 70500 70547	seguimiento de la calidad del aire en la ZONA B
+T490	DirectObject 70582 70645	futura regulación en el uso de todos los calefactores y cocinas
+T491	DirectObject 70910 70921	salamandras
+T492	DirectObject 70923 70931	braseros
+T493	DirectObject 70933 70959	chimeneas de hogar abierto
+T494	DirectObject 70961 71011	calefactores hechizos u otros artefactos similares
+T495	DirectObject 71366 71378	calefactores
+T496	DirectObject 71685 71697	calefactores
+T497	DirectObject 71975 71987	calefactores
+T498	DirectObject 72350 72358	residuos
+T499	DirectObject 72642 72676	en la elaboración de una Ordenanza
+T500	DirectObject 73081 73114	actualización de sus instrumentos
+T501	DirectObject 73313 73334	catastro de parrillas
+T502	DirectObject 73336 73351	hornos de barro
+T503	DirectObject 73354 73390	carros ambulantes para uso comercial
+T504	DirectObject 73714 73730	retiro, recambio
+T505	DirectObject 73733 73763	chatarrización de calefactores
+T506	DirectObject 74020 74046	calefactores nuevos a leña
+T507	DirectObject 74049 74065	pellet de madera
+T508	DirectObject 74381 74397	pellet de madera
+T509	DirectObject 75232 75252	rediseño de la placa
+T510	DirectObject 76362 76405	requerimientos técnicos de la Norma NCh2907
+T511	DirectObject 76700 76728	elaboración de una ordenanza
+T512	DirectObject 76998 77012	xilohigrómetro
+T513	DirectObject 77418 77446	restricciones de uso de leña
+T514	DirectObject 77783 77849	estándares técnicos para el acondicionamiento térmico de viviendas
+T515	DirectObject 78102 78133	entrega de subsidios especiales
+T516	DirectObject 78376 78385	subsidios
+T517	DirectObject 79003 79025	resultados del estudio
+T518	DirectObject 79639 79694	proyectos y/o estudios de inversión públicos y privados
+T519	DirectObject 80802 80834	pertinencia de encargar estudios
+T520	DirectObject 81298 81360	mecanismos para incentivar el uso de energéticos y tecnologías
+T521	DirectObject 82124 82129	fuego
+T522	DirectObject 82694 82700	quemas
+T523	DirectObject 83010 83026	plan de difusión
+T524	DirectObject 84201 84300	meta de aumentar la dotación de áreas verdes, construcción de parques, plazas y masas de vegetación
+T525	DirectObject 87934 87942	recursos
+T526	DirectObject 89706 89754	construcción de 60 kilómetros de pistas solo bus
+T527	DirectObject 90275 90296	Municipio de Santiago
+T528	DirectObject 91107 91122	plan de trabajo
+T529	DirectObject 91587 91596	programas
+T530	DirectObject 91614 91665	material de apoyo pedagógico de educación ambiental
+T531	DirectObject 92494 92516	estrategias y acciones
+T532	DirectObject 93380 93423	jornadas de diálogos de educación ambiental
+T533	DirectObject 93767 93789	estrategias y acciones
+T534	DirectObject 93797 93819	Plan de difusión anual
+T535	DirectObject 94296 94324	levantamiento de información
+T536	DirectObject 95552 95574	campaña comunicacional
+T537	DirectObject 95938 95987	Plan Operacional de Gestión de Episodios Críticos
+T538	DirectObject 98236 98263	Plan de Gestión de Tránsito
+T539	DirectObject 99523 99555	Restricción vehicular permanente
+T540	DirectObject 101554 101585	medida de restricción vehicular
+T541	DirectObject 101943 101980	artefactos de calefacción residencial
+T542	DirectObject 102787 102813	clases de Educación Física
+T543	DirectObject 103159 103198	programa de aspirado y lavado de calles
+T544	DirectObject 103828 103860	medidas de restricción vehicular
+T545	DirectObject 104280 104296	establecimientos
+T546	DirectObject 105081 105112	calefactores de uso residencial
+T547	DirectObject 107386 107402	establecimientos
+T548	DirectObject 108188 108319	calefactores de uso residencial que utilicen combustibles sólidos, tales como leña, pellet de madera y otros derivados de la madera
+T549	DirectObject 109898 109928	pronóstico de calidad del aire
+T550	DirectObject 110011 110040	condición de episodio crítico
+T551	DirectObject 112711 112780	requerimientos asociados al cumplimiento de las medidas y actividades
+T552	DirectObject 112837 112851	financiamiento
+T553	DirectObject 124874 124948	programa de información y aplicación de la medida de restricción vehicular
+T554	DirectObjectProperty 3278 3366	para la flota de vehículos que operen en los Sistemas de Transporte Público de Pasajeros
+T555	DirectObjectProperty 4809 4904	que considere una restricción al ingreso de vehículos pesados con antigüedad superior a 12 años
+T556	DirectObjectProperty 5252 5280	para la zona de baja emisión
+T557	DirectObjectProperty 6760 6776	parque vehicular
+T558	DirectObjectProperty 7519 7577	para vehículos propulsados exclusivamente con electricidad
+T559	DirectObjectProperty 7581 7624	que excluyan el uso de combustibles fósiles
+T560	DirectObjectProperty 7626 7722	que cumplan los requisitos técnicos que defina el Ministerio de Transportes y Telecomunicaciones
+T561	DirectObjectProperty 10062 10206	para establecer la norma Euro 6 y la norma EPA equivalente, a partir de septiembre del 2020, para los vehículos que ingresen al parque vehicular
+T562	DirectObjectProperty 11331 11398	que tenga una potencia superior a 56 kW e inferior o igual a 560 kW
+T563	DirectObjectProperty 19927 19991	mediante laboratorios especialmente contratados para este efecto
+T564	DirectObjectProperty 24869 24951	donde se identifiquen tanques de almacenamiento, camiones y estaciones de servicio
+T565	DirectObjectProperty 24953 25023	su nivel de actividad y el estado de cumplimiento de la implementación
+T566	DirectObjectProperty 25026 25079	eficiencia de los sistemas de recuperación de vapores
+T567	DirectObjectProperty 29946 30062	de acuerdo a registros y/o mediciones oficiales efectuados con posterioridad a la entrada en vigencia de ese Decreto
+T568	DirectObjectProperty 33727 33798	que indique que la caldera cumple lo establecido en el presente Decreto
+T569	DirectObjectProperty 40708 40756	en un 30% sobre su emisión másica anual asignada
+T570	DirectObjectProperty 50449 50495	a las anteriores que forman parte del proyecto
+T571	DirectObjectProperty 62573 62902	que contenga nombre del propietario, modelo, año de fabricación, número de identificación, horas de funcionamiento mediante horómetro digital sellado e inviolable sin vuelta a cero, dirección del grupo electrógeno, horas que faltan para alcanzar la vida útil del grupo electrógeno según lo indicado por el fabricante, entre otros
+T572	DirectObjectProperty 64448 64530	incluirá una línea base de emisiones y una estimación de la reducción de emisiones
+T573	DirectObjectProperty 64938 64955	1) Sistema pit, o
+T574	DirectObjectProperty 64961 64983	2) Sistema flushing, o
+T575	DirectObjectProperty 64989 65004	3) Deep Bedding
+T576	DirectObjectProperty 65363 65426	que eviten el movimiento del aire sobre la superficie del purín
+T577	DirectObjectProperty 65727 65778	de las aves al interior y exterior de los planteles
+T578	DirectObjectProperty 66391 66458	acumulado al exterior del galpón y dentro del perímetro del plantel
+T579	DirectObjectProperty 66927 66994	acumulado al exterior del galpón y dentro del perímetro del plantel
+T580	DirectObjectProperty 67375 67442	acumulado al exterior del galpón y dentro del perímetro del plantel
+T581	DirectObjectProperty 67902 68015	basado en las declaraciones de planteles afectos al cumplimiento de medidas de reducción de emisiones de amoníaco
+T582	DirectObjectProperty 69550 69628	utilicen o puedan utilizar leña, carbón vegetal y otros derivados de la madera
+T583	DirectObjectProperty 69733 69799	que cumplan con el límite de emisión establecido en el artículo 83
+T584	DirectObjectProperty 70646 70728	que utilicen o puedan utilizar leña, carbón vegetal y otros derivados de la madera
+T585	DirectObjectProperty 71013 71095	que utilicen o puedan utilizar leña, carbón vegetal y otros derivados de la madera
+T586	DirectObjectProperty 71379 71461	que utilicen o puedan utilizar leña, carbón vegetal y otros derivados de la madera
+T587	DirectObjectProperty 72677 72801	que permita establecer medidas de control y fiscalización del uso de calefactores a leña, pellet de madera y otros derivados
+T588	DirectObjectProperty 73115 73172	en base a las estipulaciones del presente decreto supremo
+T589	DirectObjectProperty 73391 73481	que utilicen leña, carbón vegetal y otros derivados de la madera en la zona sujeta al Plan
+T590	DirectObjectProperty 73774 73856	que utilicen o puedan utilizar leña, carbón vegetal y otros derivados de la madera
+T591	DirectObjectProperty 75253 75375	que actualmente implementa la Superintendencia de Electricidad y Combustibles a los calefactores a leña y pellet de madera
+T592	DirectObjectProperty 76729 76797	que permita regular y fiscalizar el comercio y la calidad de la leña
+T593	DirectObjectProperty 77142 77308	el que deberá contar con electrodos que permitan medir a una profundidad de al menos 20 mm para asegurar que se establezca el contenido de humedad interior de la leña
+T594	DirectObjectProperty 77447 77482	que rigen en la zona sujeta al Plan
+T595	DirectObjectProperty 78753 78791	en la Región Metropolitana de Santiago
+T596	DirectObjectProperty 79026 79099	para la construcción de viviendas sociales de baja o nula demanda térmica
+T597	DirectObjectProperty 79442 79480	en la Región Metropolitana de Santiago
+T598	DirectObjectProperty 79695 79788	en la zona sujeta al Plan, orientados a la generación de energía sustentable para calefacción
+T599	DirectObjectProperty 80127 80155	en los programas de vivienda
+T600	DirectObjectProperty 80578 80633	para equipos de calefacción que utilicen gas o kerosene
+T601	DirectObjectProperty 81361 81478	que generen el menor impacto en la salud de los habitantes de la zona sujeta al Plan a escala residencial y comercial
+T602	DirectObjectProperty 82701 82727	en cualquier época del año
+T603	DirectObjectProperty 83076 83203	a través de charlas y entrega de material, sobre las prohibiciones relativas al uso del fuego que establece el presente Decreto
+T604	DirectObjectProperty 83425 83464	generando alternativas a dicha práctica
+T605	DirectObjectProperty 83495 83655	a)   Caracterizar las actividades agrícolas asociadas al uso del fuego y definición de alternativas para el manejo de residuos agrícolas y preparación de suelos
+T606	DirectObjectProperty 83657 83774	b)   Programa de educación y difusión de buenas prácticas agrícolas, con énfasis en la erradicación del uso del fuego
+T607	DirectObjectProperty 83776 83920	c) Programa de fiscalización y asistencia dirigido a agricultores, ganaderos y silvicultores, en el que se apoye el uso de alternativas al fuego
+T608	DirectObjectProperty 84301 84397	que rodean la Cuenca de Santiago de la Región Metropolitana de Santiago, en 100 nuevas hectáreas
+T609	DirectObjectProperty 84658 84788	habilitación prioritaria de áreas verdes y espacios públicos en aquellas comunas más deficitarias en este tipo de áreas y espacios
+T610	DirectObjectProperty 86760 86813	incluyendo su ubicación referenciadas geográficamente
+T611	DirectObjectProperty 89366 89576	cuyo objetivo principal será mejorar la integración modal y la experiencia de transbordos en el sistema, con nueva infraestructura especializada, así como asegurar el acceso a los sistemas de transporte público
+T612	DirectObjectProperty 89756 89807	localizadas en la zona de cobertura de Transantiago
+T613	DirectObjectProperty 90744 90810	en el marco de la planificación e implementación del proyecto ZVTS
+T614	DirectObjectProperty 93825 93954	definirá actividades en medios de comunicación, redes sociales y campañas informativas en materia de descontaminación atmosférica
+T615	DirectObjectProperty 94017 94089	referidos a temáticas de calidad del aire y descontaminación atmosférica
+T616	DirectObjectProperty 94439 94562	se identifique las acciones y estado de la gestión ambiental local, en materias asociadas a la descontaminación atmosférica
+T617	DirectObjectProperty 97229 97350	entendido como el conjunto de acciones orientadas a la adecuada implementación de las medidas del Plan Operacional de GEC
+T618	DirectObjectProperty 99807 99837	a la aplicación de esta medida
+T619	DirectObjectProperty 102092 102174	que utilicen combustibles sólidos, tales como leña, y otros derivados de la madera
+T620	DirectObjectProperty 102537 102643	abordando objetivos de aprendizaje que impliquen menor desplazamiento, idealmente realizándolas bajo techo
+T621	DirectObjectProperty 104176 104206	a la aplicación de esta medida
+T622	DirectObjectProperty 105113 105212	que utilicen combustibles sólidos, tales como leña, pellet de madera y otros derivados de la madera
+T623	DirectObjectProperty 105534 105640	abordando objetivos de aprendizaje que impliquen menor desplazamiento, idealmente realizándolas bajo techo
+T624	DirectObjectProperty 107283 107311	la aplicación de esta medida
+T625	DirectObjectProperty 112781 112813	establecidas en el presente Plan
+T626	IndirectObject 8408 8431	juzgado que corresponda
+T627	IndirectObject 9110 9133	juzgado que corresponda
+T628	IndirectObject 11570 11629	bases administrativas, términos de referencia y/o contratos
+T629	IndirectObject 13750 13785	Superintendencia del Medio Ambiente
+T630	IndirectObject 22086 22132	en los puntos de transferencia de combustibles
+T631	IndirectObject 24403 24450	Superintendencia de Electricidad y Combustibles
+T632	IndirectObject 30187 30216	Ministerio del Medio Ambiente
+T633	IndirectObject 32033 32068	Superintendencia del Medio Ambiente
+T634	IndirectObject 32599 32634	Superintendencia del Medio Ambiente
+T635	IndirectObject 33634 33669	Superintendencia del Medio Ambiente
+T636	IndirectObject 34489 34524	Superintendencia del Medio Ambiente
+T637	IndirectObject 41546 41581	grandes establecimientos existentes
+T638	IndirectObject 44383 44408	SEREMI del Medio Ambiente
+T639	IndirectObject 46095 46122	a cada gran establecimiento
+T640	IndirectObject 46424 46449	SEREMI del Medio Ambiente
+T641	IndirectObject 55488 55513	SEREMI del Medio Ambiente
+T642	IndirectObject 60944 60979	Superintendencia del Medio Ambiente
+T643	IndirectObject 62010 62045	Superintendencia del Medio Ambiente
+T644	IndirectObject 62470 62505	Superintendencia del Medio Ambiente
+T645	IndirectObject 64301 64326	SEREMI del Medio Ambiente
+T646	IndirectObject 72605 72641	Municipios de la zona sujeta al Plan
+T647	IndirectObject 72927 73012	Municipios que hayan elaborado o que hayan avanzado en la elaboración de la Ordenanza
+T648	IndirectObject 76657 76678	Municipios de la zona
+T649	IndirectObject 77369 77376	público
+T650	IndirectObject 92175 92210	Instituciones de Educación Superior
+T651	IndirectObject 92417 92460	actores públicos, privados y sociedad civil
+T652	IndirectObject 92571 92595	funcionarios municipales
+T653	IndirectObject 93690 93733	actores públicos, privados y sociedad civil
+T654	IndirectObject 95075 95093	a los consumidores
+T655	IndirectObject 97807 97842	Superintendencia del Medio Ambiente
+T656	IndirectObject 98538 98745	Subsecretaría de Transportes, la Unidad Operativa de Control de Tránsito (UOCT), la Secretaría de Planificación de Transporte, la Intendencia Regional, las Municipalidades y demás organismos que correspondan
+T657	IndirectObject 99131 99156	SEREMI del Medio Ambiente
+T658	IndirectObject 99162 99181	Intendente Regional
+T659	IndirectObject 109730 109749	Intendente Regional
+T660	IndirectObject 110629 110639	ciudadanía
+T661	IndirectObject 111444 111454	ciudadanía
+T662	IndirectObject 112352 112377	SEREMI del Medio Ambiente
+T663	IndirectObjectProperty 73013 73076	en base a lo estipulado en el D.S. N°66, de 2009, de MINSEGPRES
+R1	AttrDeontic Arg1:T1 Arg2:T239
+R2	AttrObject Arg1:T1 Arg2:T377
+R3	DeonticObject Arg1:T239 Arg2:T377
+R4	AttrHasProperty Arg1:T1 Arg2:T191
+R5	AttrDeontic Arg1:T2 Arg2:T240
+R6	AttrObject Arg1:T2 Arg2:T378
+R7	DeonticObject Arg1:T240 Arg2:T378
+R8	AttrDeontic Arg1:T3 Arg2:T242
+R9	AttrObject Arg1:T3 Arg2:T379
+R10	DeonticObject Arg1:T242 Arg2:T379
+R11	ObjectHasProperty Arg1:T379 Arg2:T554
+R12	AttrObject Arg1:T5 Arg2:T380
+R13	AttrDeontic Arg1:T6 Arg2:T243
+R14	AttrHasProperty Arg1:T6 Arg2:T192
+R15	AttrDeontic Arg1:T7 Arg2:T244
+R16	AttrObject Arg1:T8 Arg2:T381
+R17	ObjectHasProperty Arg1:T381 Arg2:T556
+R18	AttrDeontic Arg1:T9 Arg2:T245
+R19	AttrObject Arg1:T9 Arg2:T383
+R20	DeonticObject Arg1:T245 Arg2:T383
+R21	AttrDeontic Arg1:T11 Arg2:T246
+R22	AttrObject Arg1:T13 Arg2:T384
+R23	AttrObject Arg1:T14 Arg2:T386
+R24	AttrObject Arg1:T14 Arg2:T387
+R25	AttrHasProperty Arg1:T14 Arg2:T193
+R26	AttrObject Arg1:T16 Arg2:T388
+R27	AttrDeontic Arg1:T18 Arg2:T247
+R28	AttrObject Arg1:T18 Arg2:T393
+R29	DeonticObject Arg1:T247 Arg2:T393
+R30	AttrDeontic Arg1:T19 Arg2:T248
+R31	AttrHasProperty Arg1:T19 Arg2:T194
+R32	AttrDeontic Arg1:T20 Arg2:T249
+R33	AttrObject Arg1:T20 Arg2:T394
+R34	DeonticObject Arg1:T249 Arg2:T394
+R35	ObjectHasProperty Arg1:T394 Arg2:T562
+R36	DeonticObject Arg1:T250 Arg2:T395
+R37	DeonticIndObject Arg1:T250 Arg2:T628
+R38	AttrDeontic Arg1:T21 Arg2:T252
+R39	AttrObject Arg1:T21 Arg2:T397
+R40	DeonticObject Arg1:T252 Arg2:T397
+R41	AttrHasProperty Arg1:T21 Arg2:T195
+R42	AttrDeontic Arg1:T22 Arg2:T253
+R43	AttrDeontic Arg1:T23 Arg2:T254
+R44	AttrObject Arg1:T23 Arg2:T398
+R45	AttrObject Arg1:T23 Arg2:T399
+R46	DeonticObject Arg1:T254 Arg2:T398
+R47	DeonticObject Arg1:T254 Arg2:T399
+R48	AttrDeontic Arg1:T24 Arg2:T255
+R49	AttrIndObject Arg1:T24 Arg2:T629
+R50	DeonticIndObject Arg1:T255 Arg2:T629
+R51	AttrDeontic Arg1:T25 Arg2:T256
+R52	AttrObject Arg1:T25 Arg2:T400
+R53	DeonticObject Arg1:T256 Arg2:T400
+R54	AttrDeontic Arg1:T26 Arg2:T257
+R55	AttrDeontic Arg1:T27 Arg2:T258
+R56	AttrHasProperty Arg1:T27 Arg2:T196
+R57	AttrDeontic Arg1:T29 Arg2:T260
+R58	AttrDeontic Arg1:T30 Arg2:T261
+R59	AttrHasProperty Arg1:T30 Arg2:T197
+R60	AttrDeontic Arg1:T31 Arg2:T262
+R61	AttrHasProperty Arg1:T31 Arg2:T198
+R62	AttrDeontic Arg1:T32 Arg2:T263
+R63	AttrHasProperty Arg1:T32 Arg2:T199
+R64	AttrObject Arg1:T33 Arg2:T403
+R65	AttrObject Arg1:T33 Arg2:T404
+R66	AttrDeontic Arg1:T34 Arg2:T265
+R67	AttrObject Arg1:T34 Arg2:T406
+R68	DeonticObject Arg1:T265 Arg2:T406
+R69	DeonticObject Arg1:T266 Arg2:T407
+R70	DeonticObject Arg1:T267 Arg2:T408
+R71	AttrDeontic Arg1:T35 Arg2:T268
+R72	AttrObject Arg1:T35 Arg2:T409
+R73	DeonticObject Arg1:T268 Arg2:T409
+R74	AttrHasProperty Arg1:T35 Arg2:T200
+R75	DeonticObject Arg1:T269 Arg2:T410
+R76	AttrDeontic Arg1:T36 Arg2:T271
+R77	AttrIndObject Arg1:T36 Arg2:T630
+R78	DeonticIndObject Arg1:T271 Arg2:T630
+R79	AttrHasProperty Arg1:T36 Arg2:T201
+R80	AttrDeontic Arg1:T37 Arg2:T272
+R81	DeonticObject Arg1:T273 Arg2:T411
+R82	AttrDeontic Arg1:T38 Arg2:T274
+R83	AttrObject Arg1:T38 Arg2:T412
+R84	DeonticObject Arg1:T274 Arg2:T412
+R85	AttrDeontic Arg1:T39 Arg2:T275
+R86	AttrObject Arg1:T39 Arg2:T413
+R87	DeonticObject Arg1:T275 Arg2:T413
+R88	AttrHasProperty Arg1:T39 Arg2:T202
+R89	AttrDeontic Arg1:T40 Arg2:T276
+R90	AttrDeontic Arg1:T41 Arg2:T277
+R91	AttrObject Arg1:T41 Arg2:T415
+R92	AttrObject Arg1:T41 Arg2:T416
+R93	DeonticObject Arg1:T277 Arg2:T415
+R94	DeonticObject Arg1:T277 Arg2:T416
+R95	AttrHasProperty Arg1:T41 Arg2:T203
+R96	DeonticObject Arg1:T278 Arg2:T417
+R97	DeonticIndObject Arg1:T279 Arg2:T631
+R98	AttrObject Arg1:T42 Arg2:T418
+R99	ObjectHasProperty Arg1:T418 Arg2:T564
+R100	ObjectHasProperty Arg1:T418 Arg2:T565
+R101	ObjectHasProperty Arg1:T418 Arg2:T566
+R102	AttrObject Arg1:T43 Arg2:T419
+R103	AttrObject Arg1:T43 Arg2:T420
+R104	DeonticObject Arg1:T281 Arg2:T421
+R105	AttrObject Arg1:T44 Arg2:T422
+R106	AttrDeontic Arg1:T45 Arg2:T282
+R107	AttrDeontic Arg1:T49 Arg2:T283
+R108	AttrHasProperty Arg1:T49 Arg2:T205
+R109	AttrHasProperty Arg1:T49 Arg2:T206
+R110	DeonticObject Arg1:T284 Arg2:T424
+R111	AttrDeontic Arg1:T51 Arg2:T285
+R112	AttrHasProperty Arg1:T52 Arg2:T207
+R113	AttrHasProperty Arg1:T52 Arg2:T208
+R114	AttrHasProperty Arg1:T53 Arg2:T209
+R115	AttrDeontic Arg1:T54 Arg2:T286
+R116	AttrDeontic Arg1:T55 Arg2:T287
+R117	AttrDeontic Arg1:T56 Arg2:T288
+R118	AttrDeontic Arg1:T57 Arg2:T290
+R119	DeonticObject Arg1:T291 Arg2:T427
+R120	AttrDeontic Arg1:T58 Arg2:T292
+R121	AttrObject Arg1:T58 Arg2:T429
+R122	DeonticObject Arg1:T292 Arg2:T429
+R123	AttrIndObject Arg1:T58 Arg2:T634
+R124	DeonticIndObject Arg1:T292 Arg2:T634
+R125	AttrHasProperty Arg1:T58 Arg2:T210
+R126	AttrHasProperty Arg1:T58 Arg2:T211
+R127	AttrDeontic Arg1:T59 Arg2:T293
+R128	AttrObject Arg1:T59 Arg2:T430
+R129	DeonticObject Arg1:T293 Arg2:T430
+R130	DeonticObject Arg1:T294 Arg2:T431
+R131	AttrObject Arg1:T60 Arg2:T432
+R132	AttrHasProperty Arg1:T60 Arg2:T212
+R133	AttrDeontic Arg1:T60 Arg2:T295
+R134	AttrIndObject Arg1:T60 Arg2:T635
+R135	DeonticIndObject Arg1:T295 Arg2:T635
+R136	AttrDeontic Arg1:T61 Arg2:T296
+R137	DeonticObject Arg1:T297 Arg2:T433
+R138	AttrDeontic Arg1:T62 Arg2:T298
+R139	AttrObject Arg1:T62 Arg2:T434
+R140	DeonticObject Arg1:T298 Arg2:T434
+R141	AttrDeontic Arg1:T63 Arg2:T299
+R142	AttrIndObject Arg1:T63 Arg2:T636
+R143	DeonticIndObject Arg1:T299 Arg2:T636
+R144	DeonticObject Arg1:T300 Arg2:T435
+R145	AttrDeontic Arg1:T64 Arg2:T301
+R146	AttrHasProperty Arg1:T64 Arg2:T213
+R147	AttrDeontic Arg1:T65 Arg2:T302
+R148	AttrHasProperty Arg1:T65 Arg2:T214
+R149	AttrDeontic Arg1:T66 Arg2:T303
+R150	AttrObject Arg1:T66 Arg2:T436
+R151	DeonticObject Arg1:T303 Arg2:T436
+R152	AttrHasProperty Arg1:T66 Arg2:T215
+R153	AttrObject Arg1:T68 Arg2:T437
+R154	AttrHasProperty Arg1:T69 Arg2:T216
+R155	AttrDeontic Arg1:T71 Arg2:T304
+R156	AttrObject Arg1:T71 Arg2:T438
+R157	DeonticObject Arg1:T304 Arg2:T438
+R158	AttrHasProperty Arg1:T71 Arg2:T217
+R159	DeonticObject Arg1:T306 Arg2:T439
+R160	AttrDeontic Arg1:T73 Arg2:T308
+R161	DeonticObject Arg1:T309 Arg2:T441
+R162	ObjectHasProperty Arg1:T441 Arg2:T569
+R163	DeonticObject Arg1:T310 Arg2:T443
+R164	AttrDeontic Arg1:T74 Arg2:T311
+R165	AttrObject Arg1:T74 Arg2:T444
+R166	DeonticObject Arg1:T311 Arg2:T444
+R167	AttrIndObject Arg1:T74 Arg2:T637
+R168	DeonticIndObject Arg1:T311 Arg2:T637
+R169	AttrDeontic Arg1:T75 Arg2:T312
+R170	AttrHasProperty Arg1:T75 Arg2:T219
+R171	AttrDeontic Arg1:T77 Arg2:T313
+R172	AttrObject Arg1:T77 Arg2:T445
+R173	DeonticObject Arg1:T313 Arg2:T445
+R174	AttrHasProperty Arg1:T77 Arg2:T220
+R175	AttrDeontic Arg1:T78 Arg2:T314
+R176	AttrObject Arg1:T78 Arg2:T446
+R177	DeonticObject Arg1:T314 Arg2:T446
+R178	AttrDeontic Arg1:T79 Arg2:T315
+R179	AttrDeontic Arg1:T80 Arg2:T316
+R180	AttrObject Arg1:T80 Arg2:T447
+R181	DeonticObject Arg1:T316 Arg2:T447
+R182	AttrIndObject Arg1:T80 Arg2:T638
+R183	DeonticIndObject Arg1:T316 Arg2:T638
+R184	AttrHasProperty Arg1:T80 Arg2:T221
+R185	AttrIndObject Arg1:T81 Arg2:T639
+R186	AttrDeontic Arg1:T82 Arg2:T320
+R187	AttrObject Arg1:T82 Arg2:T449
+R188	DeonticObject Arg1:T320 Arg2:T449
+R189	AttrIndObject Arg1:T82 Arg2:T640
+R190	DeonticIndObject Arg1:T320 Arg2:T640
+R191	AttrObject Arg1:T83 Arg2:T450
+R192	AttrObject Arg1:T85 Arg2:T451
+R193	AttrDeontic Arg1:T85 Arg2:T321
+R194	AttrDeontic Arg1:T86 Arg2:T323
+R195	AttrObject Arg1:T86 Arg2:T452
+R196	DeonticObject Arg1:T323 Arg2:T452
+R197	AttrObject Arg1:T87 Arg2:T453
+R198	DeonticObject Arg1:T325 Arg2:T454
+R199	DeonticObject Arg1:T325 Arg2:T455
+R200	DeonticObject Arg1:T325 Arg2:T456
+R201	DeonticObject Arg1:T325 Arg2:T457
+R202	DeonticObject Arg1:T327 Arg2:T459
+R203	DeonticObject Arg1:T327 Arg2:T460
+R204	AttrDeontic Arg1:T88 Arg2:T328
+R205	AttrObject Arg1:T88 Arg2:T462
+R206	DeonticObject Arg1:T328 Arg2:T462
+R207	AttrHasProperty Arg1:T88 Arg2:T222
+R208	AttrDeontic Arg1:T89 Arg2:T329
+R209	AttrDeontic Arg1:T90 Arg2:T330
+R210	AttrHasProperty Arg1:T90 Arg2:T223
+R211	AttrDeontic Arg1:T91 Arg2:T331
+R212	AttrObject Arg1:T91 Arg2:T463
+R213	AttrObject Arg1:T91 Arg2:T464
+R214	AttrObject Arg1:T91 Arg2:T465
+R215	DeonticObject Arg1:T331 Arg2:T463
+R216	DeonticObject Arg1:T331 Arg2:T464
+R217	DeonticObject Arg1:T331 Arg2:T465
+R218	AttrHasProperty Arg1:T91 Arg2:T224
+R219	AttrDeontic Arg1:T92 Arg2:T332
+R220	AttrObject Arg1:T92 Arg2:T466
+R221	AttrObject Arg1:T92 Arg2:T467
+R222	DeonticObject Arg1:T332 Arg2:T466
+R223	DeonticObject Arg1:T332 Arg2:T467
+R224	AttrHasProperty Arg1:T92 Arg2:T225
+R225	DeonticObject Arg1:T333 Arg2:T468
+R226	DeonticIndObject Arg1:T333 Arg2:T642
+R227	AttrDeontic Arg1:T93 Arg2:T334
+R228	AttrHasProperty Arg1:T93 Arg2:T227
+R229	DeonticObject Arg1:T335 Arg2:T469
+R230	DeonticIndObject Arg1:T335 Arg2:T643
+R231	AttrDeontic Arg1:T95 Arg2:T336
+R232	AttrObject Arg1:T95 Arg2:T470
+R233	DeonticObject Arg1:T336 Arg2:T470
+R234	AttrHasProperty Arg1:T95 Arg2:T228
+R235	DeonticObject Arg1:T337 Arg2:T471
+R236	DeonticIndObject Arg1:T337 Arg2:T644
+R237	ObjectHasProperty Arg1:T471 Arg2:T571
+R238	DeonticObject Arg1:T338 Arg2:T472
+R239	DeonticObject Arg1:T339 Arg2:T473
+R240	AttrObject Arg1:T96 Arg2:T474
+R241	AttrHasProperty Arg1:T96 Arg2:T230
+R242	AttrHasProperty Arg1:T96 Arg2:T231
+R243	DeonticIndObject Arg1:T340 Arg2:T645
+R244	DeonticObject Arg1:T341 Arg2:T475
+R245	DeonticObject Arg1:T341 Arg2:T476
+R246	ObjectHasProperty Arg1:T475 Arg2:T573
+R247	ObjectHasProperty Arg1:T475 Arg2:T574
+R248	ObjectHasProperty Arg1:T475 Arg2:T575
+R249	ObjectHasProperty Arg1:T476 Arg2:T573
+R250	ObjectHasProperty Arg1:T476 Arg2:T574
+R251	ObjectHasProperty Arg1:T476 Arg2:T575
+R252	AttrDeontic Arg1:T98 Arg2:T342
+R253	AttrObject Arg1:T98 Arg2:T477
+R254	DeonticObject Arg1:T342 Arg2:T477
+R255	ObjectHasProperty Arg1:T477 Arg2:T576
+R256	AttrDeontic Arg1:T99 Arg2:T343
+R257	AttrDeontic Arg1:T100 Arg2:T344
+R258	AttrObject Arg1:T100 Arg2:T478
+R259	DeonticObject Arg1:T344 Arg2:T478
+R260	AttrHasProperty Arg1:T100 Arg2:T233
+R261	AttrHasProperty Arg1:T100 Arg2:T234
+R262	AttrDeontic Arg1:T101 Arg2:T345
+R263	AttrObject Arg1:T101 Arg2:T480
+R264	DeonticObject Arg1:T345 Arg2:T480
+R265	AttrHasProperty Arg1:T101 Arg2:T235
+R266	AttrHasProperty Arg1:T101 Arg2:T236
+R267	AttrDeontic Arg1:T102 Arg2:T346
+R268	AttrDeontic Arg1:T103 Arg2:T347
+R269	AttrObject Arg1:T103 Arg2:T483
+R270	DeonticObject Arg1:T347 Arg2:T483
+R271	AttrObject Arg1:T104 Arg2:T484
+R272	ObjectHasProperty Arg1:T484 Arg2:T581
+R273	ObjectHasProperty Arg1:T485 Arg2:T582
+R274	ObjectHasProperty Arg1:T486 Arg2:T582
+R275	ObjectHasProperty Arg1:T487 Arg2:T582
+R276	ObjectHasProperty Arg1:T488 Arg2:T583
+R277	AttrHasProperty Arg1:T106 Arg2:T237
+R278	AttrObject Arg1:T108 Arg2:T489
+R279	ObjectHasProperty Arg1:T490 Arg2:T584
+R280	ObjectHasProperty Arg1:T491 Arg2:T585
+R281	ObjectHasProperty Arg1:T492 Arg2:T585
+R282	ObjectHasProperty Arg1:T493 Arg2:T585
+R283	ObjectHasProperty Arg1:T494 Arg2:T585
+R284	ObjectHasProperty Arg1:T495 Arg2:T586
+R285	AttrObject Arg1:T110 Arg2:T496
+R286	DeonticObject Arg1:T348 Arg2:T497
+R287	AttrObject Arg1:T113 Arg2:T498
+R288	AttrObject Arg1:T115 Arg2:T499
+R289	AttrIndObject Arg1:T115 Arg2:T646
+R290	ObjectHasProperty Arg1:T499 Arg2:T587
+R291	AttrDeontic Arg1:T116 Arg2:T349
+R292	AttrObject Arg1:T116 Arg2:T500
+R293	DeonticObject Arg1:T349 Arg2:T500
+R294	AttrIndObject Arg1:T116 Arg2:T647
+R295	DeonticIndObject Arg1:T349 Arg2:T647
+R296	ObjectHasProperty Arg1:T500 Arg2:T588
+R297	IndObjectHasProperty Arg1:T647 Arg2:T663
+R298	AttrObject Arg1:T117 Arg2:T501
+R299	AttrObject Arg1:T117 Arg2:T502
+R300	AttrObject Arg1:T117 Arg2:T503
+R301	ObjectHasProperty Arg1:T501 Arg2:T589
+R302	ObjectHasProperty Arg1:T502 Arg2:T589
+R303	ObjectHasProperty Arg1:T503 Arg2:T589
+R304	ObjectHasProperty Arg1:T504 Arg2:T590
+R305	ObjectHasProperty Arg1:T505 Arg2:T590
+R306	AttrDeontic Arg1:T118 Arg2:T350
+R307	AttrObject Arg1:T118 Arg2:T508
+R308	DeonticObject Arg1:T350 Arg2:T508
+R309	AttrObject Arg1:T121 Arg2:T509
+R310	ObjectHasProperty Arg1:T509 Arg2:T591
+R311	AttrObject Arg1:T124 Arg2:T510
+R312	AttrObject Arg1:T125 Arg2:T511
+R313	AttrIndObject Arg1:T125 Arg2:T648
+R314	ObjectHasProperty Arg1:T511 Arg2:T592
+R315	AttrDeontic Arg1:T126 Arg2:T351
+R316	AttrObject Arg1:T126 Arg2:T512
+R317	DeonticObject Arg1:T351 Arg2:T512
+R318	ObjectHasProperty Arg1:T512 Arg2:T593
+R319	AttrDeontic Arg1:T127 Arg2:T352
+R320	AttrObject Arg1:T127 Arg2:T513
+R321	DeonticObject Arg1:T352 Arg2:T513
+R322	AttrIndObject Arg1:T127 Arg2:T649
+R323	DeonticIndObject Arg1:T352 Arg2:T649
+R324	ObjectHasProperty Arg1:T513 Arg2:T594
+R325	AttrObject Arg1:T128 Arg2:T514
+R326	AttrObject Arg1:T129 Arg2:T515
+R327	AttrDeontic Arg1:T131 Arg2:T353
+R328	AttrObject Arg1:T131 Arg2:T517
+R329	DeonticObject Arg1:T353 Arg2:T517
+R330	ObjectHasProperty Arg1:T517 Arg2:T596
+R331	AttrObject Arg1:T133 Arg2:T518
+R332	ObjectHasProperty Arg1:T518 Arg2:T598
+R333	AttrDeontic Arg1:T134 Arg2:T354
+R334	AttrObject Arg1:T136 Arg2:T520
+R335	ObjectHasProperty Arg1:T520 Arg2:T601
+R336	DeonticObject Arg1:T355 Arg2:T522
+R337	ObjectHasProperty Arg1:T522 Arg2:T602
+R338	AttrObject Arg1:T137 Arg2:T523
+R339	ObjectHasProperty Arg1:T523 Arg2:T603
+R340	AttrObject Arg1:T139 Arg2:T524
+R341	ObjectHasProperty Arg1:T524 Arg2:T608
+R342	DeonticObject Arg1:T356 Arg2:T525
+R343	AttrDeontic Arg1:T144 Arg2:T357
+R344	AttrObject Arg1:T146 Arg2:T526
+R345	ObjectHasProperty Arg1:T526 Arg2:T612
+R346	AttrObject Arg1:T148 Arg2:T527
+R347	AttrObject Arg1:T150 Arg2:T528
+R348	AttrObject Arg1:T152 Arg2:T531
+R349	AttrIndObject Arg1:T152 Arg2:T651
+R350	AttrObject Arg1:T153 Arg2:T533
+R351	AttrIndObject Arg1:T153 Arg2:T653
+R352	ObjectHasProperty Arg1:T534 Arg2:T614
+R353	AttrObject Arg1:T154 Arg2:T535
+R354	ObjectHasProperty Arg1:T535 Arg2:T616
+R355	AttrIndObject Arg1:T156 Arg2:T654
+R356	AttrObject Arg1:T157 Arg2:T537
+R357	AttrIndObject Arg1:T159 Arg2:T655
+R358	AttrObject Arg1:T160 Arg2:T538
+R359	AttrObject Arg1:T161 Arg2:T539
+R360	AttrDeontic Arg1:T162 Arg2:T359
+R361	AttrDeontic Arg1:T163 Arg2:T361
+R362	AttrHasProperty Arg1:T164 Arg2:T238
+R363	AttrObject Arg1:T165 Arg2:T540
+R364	AttrDeontic Arg1:T166 Arg2:T362
+R365	AttrObject Arg1:T166 Arg2:T541
+R366	DeonticObject Arg1:T362 Arg2:T541
+R367	ObjectHasProperty Arg1:T541 Arg2:T619
+R368	AttrDeontic Arg1:T168 Arg2:T363
+R369	AttrDeontic Arg1:T169 Arg2:T364
+R370	AttrObject Arg1:T169 Arg2:T542
+R371	DeonticObject Arg1:T364 Arg2:T542
+R372	AttrObject Arg1:T170 Arg2:T543
+R373	AttrObject Arg1:T171 Arg2:T544
+R374	AttrDeontic Arg1:T172 Arg2:T365
+R375	DeonticObject Arg1:T366 Arg2:T545
+R376	DeonticObject Arg1:T367 Arg2:T546
+R377	ObjectHasProperty Arg1:T546 Arg2:T622
+R378	AttrDeontic Arg1:T174 Arg2:T368
+R379	AttrDeontic Arg1:T175 Arg2:T369
+R380	AttrDeontic Arg1:T178 Arg2:T370
+R381	DeonticObject Arg1:T371 Arg2:T547
+R382	DeonticObject Arg1:T372 Arg2:T548
+R383	AttrDeontic Arg1:T179 Arg2:T373
+R384	AttrObject Arg1:T180 Arg2:T549
+R385	AttrIndObject Arg1:T180 Arg2:T659
+R386	AttrObject Arg1:T181 Arg2:T550
+R387	AttrIndObject Arg1:T182 Arg2:T660
+R388	AttrDeontic Arg1:T183 Arg2:T374
+R389	AttrIndObject Arg1:T184 Arg2:T661
+R390	AttrDeontic Arg1:T187 Arg2:T375
+R391	AttrDeontic Arg1:T189 Arg2:T376
+R392	AttrObject Arg1:T189 Arg2:T551
+R393	DeonticObject Arg1:T376 Arg2:T551
+R394	ObjectHasProperty Arg1:T551 Arg2:T625
+R395	AttrObject Arg1:T190 Arg2:T553

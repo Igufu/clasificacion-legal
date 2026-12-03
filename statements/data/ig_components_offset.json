@@ -1,0 +1,6 @@
+{
+  "source": "statements/data/document.txt",
+  "start_marker": "CAPÍTULO III:",
+  "start_offset": 59279,
+  "note": "offsets in ig_components.* + start_offset = offsets in document.txt"
+}

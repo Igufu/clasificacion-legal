@@ -1,4 +1,5 @@
-"""Stage 1: extract Statement No. / Raw Statement / Attribute / Deontic from PLAN_INSUMO.xlsx.
+"""Stage 1: extract Statement No. / Raw Statement and the IG component cells
+(see ig_schema.ROLES / REFERENCE_COLUMNS) from PLAN_INSUMO.xlsx.
 
 Reads sheet "DECRETO 31" (row 1 = merged group labels, row 2 = real header,
 data starts row 3) and writes outputs/statements.json.
@@ -15,20 +16,16 @@ import json
 
 import openpyxl
 
+from ig_schema import REFERENCE_COLUMNS, ROLES
 from paths import STATEMENTS_JSON_PATH, XLSX_PATH, ensure_outputs_dir
 
 SHEET_NAME = "DECRETO 31"
 HEADER_ROW = 2
-REQUIRED_COLUMNS = [
-    "Statement No.",
-    "Raw Statement",
-    "Attribute",
-    "Deontic",
-    "Direct Object (Content)",
-    "Direct Object Property",
-    "Indirect Object (Content)",
-    "Indirect Object Property",
-]
+REQUIRED_COLUMNS = (
+    ["Statement No.", "Raw Statement"]
+    + [r.header for r in ROLES]
+    + [header for _, _, header in REFERENCE_COLUMNS]
+)
 
 
 def find_columns(ws):
@@ -88,50 +85,21 @@ def extract_statements(ws, columns):
             continue
         stmt_no = int(stmt_no_value)
 
-        attribute_value = ws.cell(row=row, column=columns["Attribute"]).value
-        attribute = None if is_blank(attribute_value) else str(attribute_value)
+        def cell_str(header):
+            value = ws.cell(row=row, column=columns[header]).value
+            return None if is_blank(value) else str(value)
 
-        deontic_value = ws.cell(row=row, column=columns["Deontic"]).value
-        deontic = None if is_blank(deontic_value) else str(deontic_value)
-
-        direct_object_value = ws.cell(row=row, column=columns["Direct Object (Content)"]).value
-        direct_object = None if is_blank(direct_object_value) else str(direct_object_value)
-
-        direct_object_property_value = ws.cell(
-            row=row, column=columns["Direct Object Property"]
-        ).value
-        direct_object_property = (
-            None if is_blank(direct_object_property_value) else str(direct_object_property_value)
-        )
-
-        indirect_object_value = ws.cell(row=row, column=columns["Indirect Object (Content)"]).value
-        indirect_object = None if is_blank(indirect_object_value) else str(indirect_object_value)
-
-        indirect_object_property_value = ws.cell(
-            row=row, column=columns["Indirect Object Property"]
-        ).value
-        indirect_object_property = (
-            None
-            if is_blank(indirect_object_property_value)
-            else str(indirect_object_property_value)
-        )
+        record = {"stmt_no": stmt_no, "raw_statement": str(raw_cell)}
+        for role in ROLES:
+            record[role.key] = cell_str(role.header)
+        for key, _, header in REFERENCE_COLUMNS:
+            record[key] = cell_str(header)
 
         deontic_surface_raw = extract_bold_surface(raw_cell)
         deontic_surface = deontic_surface_raw if deontic_surface_raw.strip() else None
 
-        statements.append(
-            {
-                "stmt_no": stmt_no,
-                "raw_statement": str(raw_cell),
-                "attribute": attribute,
-                "deontic": deontic,
-                "deontic_surface": deontic_surface,
-                "direct_object": direct_object,
-                "direct_object_property": direct_object_property,
-                "indirect_object": indirect_object,
-                "indirect_object_property": indirect_object_property,
-            }
-        )
+        record["deontic_surface"] = deontic_surface
+        statements.append(record)
 
     return statements
 

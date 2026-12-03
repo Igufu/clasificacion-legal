@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Revisión IG en INCEpTION — DS 31/24</title>
+<style>
+  @page { size: A4; margin: 15mm 16mm; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: "Segoe UI", -apple-system, "Helvetica Neue", Arial, sans-serif;
+         font-size: 10pt; line-height: 1.45; color: #111; margin: 0; }
+  h1 { font-size: 18pt; margin: 0 0 2pt; }
+  h2 { font-size: 12pt; margin: 14pt 0 4pt; padding-bottom: 2pt; border-bottom: 1px solid #bbb; break-after: avoid; }
+  h3 { font-size: 10.5pt; margin: 9pt 0 2pt; break-after: avoid; }
+  p { margin: 3pt 0 6pt; }
+  .meta { color: #666; font-size: 9pt; margin: 0 0 10pt; }
+  code, pre { font-family: Consolas, Menlo, monospace; font-size: 8.8pt; }
+  code { background: #f1f1f1; padding: 0 3px; border-radius: 2px; }
+  pre { background: #f6f6f6; border: 1px solid #e0e0e0; border-radius: 3px; padding: 7px 9px;
+        white-space: pre-wrap; break-inside: avoid; }
+  table { border-collapse: collapse; width: 100%; margin: 4pt 0 8pt; font-size: 9.2pt; break-inside: avoid; }
+  th, td { border: 1px solid #d0d0d0; padding: 3px 6px; text-align: left; vertical-align: top; }
+  th { background: #f0f0f0; font-weight: 600; }
+  td.n { text-align: right; }
+  ol, ul { margin: 2pt 0 6pt; padding-left: 18pt; }
+  li { margin: 2.5pt 0; }
+  .tag { display: inline-block; padding: 0 5px; border-radius: 2px; font-size: 8.8pt; font-weight: 600; white-space: nowrap; }
+  .t-a { background: #9ccfd8; } .t-ap { background: #d3ecf0; } .t-d { background: #f6c177; }
+  .t-o { background: #c4a7e7; } .t-op { background: #e6dbf6; } .t-i { background: #a6d8a8; } .t-ip { background: #d8efd9; }
+  .box { border: 1px solid #cfd8e3; background: #f5f8fb; border-radius: 4px; padding: 6px 10px; margin: 6pt 0; break-inside: avoid; }
+  .warn { border-color: #e6cf9a; background: #fdf7e8; }
+  .pb { break-before: page; }
+  .check { font-family: "Segoe UI Symbol", sans-serif; }
+</style>
+</head>
+<body>
+
+<h1>Revisión de componentes IG en INCEpTION</h1>
+<p class="meta">DS 31/24 — Plan de prevención y descontaminación atmosférica de la Región Metropolitana. Cómo montar el proyecto en INCEpTION, importar las anotaciones generadas desde <code>PLAN_INSUMO.xlsx</code>, revisarlas a mano y compartir el trabajo. Versión del 2026-12-03.</p>
+
+<h2>1. Qué hay en la carpeta <code>paquete_inception</code></h2>
+<table>
+<thead><tr><th style="width:32%">Archivo</th><th>Para qué</th></tr></thead>
+<tbody>
+<tr><td><code>ig_components.tsv</code></td><td><strong>El decreto ya anotado, desde el Capítulo III.</strong> Es el documento que se importa en INCEpTION: 563 oraciones (una por párrafo), 663 componentes y 395 relaciones.</td></tr>
+<tr><td><code>ig_components_spans.tsv</code></td><td>Lo mismo, pero solo con los componentes, sin relaciones. Úsalo si solo se van a revisar los spans.</td></tr>
+<tr><td><code>ig_components_sample.tsv</code></td><td>Un extracto de 16 oraciones para comprobar que el proyecto quedó bien configurado <em>antes</em> de importar el decreto completo.</td></tr>
+<tr><td><code>lista_revision.xlsx</code></td><td>Lo que hay que revisar, ordenado por prioridad. Cada fila trae el <strong>número de oración</strong> en INCEpTION, el texto a buscar, la celda del Excel original y una columna <em>hecho</em> para ir marcando.</td></tr>
+<tr><td><code>instrucciones_inception.pdf</code></td><td>Este documento.</td></tr>
+</tbody>
+</table>
+<p><strong>El documento empieza en el Capítulo III (Fuentes móviles).</strong> El título, los Vistos y Considerandos y los capítulos I (Introducción) y II (Definiciones) se dejaron fuera: son 232 párrafos sin ningún statement codificado en el Excel, así que no hay nada que revisar ahí.</p>
+<p>Las anotaciones vienen del Excel de codificación IG. Solo se marcó texto que está literalmente en el decreto: lo que el Excel pone entre corchetes (<code>[deberá]</code>, <code>[Titulares de]</code>) es implícito y no se anota. La revisión sirve para corregir lo generado automáticamente y para agregar lo que falte.</p>
+
+<h3>Las etiquetas</h3>
+<table>
+<thead><tr><th>Componente (span)</th><th>Qué es</th><th>Ejemplo en el decreto</th></tr></thead>
+<tbody>
+<tr><td><span class="tag t-a">Attribute</span></td><td>Quién debe, puede o no puede hacer algo.</td><td>Ministerio del Medio Ambiente · buses</td></tr>
+<tr><td><span class="tag t-ap">AttributeProperty</span></td><td>Lo que califica al Attribute.</td><td>destinados a la prestación de servicios de locomoción colectiva urbana…</td></tr>
+<tr><td><span class="tag t-d">Deontic</span></td><td>El modal: obligación, permiso o prohibición.</td><td>deberán · podrá · no podrán</td></tr>
+<tr><td><span class="tag t-o">DirectObject</span></td><td>Sobre qué recae la acción.</td><td>Programa de Incentivos de Reducción de Emisiones…</td></tr>
+<tr><td><span class="tag t-op">DirectObjectProperty</span></td><td>Lo que califica al DirectObject.</td><td>para la flota de vehículos que operen en…</td></tr>
+<tr><td><span class="tag t-i">IndirectObject</span></td><td>Receptor o destinatario secundario.</td><td>Superintendencia del Medio Ambiente</td></tr>
+<tr><td><span class="tag t-ip">IndirectObjectProperty</span></td><td>Lo que califica al IndirectObject.</td><td>(un solo caso)</td></tr>
+</tbody>
+</table>
+<p>Las <strong>relaciones</strong> unen componentes de un mismo statement. Siempre van del primero al segundo:</p>
+<table>
+<thead><tr><th>Relación</th><th>Desde → hasta</th><th>Relación</th><th>Desde → hasta</th></tr></thead>
+<tbody>
+<tr><td><code>AttrDeontic</code></td><td>Attribute → Deontic</td><td><code>DeonticIndObject</code></td><td>Deontic → IndirectObject</td></tr>
+<tr><td><code>AttrObject</code></td><td>Attribute → DirectObject</td><td><code>AttrHasProperty</code></td><td>Attribute → AttributeProperty</td></tr>
+<tr><td><code>DeonticObject</code></td><td>Deontic → DirectObject</td><td><code>ObjectHasProperty</code></td><td>DirectObject → DirectObjectProperty</td></tr>
+<tr><td><code>AttrIndObject</code></td><td>Attribute → IndirectObject</td><td><code>IndObjectHasProperty</code></td><td>IndirectObject → IndirectObjectProperty</td></tr>
+</tbody>
+</table>
+
+<h2>2. Antes de empezar</h2>
+<ul>
+<li>Necesitas INCEpTION funcionando. La forma más simple es la versión <em>standalone</em>: requiere Java; se descarga el <code>.jar</code> desde la página oficial de INCEpTION, se ejecuta y se abre <code>http://localhost:8080</code> en el navegador. La primera vez pide crear la contraseña del usuario <code>admin</code>.</li>
+<li>Si van a trabajar varias personas, lee antes la sección 7: hay que decidir si usan un servidor compartido o si se pasan el proyecto.</li>
+<li>Los nombres de menús de abajo pueden variar un poco según la versión de INCEpTION. El paso 4 (probar con el extracto) sirve para confirmar que todo calza antes de invertir horas.</li>
+</ul>
+
+<h2>3. Configurar el proyecto (una sola vez)</h2>
+<h3>3.1 Proyecto y tagsets</h3>
+<ol>
+<li><strong>Projects → Create new project</strong>. Nombre sugerido: <code>DS31-IG</code>.</li>
+<li>En <strong>Settings → Tagsets</strong>, crea dos tagsets con exactamente estas etiquetas (respetando mayúsculas):
+  <ul>
+  <li><code>IG components</code>: Attribute, AttributeProperty, Deontic, DirectObject, DirectObjectProperty, IndirectObject, IndirectObjectProperty.</li>
+  <li><code>IG relations</code>: AttrDeontic, AttrObject, DeonticObject, AttrIndObject, DeonticIndObject, AttrHasProperty, ObjectHasProperty, IndObjectHasProperty.</li>
+  </ul>
+  En ambos, desactiva la opción que permite a los anotadores agregar etiquetas nuevas.</li>
+</ol>
+<h3>3.2 Capas (Settings → Layers → Create)</h3>
+<table>
+<thead><tr><th>Opción</th><th>Capa de componentes</th><th>Capa de relaciones</th></tr></thead>
+<tbody>
+<tr><td>Name</td><td><code>IGComponent</code></td><td><code>IGRelation</code></td></tr>
+<tr><td>Type</td><td>Span</td><td>Relation; <em>Attach to</em> = <code>IGComponent</code></td></tr>
+<tr><td>Granularity</td><td>Token-level</td><td>—</td></tr>
+<tr><td>Overlap</td><td><strong>No overlap</strong>: un texto tiene una sola etiqueta</td><td>por defecto</td></tr>
+<tr><td>Allow crossing sentence boundaries</td><td>No</td><td><strong>Sí</strong>: 29 relaciones unen oraciones distintas, p. ej. en tablas</td></tr>
+<tr><td>Feature</td><td>tipo String, nombre <code>label</code>, tagset <code>IG components</code> (Required opcional)</td><td>tipo String, nombre <code>label</code>, tagset <code>IG relations</code></td></tr>
+</tbody>
+</table>
+<div class="box"><strong>Una sola feature por capa.</strong> En <em>Name</em> va solo el nombre de la capa (<code>IGComponent</code>). Las 7 etiquetas <strong>no</strong> son features: son los valores de la única feature <code>label</code>, y salen del tagset. Orden de los pasos:
+<ol>
+<li>Completa Name, Type y la sección <em>Behaviors</em> (Granularity, Overlap, crossing sentence boundaries).</li>
+<li><strong>Guarda la capa.</strong> El panel <em>Features</em> suele aparecer recién después de guardar.</li>
+<li>En <em>Features → New</em>, crea <code>label</code>: Type <em>String</em> (a veces aparece como "Primitive: String"), Tagset <code>IG components</code>. Si en el formulario de la feature aparece la casilla <em>Required</em>, márcala (es opcional: solo avisa si queda un componente sin etiqueta). Guarda.</li>
+<li>Repite lo mismo para <code>IGRelation</code>, con el tagset <code>IG relations</code>.</li>
+</ol>
+Al anotar, eliges la capa <code>IGComponent</code> y el desplegable <code>label</code> muestra las 7 etiquetas.</div>
+<p>Los nombres <code>IGComponent</code>, <code>IGRelation</code> y <code>label</code> tienen que ser exactamente esos, porque el archivo los referencia.</p>
+
+<h2>4. Probar con el extracto</h2>
+<ol>
+<li>Ve a <strong>Settings → Documents</strong>, elige <code>ig_components_sample.tsv</code> y el formato <strong>WebAnno TSV</strong> (v3.x / 3.3), e importa.</li>
+<li>Ábrelo desde <strong>Annotation</strong>. En la primera oración deberías ver:
+  <ul>
+  <li><span class="tag t-a">Attribute</span> sobre <em>buses</em>, unido con <code>AttrHasProperty</code> a una <span class="tag t-ap">AttributeProperty</span> sobre <em>destinados a la prestación de servicios…</em>;</li>
+  <li><span class="tag t-d">Deontic</span> sobre <em>deberán</em> y <span class="tag t-o">DirectObject</span> sobre <em>motor</em>, con sus relaciones.</li>
+  </ul>
+  En total, el extracto tiene 13 componentes y 11 relaciones.</li>
+<li>Si se ven, <strong>borra el documento de prueba</strong> y sigue al paso 5.</li>
+</ol>
+<div class="box warn"><strong>Si el texto aparece pero sin anotaciones</strong>, INCEpTION nombró las capas de otra forma. Para averiguar cómo:
+<ol>
+<li>anota cualquier palabra a mano en el extracto;</li>
+<li>exporta ese documento en formato WebAnno TSV;</li>
+<li>abre el archivo exportado con un editor de texto y copia las líneas que empiezan con <code>#T_SP=</code> y <code>#T_RL=</code>;</li>
+<li>envíaselas a quien generó el paquete, para que regenere el archivo con esos nombres (apéndice A).</li>
+</ol></div>
+
+<h2>5. Importar el decreto completo</h2>
+<p>Importa <code>ig_components.tsv</code> igual que el extracto. Cada anotador trabaja sobre su propia copia de las anotaciones importadas.</p>
+<div class="box warn"><strong>Importante:</strong> desde este momento, lo que está en INCEpTION es el trabajo bueno. No vuelvas a importar un archivo nuevo encima del documento, porque se perderían las correcciones. Si llega una versión nueva del paquete, impórtala como un documento <em>aparte</em>.</div>
+
+<h2 class="pb">6. Revisar y anotar</h2>
+<h3>6.1 Cómo se anota (lo básico)</h3>
+<ul>
+<li><strong>Crear un componente:</strong> selecciona el texto con el mouse. En el panel lateral, elige la capa <code>IGComponent</code> y la etiqueta en <code>label</code>.</li>
+<li><strong>Corregir:</strong> haz clic sobre la anotación; en el panel puedes cambiar la etiqueta o borrarla (<em>Delete</em>). Para mover un borde, bórrala y vuelve a crearla.</li>
+<li><strong>Crear una relación:</strong> arrastra desde el componente de origen hasta el de destino (en el sentido de la tabla de la sección 1) y elige la etiqueta en <code>label</code>.</li>
+<li><strong>Ir a un caso de la lista:</strong> usa el número de oración de <code>lista_revision.xlsx</code> (aparece al margen izquierdo del editor) o busca el texto de la columna <em>buscar</em>.</li>
+</ul>
+
+<h3>6.2 Qué revisar, en orden (<code>lista_revision.xlsx</code>)</h3>
+<table>
+<thead><tr><th>Prio.</th><th>Tipo</th><th class="n">Casos</th><th>Qué hacer</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Ocurrencia elegida</td><td class="n">36</td><td>El texto aparece más de una vez en el párrafo y se marcó una de las ocurrencias. Confirma que sea la que corresponde al statement.</td></tr>
+<tr><td>2</td><td>Corchete en conflicto</td><td class="n">18</td><td>El Excel decía p. ej. <code>[Titulares de] calefactores</code>, pero "calefactores" ya está marcado como DirectObject, así que no se puso Attribute. Decide si falta un componente.</td></tr>
+<tr><td>3</td><td>Solo parte explícita</td><td class="n">79</td><td>Se marcó solo lo que estaba fuera de los corchetes (<code>[Titulares de] Buses</code> → <em>buses</em>). Confirma que ese texto cumple el rol en la oración.</td></tr>
+<tr><td>4</td><td>Lista separada</td><td class="n">34</td><td>La celda era una lista (<code>[AND]</code>/<code>[OR]</code>) y se marcó cada elemento por separado. Agrega los que falten.</td></tr>
+<tr><td>5</td><td>Extendido a palabra</td><td class="n">4</td><td>El Excel cortaba una palabra (<em>Ambient</em>) y se marcó la palabra completa. Confirma.</td></tr>
+<tr><td>6</td><td>Property sin núcleo</td><td class="n">36</td><td>Está la Property pero no su componente. Anótalo si aparece en el texto y crea la relación.</td></tr>
+<tr><td>7</td><td>Statement no ubicado</td><td class="n">16</td><td>No se encontró el párrafo (5 statements). Anota sus componentes a mano.</td></tr>
+<tr><td>8</td><td>No literal</td><td class="n">314</td><td>El Excel parafrasea. Anota solo si el componente <em>sí</em> aparece en el texto con otras palabras; si no, déjalo.</td></tr>
+</tbody>
+</table>
+<p>No hace falta revisar todo de una vez: las prioridades 1 a 6 (unos 200 casos) son las que más mejoran la calidad.</p>
+
+<h3>6.3 Reglas para anotar</h3>
+<p>Son las mismas que usó el proceso automático. Si se respetan, el modelo aprende bordes consistentes.</p>
+<ol>
+<li><strong>Solo texto que está en el decreto.</strong> Nada implícito: si el Excel lo pone entre corchetes, no se anota.</li>
+<li><strong>Sin artículo inicial</strong> en Attribute, DirectObject e IndirectObject: <em>Ministerio del Medio Ambiente</em>, no <em>el Ministerio…</em>. Las Property sí incluyen su conector (<em>que…</em>, <em>para…</em>, <em>destinados a…</em>).</li>
+<li><strong>Sin puntuación en los bordes:</strong> ni coma ni punto al inicio o al final.</li>
+<li><strong>Un componente por elemento de una lista:</strong> en <em>A, B y C</em> van tres spans, no uno.</li>
+<li><strong>Una sola etiqueta por texto.</strong> La capa no permite superponer; si dos componentes compiten, decide según la guía IG.</li>
+<li><strong>Deontic = solo el modal:</strong> <em>deberán</em>, <em>podrá</em>, <em>no podrán</em>, <em>solo podrán</em>. El verbo de la acción no va.</li>
+<li><strong>Relaciones solo dentro de un mismo statement</strong> y en el sentido de la tabla.</li>
+</ol>
+<p><em>Opcional:</em> en <strong>Settings → Recommenders</strong> se puede activar el recomendador <em>String matching</em> sobre <code>IGComponent</code>. Sugiere la misma etiqueta donde un texto ya anotado vuelve a aparecer. Acepta cada sugerencia solo si cumple las reglas: que diga <em>deberán</em> no significa que sea el Deontic de ese statement.</p>
+<p>Cuando termines el documento, márcalo como <strong>terminado</strong> (botón <em>Finish document</em> en la barra del editor).</p>
+
+<h2 class="pb">7. Compartir</h2>
+<h3>7.1 Compartir el paquete</h3>
+<p>Basta con compartir la carpeta <code>paquete_inception</code> (unos 1,6 MB): trae todo lo necesario. Súbela a Google Drive, OneDrive o Teams y comparte el enlace de la carpeta, o adjunta los cuatro archivos a un correo. El texto es un decreto público y la carpeta no contiene datos personales.</p>
+
+<h3>7.2 Trabajar varias personas en INCEpTION</h3>
+<p>INCEpTION es una aplicación web. Si corre en tu computador (<code>localhost:8080</code>), solo tú puedes entrar. Hay dos formas de colaborar:</p>
+<table>
+<thead><tr><th style="width:24%">Opción</th><th>Cómo</th><th style="width:25%">Cuándo conviene</th></tr></thead>
+<tbody>
+<tr><td><strong>A. Servidor compartido</strong> (recomendada)</td><td>
+<ol>
+<li>INCEpTION se instala en un equipo al que todos llegan: un servidor del laboratorio o la universidad, o un computador de la red con su dirección IP y el puerto 8080.</li>
+<li>El administrador crea una cuenta por persona en <strong>Administration → Users</strong>.</li>
+<li>En <strong>Settings → Users</strong> del proyecto, agrega a cada persona con su rol: <em>Annotator</em> (anota), <em>Curator</em> (une el trabajo de varios anotadores) o <em>Manager</em> (configura).</li>
+<li>Cada persona entra con su cuenta y ve el proyecto.</li>
+</ol>
+Cambia la contraseña de <code>admin</code> y no expongas el servidor a internet sin protección.</td><td>Varias personas anotando a la vez; ver el avance en un solo lugar.</td></tr>
+<tr><td><strong>B. Pasarse el proyecto</strong></td><td>
+<ol>
+<li>En <strong>Settings → Export</strong>, exporta el proyecto completo como archivo ZIP. Incluye la configuración, las capas y las anotaciones.</li>
+<li>Comparte ese ZIP (Drive, correo).</li>
+<li>La otra persona lo abre en su INCEpTION con <strong>Projects → Import project</strong>.</li>
+<li>Para devolverlo, se repite el camino al revés.</li>
+</ol></td><td>Una persona anota a la vez; no hay servidor disponible.</td></tr>
+</tbody>
+</table>
+<div class="box"><strong>Si dos personas anotan el mismo documento</strong>, cada una tiene su propia versión. INCEpTION las junta en el paso de <strong>Curation</strong>, donde el curador elige qué anotación queda cuando no coinciden. Tener dos anotadores en una parte del decreto sirve además para medir el acuerdo entre anotadores (panel <em>Agreement</em> del proyecto). Ese dato es útil para reportar la calidad del corpus. Si solo anota una persona, no hace falta curación.</div>
+
+<h2>8. Entregar el trabajo terminado</h2>
+<ol>
+<li>Con el documento marcado como terminado, expórtalo en formato <strong>WebAnno TSV</strong> desde el editor o desde <strong>Settings → Export</strong>. Si hubo varios anotadores, exporta la versión curada.</li>
+<li>Envía el archivo con el nombre <code>ig_components_reviewed.tsv</code>. En el repositorio va en <code>inception_import/reviewed/</code>; de ahí sale el conjunto de entrenamiento del modelo.</li>
+</ol>
+
+<h2>Apéndice A — Regenerar el paquete (para quien mantiene el repositorio)</h2>
+<p>Desde la raíz del repositorio <code>clasificacion-legal</code> (en Windows <code>venv/Scripts/python.exe</code>; en macOS/Linux <code>venv/bin/python</code>):</p>
+<pre>python statements/scripts/build_triples.py      # Excel → ig_components.ann
+python statements/scripts/validate_report.py    # debe decir "Validation PASSED"
+python inception_import/brat_to_tsv.py          # → ig_components.tsv + ig_components_sample.tsv
+# imprimir inception_import/instrucciones_inception.html a PDF (mismo nombre, .pdf)
+python inception_import/make_bundle.py          # → lista_revision.xlsx + carpeta paquete_inception/</pre>
+<p>Si INCEpTION nombró las capas de otra forma (sección 4), pasa los nombres de las líneas <code>#T_SP</code> y <code>#T_RL</code> a <code>brat_to_tsv.py</code>:</p>
+<pre>python inception_import/brat_to_tsv.py --span-layer webanno.custom.IGComponent --span-feature label \
+    --rel-layer webanno.custom.IGRelation --rel-feature label</pre>
+
+</body>
+</html>

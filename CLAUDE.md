@@ -22,12 +22,16 @@ train the model.
   The Excel follows this guide; the pipeline does not interpret it, it
   only trusts the Excel.
 - **Source of truth for tags**: `inputs/PLAN_INSUMO.xlsx`, sheet
-  `DECRETO 31`. Columns used:
-  - **E** → Attribute
+  `DECRETO 31`. Columns used (defined once in
+  `statements/scripts/ig_schema.py`):
+  - **E** → Attribute, **F** → AttributeProperty
   - **G** → Deontic
-  - **I** → DirectObject
+  - **I** → DirectObject, **K** → DirectObjectProperty
+  - **L** → IndirectObject, **N** → IndirectObjectProperty
+  - **J**, **M** (Reference to statement) → statement numbers, kept in the
+    jsonl sidecar only, never spans.
 
-Only these three IG roles are in scope right now. Each spreadsheet row =
+Only these seven IG roles are in scope right now. Each spreadsheet row =
 one statement.
 
 ## Literal vs. non-literal
@@ -40,15 +44,26 @@ be anchored to the actual document text:
 - **verbatim**: cell matches after whitespace normalization.
 - **fuzzy**: cell matches after also folding case + Spanish diacritics
   ("amoniaco" → "amoníaco").
-- **non-literal**: bracketed, implicit, or paraphrased — skipped, no span
-  emitted, counted in `statements/reports/literacy.json`.
+- **partial**: only fragments are in the text — the unbracketed part of a
+  bracketed cell (`[Titulares de] Buses` → `buses`; never for Deontic) or
+  some pieces of an `[AND]`/`[OR]`/`;` cell. Each fragment is its own span.
+- **non-literal**: bracketed-only, implicit, or paraphrased — skipped, no
+  span emitted, counted in `statements/reports/literacy.json`.
 
-Current literacy (see `statements/reports/literacy.json`): about one third
-of cells per role make it into standoff; the remaining ~65% are
-non-literal and are intentionally **not** invented onto the text. Do not
+Spans are shaped for NER training (`statements/scripts/span_rules.py`):
+word-aligned, no edge punctuation, no leading article on Attribute /
+DirectObject / IndirectObject, occurrence closest to the row's anchor,
+identical spans shared, and a bracket-stripped span is dropped when it
+overlaps an explicit span of another label. The validator enforces the
+boundary rules and that no two spans overlap.
+
+Current literacy (see `statements/reports/literacy.json`): 40–57% of cells
+per core role are still non-literal (bracketed `[deberá]`, paraphrased
+objects). They are intentionally **not** invented onto the text. Do not
 try to "fix" that ratio by force-matching — the whole point of the
 literacy report is to surface how much of the tagging is implicit, so the
-INCEPTION corpus and the model stay honest.
+INCEPTION corpus and the model stay honest. Hand review in INCEpTION is
+where missing spans get added (`inception_import/README.md`).
 
 ## Repo layout
 
@@ -56,13 +71,14 @@ INCEPTION corpus and the model stay honest.
 inputs/                raw read-only sources (xlsx, xml, pdf)
 statements/
   scripts/             pipeline (excel → spans → brat .ann + reports)
-  data/                document.txt, triples.{ann,txt,jsonl}, filtered.*
+  data/                document.txt, ig_components.{ann,txt,jsonl}, filtered.*
   reports/             join.csv, edge_cases.csv, literacy.json, summary.md
 inception_import/      brat → INCEPTION TSV (WebAnno TSV v3.3)
-                       annotation.conf declares Attribute/Deontic/DirectObject
-                       + 3 relations (AttrDeontic, AttrObject, DeonticObject)
+                       annotation.conf declares the 7 entity labels and
+                       8 relations of ig_schema.py
 visualization/         triples_viz.html (arc diagram + full text + ratio)
 docs/                  reference material (IG matching notes, LLM-NER paper)
+pipeline_walkthrough.{html,pdf}  how the extraction works (HTML is the source)
 ```
 
 `token_classifier/` (training code) is **deleted on the current branch**
@@ -77,29 +93,49 @@ From the repo root, in the project venv:
 venv/bin/python statements/scripts/build_triples.py
 venv/bin/python statements/scripts/validate_report.py
 venv/bin/python visualization/visualize_triples.py
+venv/bin/python inception_import/brat_to_tsv.py    # -> inception_import/*.tsv
 ```
+
+(Windows: `venv/Scripts/python.exe`.)
 
 `validate_report.py` exits non-zero if offsets/ids/endpoints are
 inconsistent. See `statements/README.md` for the per-script map.
 
 Key entry points:
 
+- `statements/scripts/ig_schema.py` — the roles (label ↔ Excel column)
+  and relations. Extractor, validator and viz all read it.
+- All `ig_components.*` outputs (`.ann`, `_spans.ann`, `.txt`, `.jsonl`)
+  start at "CAPÍTULO III:" — the preamble and chapters I–II have no coded
+  statements. Their offsets are relative to that text;
+  `statements/data/ig_components_offset.json` (`start_offset`) gives the
+  shift back to `document.txt`, which stays the full decree.
+- `statements/scripts/span_rules.py` — how one cell becomes spans (NER
+  boundary rules).
 - `statements/scripts/build_triples.py` — per-row literal lookup, writes
-  `triples.ann` (T + binary R lines), `triples.jsonl` (per-row sidecar
-  with cell values, verbatim/fuzzy/non-literal flags, offsets, R ids).
+  `ig_components.ann` (all T + binary R lines in one standoff file) and
+  `ig_components_spans.ann` (same T lines and ids, no R lines — the
+  NER view), and `ig_components.jsonl` (per-row sidecar with cell values,
+  verbatim/fuzzy/non-literal flags, offsets, R ids, statement refs).
 - `statements/scripts/paths.py` — all paths live here; do not hardcode
   elsewhere.
-- `inception_import/brat_to_tsv.py` — turns `triples.ann` + `document.txt`
-  into the TSV that INCEPTION ingests.
+- `inception_import/brat_to_tsv.py` — turns `ig_components.ann` + `.txt`
+  into WebAnno TSV 3.3 (one sentence per line, punctuation as its own
+  token, round-trip checked; TSV offsets = `.ann` offsets).
+  `inception_import/README.md` has the
+  INCEpTION project setup and review workflow. Once hand review starts,
+  the INCEpTION copy is the source of truth — never re-import over it.
 
 ## When working on this repo
 
 - Treat `inputs/` as read-only. Rebuilds of `document.txt` must stay
   byte-equal to the one produced from `leychile_raw.xml` (the loader
   asserts this).
-- Keep Attribute / Deontic / DirectObject as the only entity labels and
-  the three pair relations as the only relations — these mirror
-  `inception_import/annotation.conf` and are what the model will learn.
+- The entity labels and relations are exactly those in `ig_schema.py`;
+  keep `inception_import/annotation.conf` in sync with it by hand — that
+  is what INCEpTION and later the model will learn.
+- `.gitattributes` forces LF on .txt/.ann/.tsv/...; offsets break on a
+  CRLF checkout (Windows `core.autocrlf=true`).
 - Never emit a span for a cell that isn't actually in the document.
   Non-literal cells are a signal, not a bug.
 - Prefer brat `.ann` for span outputs (user preference); JSON sidecars

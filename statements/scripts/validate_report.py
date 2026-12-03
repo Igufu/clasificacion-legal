@@ -1,14 +1,15 @@
-"""Validate triples.ann / triples.jsonl / literacy.json and write
-reports/summary.md.
+"""Validate ig_components.ann / ig_components.jsonl / literacy.json and
+write reports/summary.md.
 
 Checks:
-  - every T line: document.txt[start:end] == text, no newline, label in
-    {Attribute, Deontic, DirectObject}.
+  - every T line: document.txt[start:end] == text, no newline, label one of
+    ig_schema.ENTITY_LABELS, no duplicate (label, start, end).
+  - NER boundaries: every T starts and ends on a word boundary and has no
+    leading/trailing whitespace or `.,;:` (see span_rules.py).
   - T and R ids consecutive; no unparsed lines; no dangling references.
-  - every R line is a binary relation whose arg labels match its own
-    (AttrDeontic -> Attribute+Deontic, AttrObject -> Attribute+DirectObject,
-    DeonticObject -> Deontic+DirectObject), both args point at T lines
-    created from the same statement row (via the jsonl sidecar).
+  - every R line is a binary relation whose arg labels match
+    ig_schema.RELATION_ARG_LABELS, both args point at T lines created from
+    the same statement row (via the jsonl sidecar).
   - the jsonl rows agree with the .ann for every span and every relation
     they declare, and every row with a literal span has a T id for it.
 
@@ -27,19 +28,19 @@ from paths import (
     JOIN_CSV_PATH,
     LITERACY_JSON_PATH,
     SUMMARY_MD_PATH,
-    TRIPLES_ANN_PATH,
-    TRIPLES_JSONL_PATH,
+    IG_ANN_PATH,
+    IG_JSONL_PATH,
+    IG_OFFSET_JSON_PATH,
+    IG_SPANS_ANN_PATH,
+    IG_SPANS_TXT_PATH,
+    IG_TXT_PATH,
     VALIDATION_JSON_PATH,
 )
 from brat_io import load_document_text, read_ann
-
-KEEP_LABELS = ("Attribute", "Deontic", "DirectObject")
-RELATION_ARG_LABELS = {
-    "AttrDeontic":   ("Attribute", "Deontic"),
-    "AttrObject":    ("Attribute", "DirectObject"),
-    "DeonticObject": ("Deontic",  "DirectObject"),
-}
-ROLE_ORDER = ("attribute", "deontic", "object")
+from ig_schema import ENTITY_LABELS as KEEP_LABELS
+from ig_schema import RELATION_ARG_LABELS
+from ig_schema import ROLE_KEYS as ROLE_ORDER
+from span_rules import EDGE_CHARS
 
 
 def check_ann(ann, doc_text):
@@ -68,6 +69,23 @@ def check_ann(ann, doc_text):
                 f"{doc_text[e['start']:e['end']]!r} != {e['text']!r}"
             )
 
+    keys = Counter((e["label"], e["start"], e["end"]) for e in ann["entities"])
+    dups = [k for k, v in keys.items() if v > 1]
+    if dups:
+        errors.append(f"{len(dups)} duplicate (label, start, end) T lines, e.g. {dups[0]}")
+
+    for e in ann["entities"]:
+        s, t = e["start"], e["end"]
+        if s >= t:
+            errors.append(f"T{e['tid']}: empty span")
+            continue
+        if s > 0 and doc_text[s - 1].isalnum() and doc_text[s].isalnum():
+            errors.append(f"T{e['tid']}: starts mid-word ({doc_text[max(0, s - 5):t]!r})")
+        if t < len(doc_text) and doc_text[t].isalnum() and doc_text[t - 1].isalnum():
+            errors.append(f"T{e['tid']}: ends mid-word ({doc_text[s:t + 5]!r})")
+        if doc_text[s] in EDGE_CHARS or doc_text[t - 1] in EDGE_CHARS:
+            errors.append(f"T{e['tid']}: whitespace/punctuation at the edge ({e['text']!r})")
+
     for r in ann["relations"]:
         expected = RELATION_ARG_LABELS.get(r["label"])
         if expected is None:
@@ -86,23 +104,26 @@ def check_jsonl(ann, jsonl_rows):
     ents = {e["tid"]: e for e in ann["entities"]}
     rels = {r["rid"]: r for r in ann["relations"]}
 
-    stmt_of_tid = {}
+    # A T can be shared by several rows (same label + offsets named twice).
+    stmts_of_tid = defaultdict(set)
     for row in jsonl_rows:
         n = row["statement_no"]
         for role in ROLE_ORDER:
-            tid = row[f"{role}_tid"]
-            if tid is None:
-                continue
-            e = ents.get(int(tid[1:]))
-            if e is None:
-                errors.append(f"stmt {n}: {role} tid {tid} missing from .ann")
-                continue
-            if row[f"{role}_span"] != [e["start"], e["end"]] or row[f"{role}_text"] != e["text"]:
-                errors.append(f"stmt {n}: {role} span/text differs from .ann")
-            stmt_of_tid[int(tid[1:])] = n
+            info = row["roles"][role]
+            if info["literal"] != bool(info["spans"]):
+                errors.append(f"stmt {n}: {role} literal flag disagrees with its spans")
+            for sp in info["spans"]:
+                tid = int(sp["tid"][1:])
+                e = ents.get(tid)
+                if e is None:
+                    errors.append(f"stmt {n}: {role} {sp['tid']} missing from .ann")
+                    continue
+                if sp["span"] != [e["start"], e["end"]] or sp["text"] != e["text"]:
+                    errors.append(f"stmt {n}: {role} {sp['tid']} span/text differs from .ann")
+                stmts_of_tid[tid].add(n)
 
-    # Every T must be claimed by exactly one jsonl row.
-    unclaimed = sorted(set(ents) - set(stmt_of_tid))
+    # Every T must be claimed by at least one jsonl row.
+    unclaimed = sorted(set(ents) - set(stmts_of_tid))
     if unclaimed:
         errors.append(f"T lines not referenced by any jsonl row: {unclaimed[:5]}... ({len(unclaimed)} total)")
 
@@ -115,9 +136,31 @@ def check_jsonl(ann, jsonl_rows):
                 continue
             if f"T{r['arg1']}" != rel["arg1"] or f"T{r['arg2']}" != rel["arg2"]:
                 errors.append(f"stmt {row['statement_no']}: {rel['rid']} args mismatch")
-            if stmt_of_tid.get(r["arg1"]) != row["statement_no"] or stmt_of_tid.get(r["arg2"]) != row["statement_no"]:
+            n = row["statement_no"]
+            if n not in stmts_of_tid.get(r["arg1"], ()) or n not in stmts_of_tid.get(r["arg2"], ()):
                 errors.append(f"stmt {row['statement_no']}: {rel['rid']} crosses statement boundary")
     return errors
+
+
+def overlapping_pairs(ann, jsonl_rows):
+    """Informational (not an error): any two T lines whose character ranges
+    overlap, across the whole file. Flat (BIO) NER can't hold both, so these
+    must be resolved when exporting for training."""
+    stmts = defaultdict(set)
+    for row in jsonl_rows:
+        for info in row["roles"].values():
+            for sp in info["spans"]:
+                stmts[int(sp["tid"][1:])].add(row["statement_no"])
+    ents = sorted(ann["entities"], key=lambda e: (e["start"], e["end"]))
+    out = []
+    for i, ea in enumerate(ents):
+        for eb in ents[i + 1:]:
+            if eb["start"] >= ea["end"]:
+                break
+            out.append({"stmt_no": ",".join(str(n) for n in sorted(stmts[ea["tid"]] | stmts[eb["tid"]])),
+                        "a": f"T{ea['tid']} {ea['label']}", "b": f"T{eb['tid']} {eb['label']}",
+                        "a_text": ea["text"], "b_text": eb["text"]})
+    return out
 
 
 def md_table(rows, cols):
@@ -137,17 +180,19 @@ def write_summary(ann, jsonl_rows, join_rows, edge_rows, literacy, errors):
     rel_by_label = Counter(r["label"] for r in ann["relations"])
     entity_by_label = Counter(e["label"] for e in ann["entities"])
 
-    L = ["# v2_triples summary", ""]
+    L = ["# IG components summary", ""]
     L += [
         "Each Excel row is mapped to the statement it describes; its Attribute, "
-        "Deontic and Direct Object cells are looked up in the statement's own "
+        "Attribute Property, Deontic, Direct Object (+ Property) and Indirect "
+        "Object (+ Property) cells are looked up in the statement's own "
         "text, allowing whitespace / case / Spanish accent differences "
         "(so Excel `amoniaco` matches `amoníaco`). Bracketed cells "
-        "(`[Titulares de] Buses`, `[deberá]`, …) are implicit by convention "
-        "and skipped. Any cell that still can't be found is dropped and "
-        "counted in the non-literal ratio below. There is no event trigger: "
-        "every pair of literal spans in the same row becomes one brat binary "
-        "relation (AttrDeontic, AttrObject, DeonticObject).",
+        "contribute only their unbracketed part (`[Titulares de] Buses` -> "
+        "`Buses`; never for Deontic), and `[AND]`/`[OR]`/`;` cells are split into "
+        "fragments. Spans are word-aligned and trimmed (see `span_rules.py`). "
+        "Any cell that still can't be found is dropped and counted as "
+        "non-literal below. Spans of the same row are linked by binary relations: "
+        + ", ".join(RELATION_ARG_LABELS) + ".",
         "",
         f"**Validation: {'PASSED' if not errors else f'FAILED ({len(errors)} errors)'}**",
         "",
@@ -158,11 +203,11 @@ def write_summary(ann, jsonl_rows, join_rows, edge_rows, literacy, errors):
     L += ["## Row outcomes", ""]
     L += md_table(
         [
-            {"status": "complete (A + D + O literal, 3 relations)", "rows": status.get("complete", 0)},
-            {"status": "pair (2 literal roles, 1 relation)",         "rows": status.get("pair", 0)},
-            {"status": "single (1 literal role, 0 relations)",       "rows": status.get("single", 0)},
-            {"status": "no literal span (row kept text, no spans)",  "rows": status.get("no_literal_span", 0)},
-            {"status": "all three cells empty (skipped)",             "rows": status.get("all_cells_empty", 0)},
+            {"status": "complete (Attribute + Deontic + DirectObject literal)", "rows": status.get("complete", 0)},
+            {"status": "partial (2+ literal roles, core not complete)",         "rows": status.get("partial", 0)},
+            {"status": "single (1 literal role)",                               "rows": status.get("single", 0)},
+            {"status": "no literal span (row kept text, no spans)",             "rows": status.get("no_literal_span", 0)},
+            {"status": "all role cells empty (skipped)",                        "rows": status.get("all_cells_empty", 0)},
             {"status": "**Excel rows total**",                        "rows": len(join_rows)},
         ],
         ["status", "rows"],
@@ -176,21 +221,27 @@ def write_summary(ann, jsonl_rows, join_rows, edge_rows, literacy, errors):
         "excluded from the ratio.",
         "",
     ]
+    cols = ["role", "with value", "verbatim", "fuzzy", "partial", "non-literal",
+            "non-literal ratio", "spans", "empty cells"]
     L += md_table(
         [
             {
-                "role": role_data["label"],
-                "with value": role_data["with_value"],
-                "literal": role_data["literal"],
-                "non-literal": role_data["non_literal"],
-                "non-literal ratio": f"{role_data['non_literal_ratio']:.1%}" if role_data["with_value"] else "n/a",
-                "empty cells": role_data["empty"],
+                "role": d["label"],
+                "with value": d["with_value"],
+                "verbatim": d["verbatim"],
+                "fuzzy": d["fuzzy"],
+                "partial": d["partial"],
+                "non-literal": d["non_literal"],
+                "non-literal ratio": f"{d['non_literal_ratio']:.1%}" if d["with_value"] else "n/a",
+                "spans": d["spans"],
+                "empty cells": d["empty"],
             }
             for role in ROLE_ORDER
-            for role_data in [literacy["roles"][role]]
+            for d in [literacy["roles"][role]]
         ],
-        ["role", "with value", "literal", "non-literal", "non-literal ratio", "empty cells"],
+        cols,
     ) + [""]
+    L += [f"Statement location: {literacy['statement_match']}", ""]
 
     L += ["## Spans and relations written", ""]
     rows = [
@@ -213,10 +264,10 @@ def write_summary(ann, jsonl_rows, join_rows, edge_rows, literacy, errors):
     missed = defaultdict(list)
     for row in jsonl_rows:
         for role in ROLE_ORDER:
-            excel = row[f"{role}_excel"]
+            excel = row["roles"][role]["excel"]
             if excel is None or "[" in excel:
                 continue
-            if row[f"{role}_literal"]:
+            if row["roles"][role]["literal"]:
                 continue
             missed[role].append({
                 "stmt_no": row["statement_no"],
@@ -228,17 +279,17 @@ def write_summary(ann, jsonl_rows, join_rows, edge_rows, literacy, errors):
             continue
         L += details(f"{role} ({len(rs)})", md_table(rs, ["stmt_no", "excel_value"]))
 
-    L += ["## Bracketed (implicit) rows", ""]
+    L += ["## Bracketed (implicit) cells with no span", ""]
     L += [
-        "Bracketed Excel values are implicit by convention and never considered "
-        "literal; counted here for reference.",
+        "Bracketed cells whose explicit remainder (if any) is not in the text; "
+        "counted here for reference.",
         "",
     ]
     bracketed = defaultdict(list)
     for row in jsonl_rows:
         for role in ROLE_ORDER:
-            excel = row[f"{role}_excel"]
-            if excel and "[" in excel:
+            excel = row["roles"][role]["excel"]
+            if excel and "[" in excel and not row["roles"][role]["literal"]:
                 bracketed[role].append({"stmt_no": row["statement_no"], "excel_value": excel})
     for role in ROLE_ORDER:
         rs = bracketed[role]
@@ -246,14 +297,38 @@ def write_summary(ann, jsonl_rows, join_rows, edge_rows, literacy, errors):
             continue
         L += details(f"{role} ({len(rs)})", md_table(rs, ["stmt_no", "excel_value"]))
 
-    L += ["## Multi-value cells", "",
-          "Rows whose Excel cell holds several items separated by `;` / newline / `[AND]` / `[OR]`. "
-          "Not split (no cross product): the row contributes at most one T per role.", ""]
-    multi = [r for r in edge_rows if r["kind"] == "multi_value"]
-    if multi:
+    for kind, title, note in (
+        ("split", "Split cells", "Cells split on `[AND]`/`[OR]`/`;` into fragment spans."),
+        ("bracket_stripped", "Bracket-stripped cells", "Only the explicit (unbracketed) part is tagged."),
+        ("snapped", "Spans extended to the end of a word", "The Excel cell stopped mid-word."),
+        ("ambiguous", "Several occurrences in the paragraph", "The one closest to the anchor span was used; check in INCEpTION."),
+    ):
+        rows_k = [r for r in edge_rows if r["kind"] == kind]
+        L += [f"## {title}", "", note, ""]
+        if rows_k:
+            L += details(f"{kind} ({len(rows_k)})",
+                         md_table(rows_k, ["stmt_no", "element", "excel_value", "tid", "note"]))
+
+    L += ["## Orphan properties", "",
+          "Property spans that are literal while their head (Attribute / "
+          "DirectObject / IndirectObject) is not. The span is kept; it just has "
+          "no HasProperty relation.", ""]
+    orphans = [r for r in edge_rows if r["kind"] == "orphan_property"]
+    if orphans:
         L += details(
-            f"multi-value rows ({len(multi)})",
-            md_table(multi, ["stmt_no", "element", "excel_value", "note"]),
+            f"orphan properties ({len(orphans)})",
+            md_table(orphans, ["stmt_no", "element", "excel_value", "tid"]),
+        )
+
+    overlaps = overlapping_pairs(ann, jsonl_rows)
+    L += ["## Overlapping spans", "",
+          "Pairs of T lines whose character ranges overlap. Legal in brat and in "
+          "INCEpTION (layer overlap = any), but flat BIO NER can hold only one, so "
+          "review these in INCEpTION.", ""]
+    if overlaps:
+        L += details(
+            f"overlapping pairs ({len(overlaps)})",
+            md_table(overlaps, ["stmt_no", "a", "b", "a_text", "b_text"]),
         )
 
     with open(SUMMARY_MD_PATH, "w", encoding="utf-8", newline="") as f:
@@ -261,9 +336,18 @@ def write_summary(ann, jsonl_rows, join_rows, edge_rows, literacy, errors):
 
 
 def main():
-    doc_text = load_document_text()
-    ann = read_ann(TRIPLES_ANN_PATH)
-    with open(TRIPLES_JSONL_PATH, encoding="utf-8") as f:
+    # Offsets in ig_components.* refer to ig_components.txt, which must be
+    # document.txt (rebuilt from the XML) from the stored offset on.
+    full_text = load_document_text()
+    with open(IG_OFFSET_JSON_PATH, encoding="utf-8") as f:
+        cut = json.load(f)["start_offset"]
+    doc_text = full_text[cut:]
+    pre_errors = []
+    for path in (IG_TXT_PATH, IG_SPANS_TXT_PATH):
+        if path.read_text(encoding="utf-8") != doc_text:
+            pre_errors.append(f"{path.name} != document.txt[{cut}:]")
+    ann = read_ann(IG_ANN_PATH)
+    with open(IG_JSONL_PATH, encoding="utf-8") as f:
         jsonl_rows = [json.loads(line) for line in f]
     with open(JOIN_CSV_PATH, encoding="utf-8", newline="") as f:
         join_rows = list(csv.DictReader(f))
@@ -272,7 +356,10 @@ def main():
     with open(LITERACY_JSON_PATH, encoding="utf-8") as f:
         literacy = json.load(f)
 
-    errors = check_ann(ann, doc_text) + check_jsonl(ann, jsonl_rows)
+    errors = pre_errors + check_ann(ann, doc_text) + check_jsonl(ann, jsonl_rows)
+    spans_ann = read_ann(IG_SPANS_ANN_PATH)
+    if spans_ann["relations"] or spans_ann["other"] or spans_ann["entities"] != ann["entities"]:
+        errors.append(f"{IG_SPANS_ANN_PATH.name} is not exactly the T lines of {IG_ANN_PATH.name}")
 
     with open(VALIDATION_JSON_PATH, "w", encoding="utf-8") as f:
         json.dump(

@@ -2,202 +2,261 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<title>Pipeline Excel → brat — clasificacion-legal</title>
+<title>Pipeline Excel → brat → INCEpTION — componentes IG</title>
 <style>
-  @page { size: A4; margin: 16mm 16mm; }
+  @page { size: A4; margin: 15mm 15mm; }
   html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   body {
-    font-family: -apple-system, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
-    font-size: 10pt; line-height: 1.4; color: #111; margin: 0;
+    font-family: "Segoe UI", -apple-system, "Helvetica Neue", Arial, sans-serif;
+    font-size: 9.8pt; line-height: 1.42; color: #111; margin: 0;
   }
-  h1 { font-size: 16pt; margin: 0 0 2pt; }
-  h2 { font-size: 11.5pt; margin: 14pt 0 4pt; padding-bottom: 2pt; border-bottom: 1px solid #bbb; }
-  h3 { font-size: 10.5pt; margin: 8pt 0 2pt; color: #222; }
-  .meta { color: #666; font-size: 9pt; margin: 0 0 10pt; }
-  code, pre { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 9pt; }
+  h1 { font-size: 17pt; margin: 0 0 2pt; }
+  h2 { font-size: 11.5pt; margin: 13pt 0 4pt; padding-bottom: 2pt; border-bottom: 1px solid #bbb;
+       break-after: avoid; }
+  h3 { font-size: 10.2pt; margin: 8pt 0 2pt; color: #222; break-after: avoid; }
+  p { margin: 3pt 0 5pt; }
+  .meta { color: #666; font-size: 9pt; margin: 0 0 8pt; }
+  code, pre, .mono { font-family: Consolas, "SF Mono", Menlo, monospace; font-size: 8.6pt; }
   code { background: #f1f1f1; padding: 0 3px; border-radius: 2px; }
   pre {
     background: #f6f6f6; border: 1px solid #e0e0e0; border-radius: 3px;
-    padding: 8px 10px; margin: 4pt 0; white-space: pre; line-height: 1.3;
+    padding: 7px 9px; margin: 4pt 0; white-space: pre-wrap; line-height: 1.32;
+    break-inside: avoid;
   }
-  table { border-collapse: collapse; width: 100%; margin: 4pt 0 8pt; font-size: 9pt; }
-  th, td { border: 1px solid #d0d0d0; padding: 4px 6px; text-align: left; vertical-align: top; }
+  table { border-collapse: collapse; width: 100%; margin: 4pt 0 8pt; font-size: 8.8pt; break-inside: avoid; }
+  th, td { border: 1px solid #d0d0d0; padding: 3px 6px; text-align: left; vertical-align: top; }
   th { background: #f0f0f0; font-weight: 600; }
-  ul, ol { margin: 2pt 0 6pt; padding-left: 18pt; }
-  li { margin: 1pt 0; }
-  .tag { display: inline-block; padding: 0 5px; border-radius: 2px; font-size: 8.5pt; font-weight: 600; }
-  .t-a { background: #e3f2fd; color: #0d47a1; }
-  .t-d { background: #f3e5f5; color: #4a148c; }
-  .t-o { background: #e8f5e9; color: #1b5e20; }
+  td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+  ul, ol { margin: 2pt 0 6pt; padding-left: 17pt; }
+  li { margin: 2pt 0; }
+  .tag { display: inline-block; padding: 0 5px; border-radius: 2px; font-size: 8.4pt; font-weight: 600; white-space: nowrap; }
+  .t-a  { background: #9ccfd8; } .t-ap { background: #d3ecf0; }
+  .t-d  { background: #f6c177; }
+  .t-o  { background: #c4a7e7; } .t-op { background: #e6dbf6; }
+  .t-i  { background: #a6d8a8; } .t-ip { background: #d8efd9; }
   .ok { color: #157f3f; font-weight: 600; }
   .warn { color: #a06500; font-weight: 600; }
+  .part { color: #23446b; font-weight: 600; }
   .bad { color: #a81c1c; font-weight: 600; }
-  .mono { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 9pt; }
-  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8pt; }
-  .pb { page-break-before: always; }
+  .box { border: 1px solid #cfd8e3; background: #f5f8fb; border-radius: 4px; padding: 6px 10px; margin: 6pt 0; break-inside: avoid; }
+  .pb { break-before: page; }
+  .diagram { margin: 4pt 0 2pt; break-inside: avoid; }
+  .iter li { margin: 4pt 0; }
 </style>
 </head>
 <body>
 
-<h1>Pipeline Excel → brat standoff</h1>
-<p class="meta">Qué palabras exactas termina escribiendo <code>build_triples.py</code> en <code>triples.ann</code>, y por qué.</p>
+<h1>Pipeline Excel → brat → INCEpTION (componentes IG)</h1>
+<p class="meta">Cómo <code>statements/scripts/build_triples.py</code> convierte las celdas de <code>PLAN_INSUMO.xlsx</code> en el archivo standoff <code>statements/data/ig_components.ann</code>, qué decisiones se tomaron para que sirva como gold de NER y cómo se pasa a INCEpTION para revisarlo a mano. Números del run del 2026-12-03.</p>
 
-<h2>Lo que quieres saber en una línea</h2>
-<p>Por cada fila del Excel, el pipeline intenta <strong>ubicar el string de cada celda E/G/I dentro del párrafo del decreto</strong>. Si lo encuentra, emite una T line con <strong>el substring literal del decreto en esas posiciones</strong> (no el string del Excel). Si no, lo descarta y lo cuenta en reports.</p>
+<h2>En una línea</h2>
+<p>Para cada fila del Excel se ubica el párrafo del decreto. Las celdas de <strong>Attribute, Attribute Property, Deontic, Direct/Indirect Object y sus Property</strong> se buscan dentro de ese párrafo y se convierten en spans con bordes limpios y consistentes. Nunca se inventa texto: lo que el Excel describe pero el decreto no dice queda sin span y se cuenta. Los spans de una misma fila se unen con relaciones binarias. El resultado se exporta a WebAnno TSV 3.3 y se importa en INCEpTION para revisarlo a mano.</p>
 
-<h2>Los cuatro insumos</h2>
+<h2>Decisiones para entrenar un buen NER</h2>
+<p>Un modelo de NER aprende tanto de lo que está etiquetado como de lo que <em>no</em> lo está. Por eso importan dos cosas: (1) no perder entidades que sí están en el texto y (2) que la misma entidad tenga siempre los mismos bordes. Cada decisión de abajo apunta a una de las dos.</p>
 <table>
-<tr><td><code>inputs/PLAN_INSUMO.xlsx</code></td><td>Hoja <code>DECRETO 31</code>. Header en fila 2, data desde fila 3. Columnas usadas: <strong>Statement No.</strong>, <strong>Raw Statement</strong>, <strong>Attribute</strong> (E), <strong>Deontic</strong> (G), <strong>Direct Object (Content)</strong> (I).</td></tr>
-<tr><td><code>inputs/leychile_raw.xml</code></td><td>Export oficial del DS 31/24.</td></tr>
-<tr><td><code>statements/data/document.txt</code></td><td>Texto plano reconstruido del XML. Fuente única de offsets.</td></tr>
-<tr><td><code>inputs/Notas guia_IG2_DS31....pdf</code></td><td>No la lee el pipeline. La respetó el coder al llenar el Excel.</td></tr>
+<thead><tr><th style="width:23%">Decisión</th><th>Por qué</th><th style="width:21%">Efecto en este run</th></tr></thead>
+<tbody>
+<tr><td><strong>Recuperar párrafos</strong> cuyo <em>Raw Statement</em> no calza entero</td><td>Si el párrafo no se ubica, se pierden todas las celdas de la fila. El Excel trae los títulos de tabla entre corchetes (<code>[Tabla VI-15: …]</code>) o erratas. El párrafo se ancla por el prefijo más largo que calza y el sufijo que lo sigue, solo dentro de una ventana del tamaño del <em>Raw Statement</em>.</td><td>305 exactos + <strong>55 anclados</strong>; quedan 5 sin ubicar (antes 50 filas perdidas)</td></tr>
+<tr><td><strong>Parte explícita</strong> de las celdas con corchetes</td><td>En IG, los corchetes marcan las palabras que el codificador agregó. El resto sí está en el texto: <code>[Titulares de] Buses</code> → <code>buses</code>. Dejarlo sin etiqueta le enseña al modelo que "buses" no es Attribute. <em>Excepción:</em> Deontic (<code>no [podrán]</code> dejaría solo "no").</td><td>+79 spans (74 Attribute, 5 DirectObject), tier <span class="part">partial</span></td></tr>
+<tr><td><strong>Separar</strong> <code>[AND]</code>/<code>[OR]</code>/<code>;</code></td><td>Una lista de elementos se anota con un span por elemento. Los fragmentos de menos de 3 caracteres o compuestos solo de palabras vacías no se buscan.</td><td>34 celdas → spans por fragmento</td></tr>
+<tr><td><strong>Alinear a palabras</strong></td><td>Un span que empieza o termina a mitad de palabra no calza con los tokens. Si la celda terminaba cortada (<code>Medio Ambient</code>, <code>podrá</code>→<code>podrán</code>), se extiende hasta el final de la palabra (máximo 3 caracteres). Si el match empieza a mitad de palabra, se descarta.</td><td>4 spans extendidos; 0 spans que crucen palabras</td></tr>
+<tr><td><strong>Bordes consistentes</strong></td><td>El Excel escribe a veces <code>El Ministerio…</code> y a veces <code>Ministerio…</code>, con o sin punto final. Se quitan la puntuación de los bordes, un conector inicial (<code>y</code>, <code>o</code>) y el artículo inicial en Attribute y Object.</td><td>33 artículos y 2 conectores quitados</td></tr>
+<tr><td><strong>Ocurrencia más cercana</strong></td><td>Si el texto aparece varias veces en el párrafo, se elige la ocurrencia más cercana a su componente ancla: Deontic → Attribute, Object → Deontic, Property → su núcleo.</td><td>36 casos marcados <code>ambiguous</code> para revisar</td></tr>
+<tr><td><strong>Sin duplicados ni solapamientos</strong></td><td>Un NER plano (BIO) solo admite una etiqueta por token. Los spans idénticos de varias filas se escriben una sola vez y se comparten. Si la parte explícita de un corchete choca con un span explícito de otra etiqueta, gana el explícito.</td><td>9 descartados (<code>conflict_dropped</code>); 0 solapamientos</td></tr>
+<tr><td><strong>Ámbito de entrenamiento</strong></td><td>Fuera de los statements ubicados nadie anotó nada, así que esas líneas no son negativos confiables. El jsonl guarda <code>statement_span</code> para que el exportador de entrenamiento use solo esas líneas (más las que se anoten a mano).</td><td>360 statements con párrafo</td></tr>
+<tr><td><strong>Etiquetas</strong></td><td>Se mantienen las 7 de la guía para anotar. IndirectObjectProperty tiene 1 solo ejemplo, así que al entrenar se fusiona con DirectObjectProperty si después de la revisión sigue con menos de ~20.</td><td>(decisión para el exportador)</td></tr>
+</tbody>
 </table>
+<p>Todas las reglas de spans están en <code>statements/scripts/span_rules.py</code>. El validador exige bordes alineados a palabras, sin puntuación en los bordes, sin duplicados y sin solapamientos.</p>
+
+<h2>Columnas del Excel → etiquetas brat</h2>
+<table>
+<thead><tr><th>Col.</th><th>Header en el Excel</th><th>Etiqueta</th><th class="n">Celdas con valor</th><th class="n">Spans</th></tr></thead>
+<tbody>
+<tr><td>E</td><td>Attribute</td><td><span class="tag t-a">Attribute</span></td><td class="n">323</td><td class="n">190</td></tr>
+<tr><td>F</td><td>Attribute Property</td><td><span class="tag t-ap">AttributeProperty</span></td><td class="n">73</td><td class="n">48</td></tr>
+<tr><td>G</td><td>Deontic</td><td><span class="tag t-d">Deontic</span></td><td class="n">323</td><td class="n">138</td></tr>
+<tr><td>I</td><td>Direct Object (Content)</td><td><span class="tag t-o">DirectObject</span></td><td class="n">322</td><td class="n">177</td></tr>
+<tr><td>K</td><td>Direct Object Property</td><td><span class="tag t-op">DirectObjectProperty</span></td><td class="n">100</td><td class="n">72</td></tr>
+<tr><td>L</td><td>Indirect Object (Content)</td><td><span class="tag t-i">IndirectObject</span></td><td class="n">43</td><td class="n">37</td></tr>
+<tr><td>N</td><td>Indirect Object Property</td><td><span class="tag t-ip">IndirectObjectProperty</span></td><td class="n">1</td><td class="n">1</td></tr>
+<tr><td>J, M</td><td>(Reference to statement)</td><td>— solo en el jsonl (<code>references</code>)</td><td class="n">60 / 0</td><td class="n">—</td></tr>
+</tbody>
+</table>
+<p>Hay más spans que celdas cuando una celda se separó en fragmentos, y menos cuando la celda no es literal.</p>
 
 <h2>Flujo</h2>
-<pre>leychile_raw.xml ──► document_extractor.build_document_text() ──► document.txt
-PLAN_INSUMO.xlsx ──► excel_to_json.extract_statements()         ──► [stmts]
-                                                                     │
- brat_io.load_document_text()  ─── reconstruye y compara ===     document.txt
-                                                                     │
- compute_statement_spans()  ────── span (start,end) por statement ◄──┘
-                                                                     │
- extract_row()  ──────────────────  por celda: verbatim|fuzzy|non_literal
-                                                                     │
- collect_entities_and_relations()  T ids por label, R ids por par en la fila
-                                                                     │
- write_outputs()  ────────────────  triples.ann + triples.txt + triples.jsonl
-                                    + reports/join.csv + edge_cases.csv
-                                    + reports/literacy.json</pre>
+<pre>leychile_raw.xml ─► build_document_text() ─► document.txt (LF; comparado byte a byte)
+PLAN_INSUMO.xlsx ─► extract_statements()  ─► 365 filas {raw_statement, 7 roles, 2 refs}
+        │
+compute_statement_spans()   exacto → o anclado por prefijo/sufijo → o no encontrado
+        │
+extract_row()               por rol, en orden Attribute → Deontic → Object → Property (para anclar)
+   └ classify_cell()        fragmentos → búsqueda plegada → alinear a palabras → recortar bordes → elegir ocurrencia
+        │
+drop_conflicting_bracket_spans()   la parte explícita de un corchete pierde contra un span explícito
+        │
+collect_entities_and_relations()   T compartidos por (etiqueta, inicio, fin); R por relación del esquema
+        │
+ig_components.ann / .jsonl, reports/*   ─►  validate_report.py  ─►  brat_to_tsv.py  ─►  INCEpTION</pre>
 
-<h2>Qué saca <code>excel_to_json</code> de cada fila</h2>
-<pre>{
-  stmt_no:          int (col. Statement No.)
-  raw_statement:    str(celda Raw Statement)      ← se usa para localizar el párrafo
-  attribute:        str (col. E) o None
-  deontic:          str (col. G) o None            ← el canónico; puede venir "[deberá]"
-  direct_object:    str (col. I) o None
-  deontic_surface:  concat de los runs en NEGRITA dentro de Raw Statement, o None
-}</pre>
-<p class="meta">Nota: <code>deontic_surface</code> se extrae pero <strong>no</strong> se usa en <code>build_triples.py</code> (lo usaba el tagger legacy).</p>
+<h2>De celda a spans</h2>
+<pre>celda vacía                                     → sin span ("empty cell")
+párrafo no ubicado                              → sin span
+fragmentos = celda entera   (o partida por [AND]/[OR]/; si entera no aparece)
+por fragmento:
+   con "[":  Deontic → se omite; otro rol → se busca solo lo que está fuera de los corchetes
+   < 3 caracteres o solo palabras vacías        → se omite
+   búsqueda plegada (espacios, mayúsculas, tildes) dentro del párrafo
+   descarta ocurrencias que empiezan a mitad de palabra; extiende hasta 3 caracteres al final
+   recorta bordes (.,;: espacios), conector inicial y artículo inicial (Attribute / Object)
+   elige la ocurrencia más cercana al ancla
+tier de la celda:  verbatim | fuzzy (celda entera)   partial (fragmentos)   non_literal (nada)</pre>
 
-<h2>Cómo se localiza el párrafo del statement</h2>
-<p><code>compute_statement_spans()</code> recorre los statements en orden con un cursor. Para cada uno llama <code>find_statement_span(doc, raw_statement, search_from=cursor)</code>:</p>
-<ol>
-<li><code>doc.find(raw_statement, cursor)</code>. Si cae, span = <code>(idx, idx+len)</code>.</li>
-<li>Si no, <code>doc.find(raw_statement)</code> desde el inicio.</li>
-<li>Si no, colapsa whitespace en ambos lados (<code>normalize_with_map</code>: runs de <code>\s</code> → un solo espacio; guarda <code>index_map</code>) y busca sobre eso, primero desde el cursor normalizado, luego desde 0. Traduce el offset normalizado de vuelta con el map.</li>
-</ol>
-<p>Si los 3 intentos fallan, el statement <strong>no tiene span</strong> y ninguna de sus celdas se emite. El cursor avanza al <code>end</code> del hit tras cada éxito (orden del Excel ≈ orden del documento).</p>
-
-<h2>Cómo decide literal vs. no-literal por celda</h2>
-<p><code>extract_row()</code>, para cada rol en orden <code>[attribute, deontic, object]</code>:</p>
-<pre>value = celda normalizada (runs de whitespace colapsados, strip)
-
-if value is None                   → non_literal   "empty cell"
-if stmt_span is None               → non_literal   "statement span not found"
-if "[" in value                    → non_literal   "bracketed (implicit) Excel value"
-hit = find_literal(doc, stmt_span, value)
-if hit is None                     → non_literal   "not found even after folding"
-else                               → literal       tier = verbatim | fuzzy</pre>
-
-<h3>Qué hace <code>find_literal</code></h3>
-<p>Se restringe a <code>doc_text[stmt_span.start : stmt_span.end]</code> (solo mira dentro del párrafo) y llama <code>find_diacritic_insensitive(substr, value)</code>:</p>
-<ol>
-<li>Colapsa whitespace en <em>value</em> y en <em>substr</em> (guarda map hacia offsets originales).</li>
-<li>Aplica NFD y descarta <em>combining marks</em>, luego <code>lower()</code>, en ambos (guarda un segundo map).</li>
-<li>Busca el <em>needle</em> plegado en el <em>haystack</em> plegado con <code>str.find</code>.</li>
-<li>Compone los dos maps y devuelve <code>(start_original, end_original, doc_text[start_original:end_original])</code>.</li>
-</ol>
-<p><code>reject_multiline</code> descarta el match si el substring devuelto contiene <code>\n</code> o <code>\r</code> (brat no permite spans multi-línea).</p>
-
-<h3>Verbatim vs. fuzzy</h3>
-<p>Una vez hay hit, <code>_match_tier</code> compara el value del Excel (whitespace-colapsado) contra el texto <em>matched</em> del documento (whitespace-colapsado):</p>
-<ul>
-<li><span class="ok">verbatim</span>: iguales. Diferían solo en whitespace.</li>
-<li><span class="warn">fuzzy</span>: distintos. Hizo falta el plegado de mayúsculas o diacríticos para encajar.</li>
-</ul>
-
-<h2>Qué palabra exactamente queda en la T line</h2>
-<p>El texto de la T line es <strong>siempre <code>doc_text[start:end]</code></strong>, no el valor del Excel. Es decir: conserva la capitalización, las tildes y el whitespace interno <em>del decreto</em>. El Excel solo sirvió como consulta.</p>
-
-<h3>Ejemplos</h3>
+<h3>Ejemplos reales</h3>
 <table>
-<thead><tr><th>Excel (celda)</th><th>Párrafo del decreto</th><th>Tier</th><th>Texto en la T line</th></tr></thead>
+<thead><tr><th>St.</th><th>Rol</th><th>Celda Excel</th><th>Tier</th><th>Span(s)</th></tr></thead>
 <tbody>
-<tr><td class="mono">amoniaco</td><td class="mono">…emite amoníaco a la atmósfera…</td><td><span class="warn">fuzzy</span></td><td class="mono">amoníaco</td></tr>
-<tr><td class="mono">Buses</td><td class="mono">…los buses del sistema…</td><td><span class="warn">fuzzy</span></td><td class="mono">buses</td></tr>
-<tr><td class="mono">deberán contar con filtro</td><td class="mono">… deberán contar con filtro …</td><td><span class="ok">verbatim</span></td><td class="mono">deberán contar con filtro</td></tr>
-<tr><td class="mono">[Titulares de] Buses</td><td>— (tiene <code>[</code>)</td><td><span class="bad">non_literal</span></td><td>— no se emite</td></tr>
-<tr><td class="mono">cumplir con la normativa</td><td>no aparece como tal</td><td><span class="bad">non_literal</span></td><td>— no se emite</td></tr>
+<tr><td>1</td><td><span class="tag t-a">Attribute</span></td><td class="mono">[Titulares de] Buses</td><td><span class="part">partial</span></td><td class="mono">buses</td></tr>
+<tr><td>21</td><td><span class="tag t-op">DirectObjectProperty</span></td><td class="mono">para vehículos propulsados exclusivamente con electricidad, [AND] que excluyan el uso de combustibles fósiles, [AND] que cumplan los requisitos técnicos…</td><td><span class="part">partial</span></td><td class="mono">3 spans, uno por fragmento, sin la coma final</td></tr>
+<tr><td>11</td><td><span class="tag t-a">Attribute</span></td><td class="mono">el Ministerio de Transportes y Telecomunicaciones, a través…</td><td><span class="ok">verbatim</span></td><td class="mono">Ministerio de Transportes y Telecomunicaciones, a través…</td></tr>
+<tr><td>163</td><td><span class="tag t-d">Deontic</span></td><td class="mono">podrá</td><td><span class="warn">fuzzy</span></td><td class="mono">podrán (extendido hasta el final de la palabra)</td></tr>
+<tr><td>230</td><td><span class="tag t-a">Attribute</span></td><td class="mono">[Titulares de] calefactores</td><td><span class="bad">non_literal</span></td><td>— "calefactores" es DirectObject explícito en esa fila</td></tr>
+<tr><td>—</td><td><span class="tag t-d">Deontic</span></td><td class="mono">[deberá]</td><td><span class="bad">non_literal</span></td><td>— implícito: no está en el texto</td></tr>
 </tbody>
 </table>
 
-<h2>Cómo se arman los IDs de brat</h2>
-<h3>T lines</h3>
-<p>Pasada en este orden exacto: <strong>todos los Attribute en orden de statement</strong>, luego <strong>todos los Deontic</strong>, luego <strong>todos los DirectObject</strong>. IDs consecutivos desde <code>T1</code>. Formato:</p>
-<pre>T{n}\t{Label} {start} {end}\t{doc_text[start:end]}</pre>
+<h2>Relaciones</h2>
+<p>Se emite un R por cada relación del esquema y por cada par de spans de la <strong>misma fila</strong>. Si un Object se separó en 3 fragmentos, el Deontic queda unido a los 3. El número junto a cada etiqueta es la cantidad emitida en este run.</p>
+<div class="diagram">
+<svg viewBox="0 0 840 262" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif" font-size="11">
+  <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+  <g fill="none" stroke="#666" stroke-width="1.3">
+    <path d="M105,110 C105,80 315,80 315,110" marker-end="url(#ar)"/>
+    <path d="M315,110 C315,80 525,80 525,110" marker-end="url(#ar)"/>
+    <path d="M105,110 C105,50 525,50 525,110" marker-end="url(#ar)"/>
+    <path d="M315,110 C315,50 735,50 735,110" marker-end="url(#ar)"/>
+    <path d="M105,110 C105,15 735,15 735,110" marker-end="url(#ar)"/>
+    <path d="M105,146 L105,208" marker-end="url(#ar)"/>
+    <path d="M525,146 L525,208" marker-end="url(#ar)"/>
+    <path d="M735,146 L735,208" marker-end="url(#ar)"/>
+  </g>
+  <g fill="#222" text-anchor="middle" stroke="#fff" stroke-width="4" paint-order="stroke">
+    <text x="210" y="84">AttrDeontic · 89</text>
+    <text x="420" y="84">DeonticObject · 81</text>
+    <text x="250" y="60">AttrObject · 96</text>
+    <text x="600" y="60">DeonticIndObject · 16</text>
+    <text x="420" y="34">AttrIndObject · 20</text>
+  </g>
+  <g fill="#222" text-anchor="start" stroke="#fff" stroke-width="4" paint-order="stroke">
+    <text x="112" y="182">AttrHasProperty · 43</text>
+    <text x="532" y="182">ObjectHasProperty · 49</text>
+    <text x="742" y="176">IndObject-</text>
+    <text x="742" y="189">HasProperty · 1</text>
+  </g>
+  <g stroke="#555" stroke-width="0.8">
+    <rect x="25"  y="110" width="160" height="36" rx="5" fill="#9ccfd8"/>
+    <rect x="235" y="110" width="160" height="36" rx="5" fill="#f6c177"/>
+    <rect x="445" y="110" width="160" height="36" rx="5" fill="#c4a7e7"/>
+    <rect x="655" y="110" width="160" height="36" rx="5" fill="#a6d8a8"/>
+    <rect x="25"  y="210" width="160" height="36" rx="5" fill="#d3ecf0"/>
+    <rect x="445" y="210" width="160" height="36" rx="5" fill="#e6dbf6"/>
+    <rect x="655" y="210" width="160" height="36" rx="5" fill="#d8efd9"/>
+  </g>
+  <g fill="#111" text-anchor="middle" font-weight="600">
+    <text x="105" y="132">Attribute (E)</text>
+    <text x="315" y="132">Deontic (G)</text>
+    <text x="525" y="132">DirectObject (I)</text>
+    <text x="735" y="132">IndirectObject (L)</text>
+    <text x="105" y="232">AttributeProperty (F)</text>
+    <text x="525" y="232">DirectObjectProperty (K)</text>
+    <text x="735" y="232">IndirectObjectProperty (N)</text>
+  </g>
+</svg>
+</div>
+<p>Una Property literal cuyo núcleo no lo es queda como span sin relación (<code>orphan_property</code>, 36 casos).</p>
 
-<h3>R lines</h3>
-<p>Por cada statement, itera sobre los pares de roles presentes (orden fijo <code>attribute &lt; deontic &lt; object</code>) y emite todas las combinaciones:</p>
-<table>
-<thead><tr><th>Par</th><th>Label</th><th>Arg1</th><th>Arg2</th></tr></thead>
-<tbody>
-<tr><td>attr + deontic</td><td><code>AttrDeontic</code></td><td>T del Attribute</td><td>T del Deontic</td></tr>
-<tr><td>attr + object</td><td><code>AttrObject</code></td><td>T del Attribute</td><td>T del DirectObject</td></tr>
-<tr><td>deontic + object</td><td><code>DeonticObject</code></td><td>T del Deontic</td><td>T del DirectObject</td></tr>
-</tbody>
-</table>
-<pre>R{n}\t{Label} Arg1:T{a} Arg2:T{b}</pre>
-<p>No hay eventos, ni trigger, ni nested. Si solo hay un rol literal en la fila, no hay R lines; igual queda la T.</p>
-
-<h2>Outputs</h2>
-<h3><code>statements/data/</code></h3>
-<table>
-<tr><td><code>triples.ann</code></td><td>Las T lines, luego las R lines. Es lo que importas a INCEPTION vía <code>brat_to_tsv.py</code>.</td></tr>
-<tr><td><code>triples.txt</code></td><td>Copia byte-a-byte de <code>document.txt</code> (brat exige <code>.txt</code> al lado del <code>.ann</code>).</td></tr>
-<tr><td><code>triples.jsonl</code></td><td>Una línea por fila del Excel: valor, literal/tier/reason/span/T id por rol + lista de R ids. Es el sidecar para auditar.</td></tr>
-</table>
-
-<h3><code>statements/reports/</code></h3>
-<table>
-<tr><td><code>join.csv</code></td><td>Tabla por statement: status, # roles literales, # relaciones, y por rol excel/literal/tid/text/reason. El primero que miras.</td></tr>
-<tr><td><code>edge_cases.csv</code></td><td>Flags <code>empty_cell</code>, <code>non_literal</code>, <code>multi_value</code> (celda con <code>;</code>, newline, <code>[AND]</code>/<code>[OR]</code> — <strong>no se parte</strong>, se anota como un solo span si cae).</td></tr>
-<tr><td><code>literacy.json</code></td><td>Conteos agregados: verbatim/fuzzy/non_literal/empty por rol; AttrDeontic/AttrObject/DeonticObject por relación; statuses (<code>complete</code>, <code>pair</code>, <code>single</code>, <code>no_literal_span</code>, <code>all_cells_empty</code>).</td></tr>
-<tr><td><code>summary.md</code>, <code>validation.json</code></td><td>El validador chequea offsets, texto coincide con <code>doc_text[start:end]</code>, ids consecutivos, args de R lines válidos y en la misma fila, consistencia con el jsonl. Sale ≠0 si algo falla.</td></tr>
-</table>
+<h3>Ejemplo — Statement 1 en <code>ig_components.ann</code></h3>
+<pre>T1    Attribute 84 89                   buses
+T191  AttributeProperty 90 235         destinados a la prestación de servicios de locomoción colectiva urbana en la Provincia de Santiago y en las comunas de San Bernardo y Puente Alto
+T239  Deontic 444 451                     deberán
+T377  DirectObject 466 471                motor
+R1    AttrDeontic Arg1:T1 Arg2:T239
+R2    AttrObject Arg1:T1 Arg2:T377
+R3    DeonticObject Arg1:T239 Arg2:T377
+R4    AttrHasProperty Arg1:T1 Arg2:T191</pre>
+<p class="meta">En el archivo real los separadores son tabs. Los offsets parten en el Capítulo III (sumar 59279 para obtener la posición en <code>document.txt</code>). En la versión anterior, esta fila no tenía Attribute (<code>[Titulares de] Buses</code> se descartaba entero) y por eso tampoco tenía relaciones con él.</p>
 
 <h2>Números del último run</h2>
 <table>
-<thead><tr><th>Rol</th><th>verbatim</th><th>fuzzy</th><th>non_literal</th><th>empty</th><th>%&nbsp;no-literal (de las con valor)</th></tr></thead>
+<thead><tr><th>Rol</th><th class="n">con valor</th><th class="n">verbatim</th><th class="n">fuzzy</th><th class="n">partial</th><th class="n">no-literal</th><th class="n">% no-lit.</th><th class="n">spans</th><th class="n">antes</th></tr></thead>
 <tbody>
-<tr><td><span class="tag t-a">Attribute</span></td><td>106</td><td>10</td><td>207</td><td>42</td><td class="warn">64%</td></tr>
-<tr><td><span class="tag t-d">Deontic</span></td><td>103</td><td>3</td><td>217</td><td>42</td><td class="warn">67%</td></tr>
-<tr><td><span class="tag t-o">DirectObject</span></td><td>90</td><td>23</td><td>209</td><td>43</td><td class="warn">65%</td></tr>
+<tr><td><span class="tag t-a">Attribute</span></td><td class="n">323</td><td class="n">109</td><td class="n">12</td><td class="n">74</td><td class="n">128</td><td class="n">40%</td><td class="n">190</td><td class="n">116</td></tr>
+<tr><td><span class="tag t-ap">AttributeProperty</span></td><td class="n">73</td><td class="n">35</td><td class="n">1</td><td class="n">7</td><td class="n">30</td><td class="n">41%</td><td class="n">48</td><td class="n">24</td></tr>
+<tr><td><span class="tag t-d">Deontic</span></td><td class="n">323</td><td class="n">132</td><td class="n">7</td><td class="n">0</td><td class="n">184</td><td class="n">57%</td><td class="n">138</td><td class="n">106</td></tr>
+<tr><td><span class="tag t-o">DirectObject</span></td><td class="n">322</td><td class="n">101</td><td class="n">25</td><td class="n">26</td><td class="n">170</td><td class="n">53%</td><td class="n">177</td><td class="n">113</td></tr>
+<tr><td><span class="tag t-op">DirectObjectProperty</span></td><td class="n">100</td><td class="n">52</td><td class="n">8</td><td class="n">5</td><td class="n">35</td><td class="n">35%</td><td class="n">72</td><td class="n">55</td></tr>
+<tr><td><span class="tag t-i">IndirectObject</span></td><td class="n">43</td><td class="n">27</td><td class="n">8</td><td class="n">1</td><td class="n">7</td><td class="n">16%</td><td class="n">37</td><td class="n">34</td></tr>
+<tr><td><span class="tag t-ip">IndirectObjectProperty</span></td><td class="n">1</td><td class="n">1</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">0%</td><td class="n">1</td><td class="n">1</td></tr>
+<tr><td><strong>Total</strong></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="n"><strong>663</strong></td><td class="n">449</td></tr>
 </tbody>
 </table>
-<p>Relaciones: <code>AttrDeontic</code>=38, <code>AttrObject</code>=46, <code>DeonticObject</code>=54. Status: complete=18, pair=84, single=113, no_literal_span=108, all_cells_empty=42.</p>
+<p><strong>395 relaciones</strong> (antes 199). Filas: complete = 41, partial = 157, single = 98, sin spans = 27, todas las celdas vacías = 42. Validación: <span class="ok">PASSED</span>.</p>
+<p>Lo que sigue sin span es honesto. Deontic es no-literal casi siempre por <code>[deberá]</code> implícito (165 celdas). DirectObject, porque el Excel parafrasea el objeto (165 celdas "no está"). Eso es lo que hay que completar a mano en INCEpTION si el componente sí aparece con otras palabras.</p>
 
-<h2>Cómo correrlo</h2>
-<pre>cd /Users/igufumin/Documents/clasificacion-legal
-venv/bin/python statements/scripts/build_triples.py
-venv/bin/python statements/scripts/validate_report.py
-venv/bin/python visualization/visualize_triples.py
+<h2 class="pb">Pasar a INCEpTION</h2>
+<p>La guía completa, paso a paso, está en <code>inception_import/README.md</code>. En resumen:</p>
+<ol>
+<li><strong>Generar los TSV</strong>: <code>python inception_import/brat_to_tsv.py</code> escribe <code>ig_components.tsv</code> (el decreto desde el Capítulo III: 563 líneas, 663 spans, 395 relaciones), <code>ig_components_spans.tsv</code> (lo mismo sin relaciones) y <code>ig_components_sample.tsv</code> (un extracto de 16 líneas). El preámbulo y los capítulos I–II (232 líneas) no tienen ningún statement, así que todas las salidas <code>ig_components.*</code> (standoff con y sin relaciones, y los TSV) empiezan en el Capítulo III; el desplazamiento respecto de <code>document.txt</code> queda en <code>statements/data/ig_components_offset.json</code> (59279). El script relee lo que escribió y falla si algo no calza.</li>
+<li><strong>Crear el proyecto</strong> con dos tagsets cerrados: <code>IG components</code> (7 etiquetas) e <code>IG relations</code> (8 etiquetas).</li>
+<li><strong>Crear las capas</strong>:
+  <ul>
+  <li><code>IGComponent</code>: span, granularidad por token, <em>sin solapamiento</em>, feature String <code>label</code>.</li>
+  <li><code>IGRelation</code>: relación unida a IGComponent, <em>permite cruzar oraciones</em> (29 relaciones lo necesitan), feature String <code>label</code>.</li>
+  </ul></li>
+<li><strong>Probar con el extracto</strong> (formato WebAnno TSV 3.3). Deberías ver <code>buses</code> → <code>AttrHasProperty</code> → <code>destinados a…</code>. Si no aparecen anotaciones, los nombres internos no calzan: exporta un documento de prueba, mira la línea <code>#T_SP</code> y vuelve a generar los TSV con <code>--span-layer/--span-feature/…</code>.</li>
+<li><strong>Importar el decreto completo.</strong> Desde ese momento, INCEpTION es la fuente de verdad: no vuelvas a importar encima.</li>
+<li><strong>Revisar</strong> usando <code>statements/reports/edge_cases.csv</code> como lista de trabajo: ambiguous (36), conflict_dropped (9), bracket_stripped (79), split (34), snapped (4), los 5 statements no ubicados y, después, los ~350 no-literales "not found".</li>
+<li><strong>Exportar</strong> en WebAnno TSV 3.3 a <code>inception_import/reviewed/</code> para el paso de entrenamiento.</li>
+</ol>
+<h3>Formato del TSV</h3>
+<ul>
+<li>Una "oración" de INCEpTION por línea no vacía de <code>document.txt</code>, es decir, un párrafo o ítem del decreto.</li>
+<li>Tokens: palabras (<code>19.300</code>, <code>MP2,5</code> e <code>III-8</code> quedan juntos) y cada signo de puntuación por separado, para poder mover un borde a mano justo antes de una coma. Además, los tokens se cortan en cada borde de span.</li>
+<li>Cada span lleva su id (<code>Attribute[1]</code>, igual al número de T). Cada relación va en la fila del primer token del destino; la columna <code>BT_</code> apunta al primer token del origen (<code>1-5[1_191]</code>). Es la misma convención que usa TSV para las dependencias.</li>
+<li>Los caracteres reservados del formato se escapan (<code>\;</code>, <code>\*</code>, <code>\_</code>).</li>
+</ul>
+<h3>Convenciones para anotar a mano</h3>
+<p>Son las mismas reglas del pipeline, para que el modelo vea bordes consistentes:</p>
+<ul>
+<li>Solo texto que está en el decreto.</li>
+<li>Sin artículo inicial en Attribute y Object; sin puntuación en los bordes.</li>
+<li>Un span por elemento de una lista.</li>
+<li>Una sola etiqueta por texto.</li>
+<li>El Deontic es solo el modal (<code>deberán</code>, <code>no podrán</code>).</li>
+<li>Las relaciones van en la dirección del esquema.</li>
+</ul>
+<p>El recomendador <em>String matching</em> ayuda a etiquetar igual el mismo texto en otros lugares, pero cada sugerencia hay que aceptarla a mano.</p>
 
-# preparar INCEPTION:
-cp statements/data/triples.ann inception_import/document.ann
-cp statements/data/triples.txt inception_import/document.txt
-venv/bin/python inception_import/brat_to_tsv.py   # → inception_import/document.tsv</pre>
+<h2>Para iterar</h2>
+<ol class="iter">
+<li><strong>Exportador de entrenamiento</strong> (siguiente paso): pasar el TSV revisado a spans, restringirlo a las líneas de statements ubicados o anotadas a mano, aplicar el mapeo de etiquetas raras y separar train/dev por artículo (no por línea) para evitar fugas entre statements del mismo párrafo.</li>
+<li><strong>Columna J</strong> (60 filas que remiten a otro statement): ¿relación entre filas? Hoy solo está en el jsonl.</li>
+<li><strong>Deontic implícito con el modal presente</strong>: hay 3 celdas <code>[deberá]</code> cuyo modal sí aparece en el párrafo. Se respetó al codificador; conviene revisarlas en INCEpTION.</li>
+<li><strong>5 statements no ubicados</strong> (267, 329, 339, 347, 349): el <em>Raw Statement</em> difiere demasiado del texto. Hay que anotarlos a mano.</li>
+</ol>
 
 <h2>Dónde está cada cosa en el código</h2>
 <table>
-<tr><td>Extracción del texto</td><td><code>statements/scripts/document_extractor.py</code> · <code>build_document_text()</code></td></tr>
-<tr><td>Lectura del Excel</td><td><code>statements/scripts/excel_to_json.py</code> · <code>extract_statements()</code></td></tr>
-<tr><td>Localizar párrafo</td><td><code>statements/scripts/tag_attribute.py</code> · <code>find_statement_span()</code></td></tr>
-<tr><td>Match literal con plegado</td><td><code>statements/scripts/matching.py</code> · <code>find_diacritic_insensitive()</code>, <code>normalize_with_map()</code>, <code>strip_diacritics_with_map()</code></td></tr>
-<tr><td>Decisión por celda</td><td><code>statements/scripts/build_triples.py</code> · <code>extract_row()</code>, <code>find_literal()</code>, <code>_match_tier()</code></td></tr>
-<tr><td>T/R y escritura</td><td><code>build_triples.py</code> · <code>collect_entities_and_relations()</code>, <code>write_outputs()</code></td></tr>
-<tr><td>Validación</td><td><code>statements/scripts/validate_report.py</code></td></tr>
-<tr><td>brat → WebAnno TSV v3.3</td><td><code>inception_import/brat_to_tsv.py</code></td></tr>
+<tr><td>Roles, columnas y relaciones</td><td><code>statements/scripts/ig_schema.py</code></td></tr>
+<tr><td>Reglas celda → spans (NER)</td><td><code>statements/scripts/span_rules.py</code> · <code>fragments_of()</code>, <code>locate_fragment()</code>, <code>align_to_words()</code>, <code>trim_edges()</code></td></tr>
+<tr><td>Ubicar el párrafo</td><td><code>build_triples.py</code> · <code>compute_statement_spans()</code>, <code>anchor_statement()</code></td></tr>
+<tr><td>Decisión por celda y conflictos</td><td><code>build_triples.py</code> · <code>classify_cell()</code>, <code>extract_row()</code>, <code>drop_conflicting_bracket_spans()</code></td></tr>
+<tr><td>T/R, reportes</td><td><code>build_triples.py</code> · <code>collect_entities_and_relations()</code>, <code>assemble_outputs()</code>, <code>write_literacy()</code></td></tr>
+<tr><td>Validación</td><td><code>validate_report.py</code> · <code>check_ann()</code> (bordes NER, duplicados), <code>check_jsonl()</code>, <code>overlapping_pairs()</code></td></tr>
+<tr><td>brat → WebAnno TSV 3.3</td><td><code>inception_import/brat_to_tsv.py</code> · <code>tokenize()</code>, <code>build_tsv()</code>, <code>check_round_trip()</code></td></tr>
+<tr><td>Guía de INCEpTION</td><td><code>inception_import/README.md</code></td></tr>
 </table>
 
 </body>

@@ -1,7 +1,7 @@
 {
   "passed": true,
-  "entities": 335,
-  "relations": 138,
+  "entities": 663,
+  "relations": 395,
   "jsonl_rows": 323,
   "errors": []
 }

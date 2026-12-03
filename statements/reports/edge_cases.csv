@@ -1,787 +1,880 @@
 kind,stmt_no,element,excel_value,tid,note
-non_literal,1,attribute,[Titulares de] Buses,,bracketed (implicit) Excel value
+bracket_stripped,1,attribute,[Titulares de] Buses,T1,only the unbracketed (explicit) part is tagged
+non_literal,1,direct_object_property,cuyas emisiones contaminantes no superen niveles máximos literales a1 [OR] a2,,"Excel value not found in statement, even after whitespace / case / accent folding"
 empty_cell,2,attribute,,,Excel column E is empty
 empty_cell,2,deontic,,,Excel column G is empty
-empty_cell,2,object,,,Excel column I is empty
+empty_cell,2,direct_object,,,Excel column I is empty
 empty_cell,3,attribute,,,Excel column E is empty
 empty_cell,3,deontic,,,Excel column G is empty
-empty_cell,3,object,,,Excel column I is empty
+empty_cell,3,direct_object,,,Excel column I is empty
 empty_cell,4,attribute,,,Excel column E is empty
 empty_cell,4,deontic,,,Excel column G is empty
-empty_cell,4,object,,,Excel column I is empty
+empty_cell,4,direct_object,,,Excel column I is empty
 empty_cell,5,attribute,,,Excel column E is empty
 empty_cell,5,deontic,,,Excel column G is empty
-empty_cell,5,object,,,Excel column I is empty
+empty_cell,5,direct_object,,,Excel column I is empty
 empty_cell,6,attribute,,,Excel column E is empty
 empty_cell,6,deontic,,,Excel column G is empty
-empty_cell,6,object,,,Excel column I is empty
-non_literal,7,attribute,[Titulares de] Buses,,bracketed (implicit) Excel value
+empty_cell,6,direct_object,,,Excel column I is empty
+bracket_stripped,7,attribute,[Titulares de] Buses,T2,only the unbracketed (explicit) part is tagged
+non_literal,7,attribute_property,cuyos motores sean mecánicamente aptos para cumplir con niveles máximo de un estándar superior a los exigidos por las normas de emisión vigentes,,"Excel value not found in statement, even after whitespace / case / accent folding"
 non_literal,8,attribute,[Titulares de Buses],,bracketed (implicit) Excel value
-non_literal,8,object,mismos procesos de análisis técnicos para homologación estandares vigentes,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,8,attribute_property,cuyos motores sean mecánicamente aptos para cumplir con niveles máximo de un estándar superior a los exigidos por las normas de emisión vigentes,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,8,direct_object,mismos procesos de análisis técnicos para homologación estandares vigentes,,"Excel value not found in statement, even after whitespace / case / accent folding"
 non_literal,10,deontic,[deberá],,bracketed (implicit) Excel value
-non_literal,10,object,Programa de incentivos de Reducción de Emisiones y de Eficiencia Energetica,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,10,direct_object,Programa de incentivos de Reducción de Emisiones y de Eficiencia Energetica,,"Excel value not found in statement, even after whitespace / case / accent folding"
 non_literal,11,deontic,[deberá],,bracketed (implicit) Excel value
-non_literal,12,attribute,[Titulares de] Buses,,statement span not found in document
-non_literal,12,deontic,solo podrán,,statement span not found in document
-empty_cell,12,object,,,Excel column I is empty
-non_literal,13,object,Programa de implementación de una zona de baja emisión en la RMS,,"Excel value not found in statement, even after whitespace / case / accent folding"
+bracket_stripped,12,attribute,[Titulares de] Buses,T6,only the unbracketed (explicit) part is tagged
+empty_cell,12,direct_object,,,Excel column I is empty
+snapped,13,attribute,El Ministerio de Transportes y Telecomunicaciones en conjunto con el Ministerio del Medio Ambient,T7,extended to word end: 'Ministerio de Transportes y Telecomunicaciones en conjunto con el Ministerio del Medio Ambiente'
+non_literal,13,direct_object,Programa de implementación de una zona de baja emisión en la RMS,,"Excel value not found in statement, even after whitespace / case / accent folding"
+orphan_property,13,direct_object_property,que considere una restricción al ingreso de vehículos pesados con antigüedad superior a 12 años.,T555,property is literal but its head (DirectObject) is not; span kept without a HasProperty relation
 empty_cell,14,attribute,,,Excel column E is empty
 empty_cell,14,deontic,,,Excel column G is empty
-empty_cell,14,object,,,Excel column I is empty
+empty_cell,14,direct_object,,,Excel column I is empty
 non_literal,15,deontic,[deberá],,bracketed (implicit) Excel value
 non_literal,16,attribute,[Ministerio de Transportes y Telecomunicaciones],,bracketed (implicit) Excel value
 non_literal,16,deontic,[deberá],,bracketed (implicit) Excel value
 empty_cell,17,attribute,,,Excel column E is empty
 empty_cell,17,deontic,,,Excel column G is empty
-empty_cell,17,object,,,Excel column I is empty
-non_literal,18,attribute,[Titulares de] Vehículos,,statement span not found in document
-non_literal,18,deontic,deberán,,statement span not found in document
-non_literal,18,object,Límites [Tabla III-7: Límites de emisión por cilindrada],,statement span not found in document
+empty_cell,17,direct_object,,,Excel column I is empty
+bracket_stripped,18,attribute,[Titulares de] Vehículos,T9,only the unbracketed (explicit) part is tagged
+bracket_stripped,18,direct_object,Límites [Tabla III-7: Límites de emisión por cilindrada],T383,only the unbracketed (explicit) part is tagged
+ambiguous,18,direct_object,Límites [Tabla III-7: Límites de emisión por cilindrada],T383,2 occurrences; picked the one closest to the anchor
+non_literal,19,attribute,"El Ministerio de Energía, en conjunto con el Ministerio de Transportes y Telecomunicaciones y el Ministerio del Medio Ambiente, en un plazo de 12 meses desde la entrada en vigencia del presente Decreto, promoverán el establecimiento de un marco no",,"Excel value not found in statement, even after whitespace / case / accent folding"
 non_literal,19,deontic,[deberán],,bracketed (implicit) Excel value
-non_literal,19,object,establecimiento de marco normativo estandares eficiencia energética,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,19,direct_object,establecimiento de marco normativo estandares eficiencia energética,,"Excel value not found in statement, even after whitespace / case / accent folding"
+orphan_property,19,direct_object_property,parque vehicular,T557,property is literal but its head (DirectObject) is not; span kept without a HasProperty relation
 non_literal,20,deontic,[deberá],,bracketed (implicit) Excel value
-non_literal,20,object,estrategia de incentivos,,"Excel value not found in statement, even after whitespace / case / accent folding"
-non_literal,21,object,cupo exclusivo de al menos 5% de las nuevas inscripciones,,"Excel value not found in statement, even after whitespace / case / accent folding"
-non_literal,22,attribute,"[Titulares de] vehículo comercial, transporte de carga y transporte de pasajeros, incluyendo furgones escolares",,bracketed (implicit) Excel value
+non_literal,20,direct_object,estrategia de incentivos,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,20,direct_object_property,para compra de vehiculos de cero y baja emisión,,"Excel value not found in statement, even after whitespace / case / accent folding"
+ambiguous,21,attribute,Ministerio de Transportes y Telecomunicaciones,T11,2 occurrences; picked the one closest to the anchor
+non_literal,21,direct_object,cupo exclusivo de al menos 5% de las nuevas inscripciones,,"Excel value not found in statement, even after whitespace / case / accent folding"
+split,21,direct_object_property,"para vehículos propulsados exclusivamente con electricidad, [AND] que excluyan el uso de combustibles fósiles, [AND] que cumplan los requisitos técnicos que defina el Ministerio de Transportes y Telecomunicaciones.",T558 T559 T560,3 fragment span(s)
+orphan_property,21,direct_object_property,"para vehículos propulsados exclusivamente con electricidad, [AND] que excluyan el uso de combustibles fósiles, [AND] que cumplan los requisitos técnicos que defina el Ministerio de Transportes y Telecomunicaciones.",T558 T559 T560,property is literal but its head (DirectObject) is not; span kept without a HasProperty relation
+bracket_stripped,22,attribute,"[Titulares de] vehículo comercial, transporte de carga y transporte de pasajeros, incluyendo furgones escolares",T12,only the unbracketed (explicit) part is tagged
 non_literal,22,deontic,[no deben],,bracketed (implicit) Excel value
-non_literal,22,object,su motor,,"Excel value not found in statement, even after whitespace / case / accent folding"
-non_literal,23,attribute,[Titulares de] vehículos en reparación/en labores de reparto,,bracketed (implicit) Excel value
+non_literal,22,direct_object,su motor,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,23,attribute,[Titulares de] vehículos en reparación/en labores de reparto,,"Excel value not found in statement, even after whitespace / case / accent folding"
 non_literal,23,deontic,[pueden],,bracketed (implicit) Excel value
-non_literal,23,object,su motor,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,23,direct_object,su motor,,"Excel value not found in statement, even after whitespace / case / accent folding"
 non_literal,24,deontic,[deberán],,bracketed (implicit) Excel value
-non_literal,24,object,medida [prohibición de operación del motor de vehículos detenidos por más de 5 minutos. ART 13],,bracketed (implicit) Excel value
+bracket_stripped,24,direct_object,medida [prohibición de operación del motor de vehículos detenidos por más de 5 minutos. ART 13],T384,only the unbracketed (explicit) part is tagged
 non_literal,25,attribute,[Carabineros de Chile e inspectores fiscales y municipales],,bracketed (implicit) Excel value
 non_literal,25,deontic,[deberán],,bracketed (implicit) Excel value
-non_literal,26,attribute,[Titulares de] vehículos motorizados de encendido por chispa (ciclo Otto),,bracketed (implicit) Excel value
+bracket_stripped,26,attribute,[Titulares de] vehículos motorizados de encendido por chispa (ciclo Otto),T14,only the unbracketed (explicit) part is tagged
 non_literal,26,deontic,no [podrán],,bracketed (implicit) Excel value
-multi_value,26,object,"emisión continua de humo visible negro, gris [OR] azul",,';'/newline or [AND]/[OR]; NOT split and no literal span
-non_literal,26,object,"emisión continua de humo visible negro, gris [OR] azul",,bracketed (implicit) Excel value
-non_literal,27,attribute,[Titulares de] vehículos motor diésel,,bracketed (implicit) Excel value
+split,26,direct_object,"emisión continua de humo visible negro, gris [OR] azul",T386 T387,2 fragment span(s)
+bracket_stripped,27,attribute,[Titulares de] vehículos motor diésel,T15,only the unbracketed (explicit) part is tagged
 non_literal,27,deontic,no [podrán],,bracketed (implicit) Excel value
-non_literal,27,object,emisión continuada por el tubo de escape por mas de 5 segundos,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,27,direct_object,emisión continuada por el tubo de escape por mas de 5 segundos,,"Excel value not found in statement, even after whitespace / case / accent folding"
 non_literal,28,deontic,[deberán],,bracketed (implicit) Excel value
-non_literal,28,object,"medida [prohibición emisión continua de humo visible negro, gris o azul, excepto vapor de agua (humo blanco), . ART 14]",,bracketed (implicit) Excel value
+bracket_stripped,28,direct_object,"medida [prohibición emisión continua de humo visible negro, gris o azul, excepto vapor de agua (humo blanco), . ART 14]",T388,only the unbracketed (explicit) part is tagged
 non_literal,29,attribute,[Carabineros de Chile e inspectores fiscales y municipales],,bracketed (implicit) Excel value
 non_literal,29,deontic,[deberán],,bracketed (implicit) Excel value
 non_literal,30,deontic,[deberán],,bracketed (implicit) Excel value
-non_literal,30,object,Implementacion de Método de control de emisiones del número de partículas en la vía pública de vehiculos diesel,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,30,direct_object,Implementacion de Método de control de emisiones del número de partículas en la vía pública de vehiculos diesel,,"Excel value not found in statement, even after whitespace / case / accent folding"
 non_literal,31,attribute,[el Ministerio de Medio Ambiente en conjunto con el Ministerio de Transportes y Telecomunicaciones],,bracketed (implicit) Excel value
 non_literal,31,deontic,[deberán],,bracketed (implicit) Excel value
-multi_value,31,object,desarrollo de instrumentos [AND] protocolos [AND] límites máximos permitidos,,';'/newline or [AND]/[OR]; NOT split and no literal span
-non_literal,31,object,desarrollo de instrumentos [AND] protocolos [AND] límites máximos permitidos,,bracketed (implicit) Excel value
+split,31,direct_object,desarrollo de instrumentos [AND] protocolos [AND] límites máximos permitidos,T390 T391 T392,3 fragment span(s)
 non_literal,32,attribute,Ministerio del Medio Ambiente,,"Excel value not found in statement, even after whitespace / case / accent folding"
 non_literal,32,deontic,[deberá],,bracketed (implicit) Excel value
-non_literal,32,object,revisión normas de ingreso de vehículos livianos y medianos,,"Excel value not found in statement, even after whitespace / case / accent folding"
-non_literal,34,attribute,[Titulares de] vehículos motorizados livianos y medianos,,bracketed (implicit) Excel value
-non_literal,34,object,etiqueta mencionada (ART 17),,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,32,direct_object,revisión normas de ingreso de vehículos livianos y medianos,,"Excel value not found in statement, even after whitespace / case / accent folding"
+orphan_property,32,direct_object_property,"para establecer la norma Euro 6 y la norma EPA equivalente, a partir de septiembre del 2020, para los vehículos que ingresen al parque vehicular",T561,property is literal but its head (DirectObject) is not; span kept without a HasProperty relation
+non_literal,33,direct_object_property,"con indicación de los niveles de emisiones de gases obtenidos en el proceso de homologación que establece el D.S. N°54, de 1997, del Ministerio de Transportes y Telecomunicaciones, que deberá contemplar mecanismos para la difusión de la información a los consumidores.",,"Excel value not found in statement, even after whitespace / case / accent folding"
+bracket_stripped,34,attribute,[Titulares de] vehículos motorizados livianos y medianos,T19,only the unbracketed (explicit) part is tagged
+non_literal,34,direct_object,etiqueta mencionada (ART 17),,"Excel value not found in statement, even after whitespace / case / accent folding"
 non_literal,36,attribute,"[el Ministerio de Obras Públicas, el Ministerio de Vivienda y Urbanismo y el Ministerio de Salud]",,bracketed (implicit) Excel value
 empty_cell,37,attribute,,,Excel column E is empty
 empty_cell,37,deontic,,,Excel column G is empty
-empty_cell,37,object,,,Excel column I is empty
+empty_cell,37,direct_object,,,Excel column I is empty
 non_literal,38,attribute,"[el Ministerio de Obras Públicas, el Ministerio de Vivienda y Urbanismo y el Ministerio de Salud]",,bracketed (implicit) Excel value
-non_literal,38,object,cumplimiento de la medida (ART 18),,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,38,direct_object,cumplimiento de la medida (ART 18),,"Excel value not found in statement, even after whitespace / case / accent folding"
 non_literal,39,attribute,Secretaría Regional Ministerial del Medio Ambiente de la RM,,"Excel value not found in statement, even after whitespace / case / accent folding"
 non_literal,39,deontic,[deberá],,bracketed (implicit) Excel value
-non_literal,40,attribute,[Titulares de] maquinaria móvil fuera de ruta,,bracketed (implicit) Excel value
-non_literal,41,attribute,[Titulares de] maquinaria móvil fuera de ruta,,statement span not found in document
-non_literal,41,deontic,deberá,,statement span not found in document
-non_literal,41,object,Tabla III 8. Límites máximos de emisión provenientes del sistema de escape en gramos por kilowatt hora (g/kWh) y en gramos por caballos de fuerza al freno hora (g/bhp-h),,statement span not found in document
-non_literal,42,attribute,[Titulares de] maquinaria móvil fuera de ruta,,statement span not found in document
-non_literal,42,deontic,deberá,,statement span not found in document
-multi_value,42,object,Tabla III-9: Límites máximos de emisión provenientes del sistema de escape en gramos por kilowatt hora (g/kWh) y en gramos por caballos de fuerza al freno hora (g/bhp-h) [OR] Tabla III-10: Límites máximos de emisión provenientes del sistema de escape en gramos por kilowatt hora (g/kWh),,';'/newline or [AND]/[OR]; NOT split and no literal span
-non_literal,42,object,Tabla III-9: Límites máximos de emisión provenientes del sistema de escape en gramos por kilowatt hora (g/kWh) y en gramos por caballos de fuerza al freno hora (g/bhp-h) [OR] Tabla III-10: Límites máximos de emisión provenientes del sistema de escape en gramos por kilowatt hora (g/kWh),,statement span not found in document
-non_literal,43,attribute,"Los fabricantes de maquinaria móvil fuera de ruta nueva o sus representantes legales en Chile, distribuidores o importadores",,statement span not found in document
-non_literal,43,deontic,deberán,,statement span not found in document
-non_literal,43,object,"certificado de origen sobre tipo o familia de motor de la maquinaria nueva cumple con lo exigido (T 8, 9 o 10)",,statement span not found in document
-non_literal,45,attribute,[Distribuidores/expendedores de] petróleo diésel,,statement span not found in document
-non_literal,45,deontic,deberá,,statement span not found in document
-non_literal,45,object,Requisitos para el combustible diésel tipo grado A1. Tabla IV-1,,statement span not found in document
+bracket_stripped,40,attribute,[Titulares de] maquinaria móvil fuera de ruta,T21,only the unbracketed (explicit) part is tagged
+bracket_stripped,41,attribute,[Titulares de] maquinaria móvil fuera de ruta,T22,only the unbracketed (explicit) part is tagged
+non_literal,41,direct_object,Tabla III 8. Límites máximos de emisión provenientes del sistema de escape en gramos por kilowatt hora (g/kWh) y en gramos por caballos de fuerza al freno hora (g/bhp-h),,"Excel value not found in statement, even after whitespace / case / accent folding"
+bracket_stripped,42,attribute,[Titulares de] maquinaria móvil fuera de ruta,T23,only the unbracketed (explicit) part is tagged
+split,42,direct_object,Tabla III-9: Límites máximos de emisión provenientes del sistema de escape en gramos por kilowatt hora (g/kWh) y en gramos por caballos de fuerza al freno hora (g/bhp-h) [OR] Tabla III-10: Límites máximos de emisión provenientes del sistema de escape en gramos por kilowatt hora (g/kWh),T398 T399,2 fragment span(s)
+non_literal,43,direct_object,"certificado de origen sobre tipo o familia de motor de la maquinaria nueva cumple con lo exigido (T 8, 9 o 10)",,"Excel value not found in statement, even after whitespace / case / accent folding"
+bracket_stripped,45,attribute,[Distribuidores/expendedores de] petróleo diésel,T26,only the unbracketed (explicit) part is tagged
+non_literal,45,direct_object,Requisitos para el combustible diésel tipo grado A1. Tabla IV-1,,"Excel value not found in statement, even after whitespace / case / accent folding"
 empty_cell,46,attribute,,,Excel column E is empty
 empty_cell,46,deontic,,,Excel column G is empty
-empty_cell,46,object,,,Excel column I is empty
-non_literal,47,attribute,[Distribuidores/expendedores de] gasolina,,statement span not found in document
-non_literal,47,deontic,deberá,,statement span not found in document
-non_literal,47,object,Requisitos de propiedades de gasolina para motores de ignición. Tabla IV-2,,statement span not found in document
-non_literal,48,attribute,[Distribuidores/expendedores de] gasolina,,bracketed (implicit) Excel value
+empty_cell,46,direct_object,,,Excel column I is empty
+bracket_stripped,47,attribute,[Distribuidores/expendedores de] gasolina,T27,only the unbracketed (explicit) part is tagged
+ambiguous,47,attribute,[Distribuidores/expendedores de] gasolina,T27,2 occurrences; picked the one closest to the anchor
+non_literal,47,direct_object,Requisitos de propiedades de gasolina para motores de ignición. Tabla IV-2,,"Excel value not found in statement, even after whitespace / case / accent folding"
+conflict_dropped,48,attribute,[Distribuidores/expendedores de] gasolina,,bracket-stripped span 'gasolina' dropped: another component tags that text explicitly
+non_literal,48,attribute,[Distribuidores/expendedores de] gasolina,,bracketed; its explicit part overlaps a span another component tags explicitly
 non_literal,48,deontic,[no deben],,bracketed (implicit) Excel value
 empty_cell,49,attribute,,,Excel column E is empty
 empty_cell,49,deontic,,,Excel column G is empty
-empty_cell,49,object,,,Excel column I is empty
-non_literal,50,attribute,[Distribuidores/expendedores de] gasolina,,bracketed (implicit) Excel value
+empty_cell,49,direct_object,,,Excel column I is empty
+conflict_dropped,50,attribute,[Distribuidores/expendedores de] gasolina,,bracket-stripped span 'gasolina' dropped: another component tags that text explicitly
+non_literal,50,attribute,[Distribuidores/expendedores de] gasolina,,bracketed; its explicit part overlaps a span another component tags explicitly
 non_literal,50,deontic,no [podrán],,bracketed (implicit) Excel value
 empty_cell,51,attribute,,,Excel column E is empty
 empty_cell,51,deontic,,,Excel column G is empty
-empty_cell,51,object,,,Excel column I is empty
+empty_cell,51,direct_object,,,Excel column I is empty
 empty_cell,52,attribute,,,Excel column E is empty
 empty_cell,52,deontic,,,Excel column G is empty
-empty_cell,52,object,,,Excel column I is empty
+empty_cell,52,direct_object,,,Excel column I is empty
 empty_cell,53,attribute,,,Excel column E is empty
 empty_cell,53,deontic,,,Excel column G is empty
-empty_cell,53,object,,,Excel column I is empty
-non_literal,54,attribute,[Titulares de] combustible de pruebas experimentales,,bracketed (implicit) Excel value
+empty_cell,53,direct_object,,,Excel column I is empty
+non_literal,54,attribute,[Titulares de] combustible de pruebas experimentales,,"Excel value not found in statement, even after whitespace / case / accent folding"
 non_literal,54,deontic,[no deben],,bracketed (implicit) Excel value
-non_literal,54,object,exigencia ART. 22,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,54,direct_object,exigencia ART. 22,,"Excel value not found in statement, even after whitespace / case / accent folding"
 non_literal,55,deontic,podrá,,"Excel value not found in statement, even after whitespace / case / accent folding"
-non_literal,55,object,la no aplicación de la exigencia de biocombustible,,"Excel value not found in statement, even after whitespace / case / accent folding"
-non_literal,56,attribute,[Titulares de] combustible de pruebas experimentales,,bracketed (implicit) Excel value
-non_literal,56,object,dicho combustible,,"Excel value not found in statement, even after whitespace / case / accent folding"
-non_literal,57,attribute,[Distribuidores/expendedores de] petróleos combustibles,,statement span not found in document
-non_literal,57,deontic,deberán,,statement span not found in document
-non_literal,57,object,Requisitos para petróleos combustibles grado 5 y 6 para uso en calderas y hornos de procesos industriales. Tabla IV-3,,statement span not found in document
+non_literal,55,direct_object,la no aplicación de la exigencia de biocombustible,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,55,direct_object_property,al combustible utilizado en pruebas experimentales temporales(art 22),,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,56,attribute,[Titulares de] combustible de pruebas experimentales,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,56,direct_object,dicho combustible,,"Excel value not found in statement, even after whitespace / case / accent folding"
+bracket_stripped,57,attribute,[Distribuidores/expendedores de] petróleos combustibles,T29,only the unbracketed (explicit) part is tagged
+ambiguous,57,attribute,[Distribuidores/expendedores de] petróleos combustibles,T29,2 occurrences; picked the one closest to the anchor
+non_literal,57,attribute_property,"grado Nº5 y Nº6, empleados como combustible para calderas y hornos de procesos industriales",,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,57,direct_object,Requisitos para petróleos combustibles grado 5 y 6 para uso en calderas y hornos de procesos industriales. Tabla IV-3,,"Excel value not found in statement, even after whitespace / case / accent folding"
 empty_cell,58,attribute,,,Excel column E is empty
 empty_cell,58,deontic,,,Excel column G is empty
-empty_cell,58,object,,,Excel column I is empty
-non_literal,59,attribute,[Distribuidores/expendedores de] kerosene,,statement span not found in document
-non_literal,59,deontic,deberá,,statement span not found in document
-non_literal,59,object,Requisitos para el kerosene doméstico e industrial Tabla IV 4,,statement span not found in document
+empty_cell,58,direct_object,,,Excel column I is empty
+bracket_stripped,59,attribute,[Distribuidores/expendedores de] kerosene,T30,only the unbracketed (explicit) part is tagged
+ambiguous,59,attribute,[Distribuidores/expendedores de] kerosene,T30,2 occurrences; picked the one closest to the anchor
+non_literal,59,direct_object,Requisitos para el kerosene doméstico e industrial Tabla IV 4,,"Excel value not found in statement, even after whitespace / case / accent folding"
 empty_cell,60,attribute,,,Excel column E is empty
 empty_cell,60,deontic,,,Excel column G is empty
-empty_cell,60,object,,,Excel column I is empty
-non_literal,61,attribute,[Distribuidores/expendedores de] gas licuado de petróleo,,statement span not found in document
-non_literal,61,deontic,deberá,,statement span not found in document
-non_literal,61,object,Requisitos para el gas licuado de petróleo de uso vehicular. Tabla IV-5,,statement span not found in document
+empty_cell,60,direct_object,,,Excel column I is empty
+bracket_stripped,61,attribute,[Distribuidores/expendedores de] gas licuado de petróleo,T31,only the unbracketed (explicit) part is tagged
+ambiguous,61,attribute,[Distribuidores/expendedores de] gas licuado de petróleo,T31,2 occurrences; picked the one closest to the anchor
+ambiguous,61,attribute_property,de uso vehicular,T198,2 occurrences; picked the one closest to the anchor
+non_literal,61,direct_object,Requisitos para el gas licuado de petróleo de uso vehicular. Tabla IV-5,,"Excel value not found in statement, even after whitespace / case / accent folding"
 empty_cell,62,attribute,,,Excel column E is empty
 empty_cell,62,deontic,,,Excel column G is empty
-empty_cell,62,object,,,Excel column I is empty
-non_literal,63,attribute,[Distribuidores/expendedores de] gas licuado de petróleo,,statement span not found in document
-non_literal,63,deontic,deberá,,statement span not found in document
-non_literal,63,object,"Requisitos para el gas licuado de petróleo de uso doméstico, industrial y comercial. Tabla IV-6",,statement span not found in document
+empty_cell,62,direct_object,,,Excel column I is empty
+bracket_stripped,63,attribute,[Distribuidores/expendedores de] gas licuado de petróleo,T32,only the unbracketed (explicit) part is tagged
+ambiguous,63,attribute,[Distribuidores/expendedores de] gas licuado de petróleo,T32,2 occurrences; picked the one closest to the anchor
+ambiguous,63,attribute_property,"de uso doméstico, industrial y comercial",T199,2 occurrences; picked the one closest to the anchor
+non_literal,63,direct_object,"Requisitos para el gas licuado de petróleo de uso doméstico, industrial y comercial. Tabla IV-6",,"Excel value not found in statement, even after whitespace / case / accent folding"
 empty_cell,64,attribute,,,Excel column E is empty
 empty_cell,64,deontic,,,Excel column G is empty
-empty_cell,64,object,,,Excel column I is empty
+empty_cell,64,direct_object,,,Excel column I is empty
 empty_cell,65,attribute,,,Excel column E is empty
 empty_cell,65,deontic,,,Excel column G is empty
-empty_cell,65,object,,,Excel column I is empty
+empty_cell,65,direct_object,,,Excel column I is empty
 non_literal,66,deontic,[deberá],,bracketed (implicit) Excel value
-multi_value,66,object,el cumplimiento de la calidad de los combustibles lÍquidos [AND] gaseosos,,';'/newline or [AND]/[OR]; NOT split and no literal span
-non_literal,66,object,el cumplimiento de la calidad de los combustibles lÍquidos [AND] gaseosos,,bracketed (implicit) Excel value
+split,66,direct_object,el cumplimiento de la calidad de los combustibles lÍquidos [AND] gaseosos,T403 T404,2 fragment span(s)
 non_literal,67,attribute,empresas distribuidoras de combustibles,,"Excel value not found in statement, even after whitespace / case / accent folding"
 non_literal,67,deontic,[deberán],,bracketed (implicit) Excel value
-multi_value,67,object,la calidad de los combustibles lÍquidos [AND] gaseosos,,';'/newline or [AND]/[OR]; NOT split and no literal span
-non_literal,67,object,la calidad de los combustibles lÍquidos [AND] gaseosos,,bracketed (implicit) Excel value
+split,67,direct_object,la calidad de los combustibles lÍquidos [AND] gaseosos,T405,1 fragment span(s); not found: la calidad de los combustibles lÍquidos
 non_literal,68,attribute,[empresas distribuidoras de combustibles],,bracketed (implicit) Excel value
-non_literal,68,object,control de calidad,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,68,direct_object,control de calidad,,"Excel value not found in statement, even after whitespace / case / accent folding"
+split,68,direct_object_property,diectamente [OR] mediante laboratorios especialmente contratados para este efecto,T563,1 fragment span(s); not found: diectamente
+orphan_property,68,direct_object_property,diectamente [OR] mediante laboratorios especialmente contratados para este efecto,T563,property is literal but its head (DirectObject) is not; span kept without a HasProperty relation
+non_literal,69,direct_object_property,propiedades de las combustibles que se expenden o distribuyan RMS,,"Excel value not found in statement, even after whitespace / case / accent folding"
 non_literal,70,attribute,[Ministerio de Energía],,bracketed (implicit) Excel value
+snapped,70,direct_object,límite del contenido de azufre del petróleo diése,T407,extended to word end: 'límite del contenido de azufre del petróleo diésel'
 non_literal,71,attribute,[Ministerio de Energía],,bracketed (implicit) Excel value
-non_literal,72,attribute,[Titulares de] instalaciones de almacenamiento de combustibles liquidos,,bracketed (implicit) Excel value
-non_literal,73,attribute,[Titulares de] instalaciones de almacenamiento de combustibles liquidos,,bracketed (implicit) Excel value
-non_literal,74,attribute,[Titulares de] instalaciones de almacenamiento de combustibles liquidos,,bracketed (implicit) Excel value
-non_literal,74,object,elementos permitan capturar vapores durante operaciones,,"Excel value not found in statement, even after whitespace / case / accent folding"
-non_literal,75,attribute,[Titulares de] instalaciones de distribución,,bracketed (implicit) Excel value
-non_literal,75,object,de equipos de captura y porterior recuperación/ eliminación de vapores,,"Excel value not found in statement, even after whitespace / case / accent folding"
-non_literal,76,attribute,[Titulares de] equipos de recuperación y/o eliminación de vapores,,bracketed (implicit) Excel value
-non_literal,76,object,equipos que recurpere / elimine 95% vapores,,"Excel value not found in statement, even after whitespace / case / accent folding"
-non_literal,77,attribute,[Titulares de] equipos de recuperación y/o eliminación de vapores,,bracketed (implicit) Excel value
-non_literal,79,attribute,[Titulares de] tanques que almacenen combustibles líquidos,,statement span not found in document
-non_literal,79,deontic,deberán,,statement span not found in document
-non_literal,79,object,sistemas de recuperación de vapor,,statement span not found in document
+bracket_stripped,72,attribute,[Titulares de] instalaciones de almacenamiento de combustibles liquidos,T35,only the unbracketed (explicit) part is tagged
+non_literal,73,attribute,[Titulares de] instalaciones de almacenamiento de combustibles liquidos,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,73,attribute_property,derivados del petróleo de Clase I,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,74,attribute,[Titulares de] instalaciones de almacenamiento de combustibles liquidos,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,74,attribute_property,derivados del petróleo de Clase I,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,74,direct_object,elementos permitan capturar vapores durante operaciones,,"Excel value not found in statement, even after whitespace / case / accent folding"
+bracket_stripped,75,attribute,[Titulares de] instalaciones de distribución,T36,only the unbracketed (explicit) part is tagged
+non_literal,75,direct_object,de equipos de captura y porterior recuperación/ eliminación de vapores,,"Excel value not found in statement, even after whitespace / case / accent folding"
+bracket_stripped,76,attribute,[Titulares de] equipos de recuperación y/o eliminación de vapores,T37,only the unbracketed (explicit) part is tagged
+non_literal,76,direct_object,equipos que recurpere / elimine 95% vapores,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,77,attribute,[Titulares de] equipos de recuperación y/o eliminación de vapores,,"Excel value not found in statement, even after whitespace / case / accent folding"
+bracket_stripped,79,attribute,[Titulares de] tanques que almacenen combustibles líquidos,T39,only the unbracketed (explicit) part is tagged
+non_literal,79,direct_object_property,que aseguren captura de 90% de vapores desplazados,,"Excel value not found in statement, even after whitespace / case / accent folding"
 non_literal,80,attribute,[Titulares de tanques que almacenen combustibles líquidos],,bracketed (implicit) Excel value
 non_literal,80,deontic,[deberán],,bracketed (implicit) Excel value
-non_literal,81,attribute,[Titulares de] sistemas de recuperación de vapores,,bracketed (implicit) Excel value
-non_literal,81,object,exigencias DS 160/2008,,"Excel value not found in statement, even after whitespace / case / accent folding"
-non_literal,82,attribute,[Titulares de] camiones tanques,,bracketed (implicit) Excel value
-multi_value,82,object,de equipos de captura y posterior recuperación de vapor [AND] elementos necesarios para una eficiente operación,,';'/newline or [AND]/[OR]; NOT split and no literal span
-non_literal,82,object,de equipos de captura y posterior recuperación de vapor [AND] elementos necesarios para una eficiente operación,,bracketed (implicit) Excel value
+bracket_stripped,81,attribute,[Titulares de] sistemas de recuperación de vapores,T40,only the unbracketed (explicit) part is tagged
+non_literal,81,direct_object,exigencias DS 160/2008,,"Excel value not found in statement, even after whitespace / case / accent folding"
+bracket_stripped,82,attribute,[Titulares de] camiones tanques,T41,only the unbracketed (explicit) part is tagged
+split,82,direct_object,de equipos de captura y posterior recuperación de vapor [AND] elementos necesarios para una eficiente operación,T415 T416,2 fragment span(s)
 non_literal,83,attribute,"[Titulares de instalaciones de almacenamiento de combustibles liquidos, nstalaciones de distribución, de equipos de recuperación y/o eliminación de vapores, de camiones tanques, de tanques que almacenen combustibles líquidos]",,bracketed (implicit) Excel value
 non_literal,84,attribute,Operadores de las instalaciones de almacenamiento/distribución de combustibles líquidos Clase I,,"Excel value not found in statement, even after whitespace / case / accent folding"
-non_literal,84,object,"informe que de cuenta del cumplimiento de las disposiciones contenidas y medidas que se adoptarán si fuese necesario,",,"Excel value not found in statement, even after whitespace / case / accent folding"
+orphan_property,84,attribute_property,que operen en la Región Metropolitana de Santiago,T204,property is literal but its head (Attribute) is not; span kept without a HasProperty relation
+non_literal,84,direct_object,"informe que de cuenta del cumplimiento de las disposiciones contenidas y medidas que se adoptarán si fuese necesario,",,"Excel value not found in statement, even after whitespace / case / accent folding"
 non_literal,85,deontic,[deberá],,bracketed (implicit) Excel value
+split,85,direct_object_property,"donde se identifiquen tanques de almacenamiento, camiones y estaciones de servicio, [AND] su nivel de actividad y el estado de cumplimiento de la implementación [AND] eficiencia de los sistemas de recuperación de vapores.",T564 T565 T566,3 fragment span(s)
 non_literal,86,deontic,[deberá],,bracketed (implicit) Excel value
-multi_value,86,object,diagnóstico [AND] rediseño del sistema de fiscalización,,';'/newline or [AND]/[OR]; NOT split and no literal span
-non_literal,86,object,diagnóstico [AND] rediseño del sistema de fiscalización,,bracketed (implicit) Excel value
-non_literal,87,attribute,[Superintendencia de Electricidad y Combustibles],,statement span not found in document
-non_literal,87,deontic,deberá,,statement span not found in document
-non_literal,87,object,envio informe anual de cumplimiento de todas las exigencias relacionadas con la recuperación de vapores,,statement span not found in document
+split,86,direct_object,diagnóstico [AND] rediseño del sistema de fiscalización,T419 T420,2 fragment span(s)
+non_literal,87,attribute,[Superintendencia de Electricidad y Combustibles],,bracketed (implicit) Excel value
+non_literal,87,direct_object,envio informe anual de cumplimiento de todas las exigencias relacionadas con la recuperación de vapores,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,87,indirect_object,Secretaría Regional Ministerial del Medio Ambiente de la RM [AND] Superintendencia de Medio Ambiente,,"Excel value not found in statement, even after whitespace / case / accent folding"
 non_literal,88,attribute,[Superintendencia de Electricidad y Combustibles],,bracketed (implicit) Excel value
 non_literal,89,deontic,[deberá],,bracketed (implicit) Excel value
+non_literal,89,direct_object_property,para registro de todos los componentes de la cadena de distribución de combustibles,,"Excel value not found in statement, even after whitespace / case / accent folding"
 non_literal,90,attribute,[Superintendencia de Electricidad y Combustibles],,bracketed (implicit) Excel value
 non_literal,90,deontic,[deberá],,bracketed (implicit) Excel value
-non_literal,91,attribute,[Titulares de] fuentes estacionarias,,statement span not found in document
-non_literal,91,deontic,deberán,,statement span not found in document
-non_literal,91,object,Límite máximo de emisión de MP para fuentes estacionarias Tabla VI 1,,statement span not found in document
-non_literal,92,attribute,[Titulares de] hornos panaderos,,bracketed (implicit) Excel value
+bracket_stripped,91,attribute,[Titulares de] fuentes estacionarias,T45,only the unbracketed (explicit) part is tagged
+ambiguous,91,attribute,[Titulares de] fuentes estacionarias,T45,2 occurrences; picked the one closest to the anchor
+non_literal,91,direct_object,Límite máximo de emisión de MP para fuentes estacionarias Tabla VI 1,,"Excel value not found in statement, even after whitespace / case / accent folding"
+bracket_stripped,92,attribute,[Titulares de] hornos panaderos,T46,only the unbracketed (explicit) part is tagged
+non_literal,92,attribute_property,de potencia <1 MWt,,"Excel value not found in statement, even after whitespace / case / accent folding"
 non_literal,92,deontic,[no deben],,bracketed (implicit) Excel value
-non_literal,92,object,Límite máximo de emisión de MP para fuentes estacionarias Tabla VI 1,,"Excel value not found in statement, even after whitespace / case / accent folding"
-non_literal,93,attribute,[Titulares de] calderas,,bracketed (implicit) Excel value
+non_literal,92,direct_object,Límite máximo de emisión de MP para fuentes estacionarias Tabla VI 1,,"Excel value not found in statement, even after whitespace / case / accent folding"
+bracket_stripped,93,attribute,[Titulares de] calderas,T47,only the unbracketed (explicit) part is tagged
+non_literal,93,attribute_property,de potencia ≤1 MWt,,"Excel value not found in statement, even after whitespace / case / accent folding"
 non_literal,93,deontic,[no deben],,bracketed (implicit) Excel value
-non_literal,93,object,Límite máximo de emisión de MP para fuentes estacionarias Tabla VI 1,,"Excel value not found in statement, even after whitespace / case / accent folding"
-non_literal,94,attribute,[Titulares de] calderas,,bracketed (implicit) Excel value
+non_literal,93,direct_object,Límite máximo de emisión de MP para fuentes estacionarias Tabla VI 1,,"Excel value not found in statement, even after whitespace / case / accent folding"
+bracket_stripped,94,attribute,[Titulares de] calderas,T48,only the unbracketed (explicit) part is tagged
+non_literal,94,attribute_property,de potencia ≥1 MWt,,"Excel value not found in statement, even after whitespace / case / accent folding"
 non_literal,94,deontic,[no deben],,bracketed (implicit) Excel value
-non_literal,94,object,Límite máximo de emisión de MP para fuentes estacionarias Tabla VI 1,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,94,direct_object,Límite máximo de emisión de MP para fuentes estacionarias Tabla VI 1,,"Excel value not found in statement, even after whitespace / case / accent folding"
 non_literal,95,attribute,[Titulares exentos],,bracketed (implicit) Excel value
 non_literal,95,deontic,[deberán],,bracketed (implicit) Excel value
-non_literal,95,object,excepciones temporales,,"Excel value not found in statement, even after whitespace / case / accent folding"
-non_literal,96,attribute,[Titulares de] fuentes sujetas al D.S. N°13/2011 del Ministerio del Medio Ambiente,,bracketed (implicit) Excel value
+non_literal,95,direct_object,excepciones temporales,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,96,attribute,[Titulares de] fuentes sujetas al D.S. N°13/2011 del Ministerio del Medio Ambiente,,"Excel value not found in statement, even after whitespace / case / accent folding"
 non_literal,96,deontic,[deberán],,bracketed (implicit) Excel value
-non_literal,96,object,normas de emisión por conceptración del DS 13/2011,,"Excel value not found in statement, even after whitespace / case / accent folding"
-non_literal,97,attribute,[Titulares de] calderas,,bracketed (implicit) Excel value
-non_literal,97,object,limite de emisión para MP en 30 mg/m³N,,"Excel value not found in statement, even after whitespace / case / accent folding"
-non_literal,98,attribute,[Titulares de] calderas,,bracketed (implicit) Excel value
-non_literal,99,attribute,Titulares de [calderas],,bracketed (implicit) Excel value
+non_literal,96,direct_object,normas de emisión por conceptración del DS 13/2011,,"Excel value not found in statement, even after whitespace / case / accent folding"
+bracket_stripped,97,attribute,[Titulares de] calderas,T49,only the unbracketed (explicit) part is tagged
+split,97,attribute_property,existentes [AND] de potencia mayor a 1 MWt y menor a 20 MWt,T205 T206,2 fragment span(s)
+non_literal,97,direct_object,limite de emisión para MP en 30 mg/m³N,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,98,attribute,[Titulares de] calderas,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,98,attribute_property,existentes,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,98,direct_object_property,de energía eléctrica o mécanica y calor producido,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,99,attribute,Titulares de [calderas],,"Excel value not found in statement, even after whitespace / case / accent folding"
 non_literal,99,deontic,deberán,,"Excel value not found in statement, even after whitespace / case / accent folding"
-non_literal,99,object,condicion (art 37),,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,99,direct_object,condicion (art 37),,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,99,indirect_object,SEC,,"Excel value not found in statement, even after whitespace / case / accent folding"
 non_literal,100,deontic,[deberá],,bracketed (implicit) Excel value
-non_literal,100,object,listado de aquellas calderas que cumplan con lo establecido en art 37,,"Excel value not found in statement, even after whitespace / case / accent folding"
-non_literal,101,attribute,[Titulares de] fuentes estacionarias,,statement span not found in document
-non_literal,101,deontic,deberán,,statement span not found in document
-non_literal,101,object,Límite máximo de emisión de SO para fuentes estacionarias. Tabla VI-2,,statement span not found in document
-non_literal,102,attribute,[Titulares de] calderas,,bracketed (implicit) Excel value
+non_literal,100,direct_object,listado de aquellas calderas que cumplan con lo establecido en art 37,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,100,indirect_object,MMA,,"Excel value not found in statement, even after whitespace / case / accent folding"
+bracket_stripped,101,attribute,[Titulares de] fuentes estacionarias,T51,only the unbracketed (explicit) part is tagged
+ambiguous,101,attribute,[Titulares de] fuentes estacionarias,T51,2 occurrences; picked the one closest to the anchor
+non_literal,101,direct_object,Límite máximo de emisión de SO para fuentes estacionarias. Tabla VI-2,,"Excel value not found in statement, even after whitespace / case / accent folding"
+bracket_stripped,102,attribute,[Titulares de] calderas,T52,only the unbracketed (explicit) part is tagged
+ambiguous,102,attribute,[Titulares de] calderas,T52,2 occurrences; picked the one closest to the anchor
+split,102,attribute_property,"que utilicen un combustible gaseoso de manera exclusiva y permanente [OR] biomasa no tratada (según define D.S. N° 29, de 2013, de Ministerio del Medio Ambiente) como combustible de manera exclusiva y permanente.",T207 T208,2 fragment span(s)
 non_literal,102,deontic,[no deben],,bracketed (implicit) Excel value
-non_literal,102,object,Límite máximo de emisión de SO para fuentes estacionarias. Tabla VI-2,,"Excel value not found in statement, even after whitespace / case / accent folding"
-non_literal,103,attribute,[Titulares de] fuentes estacionarias,,bracketed (implicit) Excel value
+non_literal,102,direct_object,Límite máximo de emisión de SO para fuentes estacionarias. Tabla VI-2,,"Excel value not found in statement, even after whitespace / case / accent folding"
+bracket_stripped,103,attribute,[Titulares de] fuentes estacionarias,T53,only the unbracketed (explicit) part is tagged
 non_literal,103,deontic,[no deben],,bracketed (implicit) Excel value
-non_literal,103,object,Límite máximo de emisión de SO para fuentes estacionarias. Tabla VI-2,,"Excel value not found in statement, even after whitespace / case / accent folding"
-non_literal,104,attribute,[Titulares de] fuentes estacionarias,,bracketed (implicit) Excel value
+non_literal,103,direct_object,Límite máximo de emisión de SO para fuentes estacionarias. Tabla VI-2,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,104,attribute,[Titulares de] fuentes estacionarias,,"Excel value not found in statement, even after whitespace / case / accent folding"
 non_literal,104,deontic,deberán,,"Excel value not found in statement, even after whitespace / case / accent folding"
 empty_cell,105,attribute,,,Excel column E is empty
 empty_cell,105,deontic,,,Excel column G is empty
-empty_cell,105,object,,,Excel column I is empty
-non_literal,106,attribute,[Titulares de] fuentes estacionarias,,bracketed (implicit) Excel value
-non_literal,106,object,Límite máximo de emisión de SO para fuentes estacionarias. Tabla VI-2,,"Excel value not found in statement, even after whitespace / case / accent folding"
-non_literal,107,attribute,[Titulares de] fuentes estacionarias,,bracketed (implicit) Excel value
+empty_cell,105,direct_object,,,Excel column I is empty
+bracket_stripped,106,attribute,[Titulares de] fuentes estacionarias,T54,only the unbracketed (explicit) part is tagged
+non_literal,106,direct_object,Límite máximo de emisión de SO para fuentes estacionarias. Tabla VI-2,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,107,attribute,[Titulares de] fuentes estacionarias,,"Excel value not found in statement, even after whitespace / case / accent folding"
 non_literal,107,deontic,[no deben],,bracketed (implicit) Excel value
-non_literal,107,object,Límite máximo de emisión de SO para fuentes estacionarias. Tabla VI-2,,"Excel value not found in statement, even after whitespace / case / accent folding"
-non_literal,108,attribute,Superintendencia del Medio Ambiente,,statement span not found in document
-non_literal,108,deontic,deberá,,statement span not found in document
-non_literal,108,object,evaluación del cumplimiento de las metas de emisión de 5 establecimientos,,statement span not found in document
+non_literal,107,direct_object,Límite máximo de emisión de SO para fuentes estacionarias. Tabla VI-2,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,108,direct_object,evaluación del cumplimiento de las metas de emisión de 5 establecimientos,,"Excel value not found in statement, even after whitespace / case / accent folding"
+orphan_property,108,direct_object_property,de acuerdo a registros y/o mediciones oficiales efectuados con posterioridad a la entrada en vigencia de ese Decreto.,T567,property is literal but its head (DirectObject) is not; span kept without a HasProperty relation
 non_literal,109,attribute,[Superintendencia del Medio Ambiente],,bracketed (implicit) Excel value
 non_literal,109,deontic,[deberá],,bracketed (implicit) Excel value
-non_literal,109,object,resultados de evaluación del cumplimiento de las metas de emisión de 5 establecimientos,,"Excel value not found in statement, even after whitespace / case / accent folding"
-non_literal,110,attribute,[Titulares de] fuentes estacionarias,,statement span not found in document
-non_literal,110,deontic,deberán,,statement span not found in document
-non_literal,110,object,Límite máximo de emisión de CO para fuentes estacionarias. Tabla VI-3,,statement span not found in document
+non_literal,109,direct_object,resultados de evaluación del cumplimiento de las metas de emisión de 5 establecimientos,,"Excel value not found in statement, even after whitespace / case / accent folding"
+bracket_stripped,110,attribute,[Titulares de] fuentes estacionarias,T56,only the unbracketed (explicit) part is tagged
+ambiguous,110,attribute,[Titulares de] fuentes estacionarias,T56,2 occurrences; picked the one closest to the anchor
+non_literal,110,direct_object,Límite máximo de emisión de CO para fuentes estacionarias. Tabla VI-3,,"Excel value not found in statement, even after whitespace / case / accent folding"
 empty_cell,111,attribute,,,Excel column E is empty
 empty_cell,111,deontic,,,Excel column G is empty
-empty_cell,111,object,,,Excel column I is empty
-non_literal,112,attribute,[Titulares de] fuentes estacionarias,,bracketed (implicit) Excel value
-non_literal,112,object,Límite máximo de emisión de CO para fuentes estacionarias. Tabla VI-3,,"Excel value not found in statement, even after whitespace / case / accent folding"
-non_literal,113,attribute,[Titulares de] fuentes estacionarias,,bracketed (implicit) Excel value
+empty_cell,111,direct_object,,,Excel column I is empty
+non_literal,112,attribute,[Titulares de] fuentes estacionarias,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,112,direct_object,Límite máximo de emisión de CO para fuentes estacionarias. Tabla VI-3,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,113,attribute,[Titulares de] fuentes estacionarias,,"Excel value not found in statement, even after whitespace / case / accent folding"
 non_literal,113,deontic,[no deben],,bracketed (implicit) Excel value
-non_literal,113,object,Límite máximo de emisión de CO para fuentes estacionarias. Tabla VI-3,,"Excel value not found in statement, even after whitespace / case / accent folding"
-non_literal,114,attribute,[Titulares de] fuentes estacionarias,,statement span not found in document
-non_literal,114,deontic,deberán,,statement span not found in document
-non_literal,114,object,Límite máximo de emisión de NOx para fuentes estacionarias. Tabla VI 4,,statement span not found in document
-non_literal,115,attribute,[Titulares de] fuentes estacionarias,,bracketed (implicit) Excel value
+non_literal,113,direct_object,Límite máximo de emisión de CO para fuentes estacionarias. Tabla VI-3,,"Excel value not found in statement, even after whitespace / case / accent folding"
+bracket_stripped,114,attribute,[Titulares de] fuentes estacionarias,T57,only the unbracketed (explicit) part is tagged
+ambiguous,114,attribute,[Titulares de] fuentes estacionarias,T57,2 occurrences; picked the one closest to the anchor
+non_literal,114,direct_object,Límite máximo de emisión de NOx para fuentes estacionarias. Tabla VI 4,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,115,attribute,[Titulares de] fuentes estacionarias,,"Excel value not found in statement, even after whitespace / case / accent folding"
 non_literal,115,deontic,[no deben],,bracketed (implicit) Excel value
 non_literal,116,attribute,[Superintendencia del Medio Ambiente],,bracketed (implicit) Excel value
-multi_value,116,object,modalidad del proceso a ser usado [AND] procedimiento para determinar equivalencia en terminos de emisión por chimenea,,';'/newline or [AND]/[OR]; NOT split and no literal span
-non_literal,116,object,modalidad del proceso a ser usado [AND] procedimiento para determinar equivalencia en terminos de emisión por chimenea,,bracketed (implicit) Excel value
-non_literal,117,attribute,[Titulares de] fuentes estacionarias,,bracketed (implicit) Excel value
+split,116,direct_object,modalidad del proceso a ser usado [AND] procedimiento para determinar equivalencia en terminos de emisión por chimenea,T427,1 fragment span(s); not found: procedimiento para determinar equivalencia en terminos de emisión por chimenea
+non_literal,117,attribute,[Titulares de] fuentes estacionarias,,"Excel value not found in statement, even after whitespace / case / accent folding"
 non_literal,117,deontic,[deberá],,bracketed (implicit) Excel value
-non_literal,118,attribute,[Titulares de] calderas,,bracketed (implicit) Excel value
-non_literal,119,attribute,[Titulares de] fuentes estacionarias emisoras,,bracketed (implicit) Excel value
-non_literal,120,attribute,[Titulares de] fuentes estacionarias,,bracketed (implicit) Excel value
-non_literal,121,attribute,[Titulares de] las calderas,,bracketed (implicit) Excel value
+bracket_stripped,118,attribute,[Titulares de] calderas,T58,only the unbracketed (explicit) part is tagged
+split,118,attribute_property,nuevas [AND] que no utilicen combustible gaseoso y de potencia menor a 300 kWt,T210 T211,2 fragment span(s)
+bracket_stripped,119,attribute,[Titulares de] fuentes estacionarias emisoras,T59,only the unbracketed (explicit) part is tagged
+non_literal,120,attribute,[Titulares de] fuentes estacionarias,,"Excel value not found in statement, even after whitespace / case / accent folding"
+ambiguous,120,direct_object,análisis,T431,2 occurrences; picked the one closest to the anchor
+non_literal,120,direct_object_property,[de emisiones],,bracketed (implicit) Excel value
+bracket_stripped,121,attribute,[Titulares de] las calderas,T60,only the unbracketed (explicit) part is tagged
 non_literal,121,deontic,[podrán],,bracketed (implicit) Excel value
-non_literal,122,attribute,[Titulares de] las calderas,,bracketed (implicit) Excel value
-non_literal,122,object,certificado de origen del fabricante que,,"Excel value not found in statement, even after whitespace / case / accent folding"
-non_literal,123,object,registro de fuentes estacionarias de RMS,,"Excel value not found in statement, even after whitespace / case / accent folding"
+bracket_stripped,122,attribute,[Titulares de] las calderas,T60,only the unbracketed (explicit) part is tagged
+non_literal,122,direct_object,certificado de origen del fabricante que,,"Excel value not found in statement, even after whitespace / case / accent folding"
+orphan_property,122,direct_object_property,que indique que la caldera cumple lo establecido en el presente Decreto.,T568,property is literal but its head (DirectObject) is not; span kept without a HasProperty relation
+non_literal,123,direct_object,registro de fuentes estacionarias de RMS,,"Excel value not found in statement, even after whitespace / case / accent folding"
 non_literal,124,attribute,[Superintendencia del Medio Ambiente],,bracketed (implicit) Excel value
-non_literal,126,object,cambios de combustible u otra condicion que incida en emisiones,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,125,indirect_object,Superintendencia del Medio Ambiente,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,126,direct_object,cambios de combustible u otra condicion que incida en emisiones,,"Excel value not found in statement, even after whitespace / case / accent folding"
 empty_cell,127,attribute,,,Excel column E is empty
 empty_cell,127,deontic,,,Excel column G is empty
-empty_cell,127,object,,,Excel column I is empty
-non_literal,128,attribute,[Titulares de] fuentes estacionarias,,bracketed (implicit) Excel value
-non_literal,129,attribute,[Titulares de] fuentes estacionarias,,bracketed (implicit) Excel value
+empty_cell,127,direct_object,,,Excel column I is empty
+non_literal,128,attribute,[Titulares de] fuentes estacionarias,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,129,attribute,[Titulares de] fuentes estacionarias,,"Excel value not found in statement, even after whitespace / case / accent folding"
 non_literal,129,deontic,debe,,"Excel value not found in statement, even after whitespace / case / accent folding"
-non_literal,129,object,que no supera parámetros,,"Excel value not found in statement, even after whitespace / case / accent folding"
-non_literal,130,attribute,[Titulares de] fuentes estacionarias,,statement span not found in document
-non_literal,130,deontic,deberán,,statement span not found in document
-non_literal,130,object,mediciones con frecuencia descrita Tabla VI-7: Frecuencia de Medición,,statement span not found in document
-non_literal,131,attribute,[Titulares de] calderas y procesos con combustión,,statement span not found in document
-non_literal,131,deontic,deberán,,statement span not found in document
-non_literal,131,object,emisiones MP NOx So,,statement span not found in document
-non_literal,132,attribute,[Titulares de] calderas y procesos con combustión,,bracketed (implicit) Excel value
-non_literal,133,attribute,[Titulares de] calderas y procesos con combustión,,bracketed (implicit) Excel value
+non_literal,129,direct_object,que no supera parámetros,,"Excel value not found in statement, even after whitespace / case / accent folding"
+bracket_stripped,130,attribute,[Titulares de] fuentes estacionarias,T64,only the unbracketed (explicit) part is tagged
+non_literal,130,direct_object,mediciones con frecuencia descrita Tabla VI-7: Frecuencia de Medición,,"Excel value not found in statement, even after whitespace / case / accent folding"
+bracket_stripped,131,attribute,[Titulares de] calderas y procesos con combustión,T65,only the unbracketed (explicit) part is tagged
+non_literal,131,direct_object,emisiones MP NOx So,,"Excel value not found in statement, even after whitespace / case / accent folding"
+bracket_stripped,132,attribute,[Titulares de] calderas y procesos con combustión,T66,only the unbracketed (explicit) part is tagged
+non_literal,133,attribute,[Titulares de] calderas y procesos con combustión,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,133,attribute_property,de potencia menor a 20 MWt y mayor o igual a 10 MWt,,"Excel value not found in statement, even after whitespace / case / accent folding"
 non_literal,133,deontic,deberán,,"Excel value not found in statement, even after whitespace / case / accent folding"
-non_literal,133,object,instrumentación industrial,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,133,direct_object,instrumentación industrial,,"Excel value not found in statement, even after whitespace / case / accent folding"
 empty_cell,134,attribute,,,Excel column E is empty
 empty_cell,134,deontic,,,Excel column G is empty
-empty_cell,134,object,,,Excel column I is empty
+empty_cell,134,direct_object,,,Excel column I is empty
 non_literal,135,deontic,[deberá],,bracketed (implicit) Excel value
-non_literal,135,object,medidas en los gases de combustion que permitan estimar nivel de actividad de la fuente y sus emisiones,,"Excel value not found in statement, even after whitespace / case / accent folding"
-non_literal,136,attribute,titulares de las fuentes [estacionarias],,bracketed (implicit) Excel value
+non_literal,135,direct_object,medidas en los gases de combustion que permitan estimar nivel de actividad de la fuente y sus emisiones,,"Excel value not found in statement, even after whitespace / case / accent folding"
+bracket_stripped,136,attribute,titulares de las fuentes [estacionarias],T68,only the unbracketed (explicit) part is tagged
 non_literal,136,deontic,deberán,,"Excel value not found in statement, even after whitespace / case / accent folding"
-non_literal,137,attribute,[Titulares de] fuentes [estacionarias],,bracketed (implicit) Excel value
+bracket_stripped,137,attribute,[Titulares de] fuentes [estacionarias],T69,only the unbracketed (explicit) part is tagged
 non_literal,137,deontic,[no deben],,bracketed (implicit) Excel value
-non_literal,137,object,instrumentación,,"Excel value not found in statement, even after whitespace / case / accent folding"
-non_literal,138,attribute,[Titulares de] fuentes [estacionarias],,bracketed (implicit) Excel value
+non_literal,137,direct_object,instrumentación,,"Excel value not found in statement, even after whitespace / case / accent folding"
+bracket_stripped,138,attribute,[Titulares de] fuentes [estacionarias],T70,only the unbracketed (explicit) part is tagged
+non_literal,138,attribute_property,con monitoreo continuo validado por la Superintendencia del Medio Ambiente,,"Excel value not found in statement, even after whitespace / case / accent folding"
 non_literal,138,deontic,[no deben],,bracketed (implicit) Excel value
-non_literal,138,object,instrumentación,,"Excel value not found in statement, even after whitespace / case / accent folding"
-non_literal,139,attribute,[Titulares de] calderas y procesos con combustión,,bracketed (implicit) Excel value
+non_literal,138,direct_object,instrumentación,,"Excel value not found in statement, even after whitespace / case / accent folding"
+bracket_stripped,139,attribute,[Titulares de] calderas y procesos con combustión,T71,only the unbracketed (explicit) part is tagged
+ambiguous,139,direct_object,sistema de monitoreo continuo,T438,2 occurrences; picked the one closest to the anchor
 non_literal,140,deontic,deberá,,"Excel value not found in statement, even after whitespace / case / accent folding"
-non_literal,140,object,sistema de monitoreo continuo,,"Excel value not found in statement, even after whitespace / case / accent folding"
-multi_value,141,attribute,[Titulares de] calderas [AND] [Titulares de] procesos con combustión,,';'/newline or [AND]/[OR]; NOT split and no literal span
-non_literal,141,attribute,[Titulares de] calderas [AND] [Titulares de] procesos con combustión,,bracketed (implicit) Excel value
-non_literal,141,object,acreditacion de emisiones con metodos de Art 46,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,140,direct_object,sistema de monitoreo continuo,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,141,attribute,[Titulares de] calderas [AND] [Titulares de] procesos con combustión,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,141,attribute_property,de potencia térmica mayor o igual a 20 MWt,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,141,direct_object,acreditacion de emisiones con metodos de Art 46,,"Excel value not found in statement, even after whitespace / case / accent folding"
 empty_cell,142,attribute,,,Excel column E is empty
 empty_cell,142,deontic,,,Excel column G is empty
-empty_cell,142,object,,,Excel column I is empty
-non_literal,143,attribute,[Titulares de] calderas y procesos con combustión,,bracketed (implicit) Excel value
-non_literal,144,attribute,[Titulares de] calderas y procesos con combustión,,bracketed (implicit) Excel value
+empty_cell,142,direct_object,,,Excel column I is empty
+non_literal,143,attribute,[Titulares de] calderas y procesos con combustión,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,144,attribute,[Titulares de] calderas y procesos con combustión,,"Excel value not found in statement, even after whitespace / case / accent folding"
+orphan_property,144,attribute_property,"reguladas por el D.S. N°13, de 2011, del Ministerio del Medio Ambiente.",T218,property is literal but its head (Attribute) is not; span kept without a HasProperty relation
 non_literal,144,deontic,[no deben],,bracketed (implicit) Excel value
-non_literal,144,object,valores,,"Excel value not found in statement, even after whitespace / case / accent folding"
-non_literal,145,attribute,[Titulares de] calderas y procesos con combustión,,bracketed (implicit) Excel value
-non_literal,145,object,datos del monitoreo continuo,,"Excel value not found in statement, even after whitespace / case / accent folding"
-non_literal,146,attribute,Superintendencia [del Medio Ambiente],,bracketed (implicit) Excel value
-non_literal,146,object,protocolos cumplimiento art (54),,"Excel value not found in statement, even after whitespace / case / accent folding"
-non_literal,147,attribute,[Titulares de] calderas y procesos con combustión,,bracketed (implicit) Excel value
+non_literal,144,direct_object,valores,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,145,attribute,[Titulares de] calderas y procesos con combustión,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,145,attribute_property,de potencia térmica mayor o igual a 20 MWt,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,145,direct_object,datos del monitoreo continuo,,"Excel value not found in statement, even after whitespace / case / accent folding"
+bracket_stripped,146,attribute,Superintendencia [del Medio Ambiente],T73,only the unbracketed (explicit) part is tagged
+non_literal,146,direct_object,protocolos cumplimiento art (54),,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,147,attribute,[Titulares de] calderas y procesos con combustión,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,147,attribute_property,de potencia térmica mayor o igual a 20 MWt,,"Excel value not found in statement, even after whitespace / case / accent folding"
 non_literal,147,deontic,[deberán],,bracketed (implicit) Excel value
-non_literal,147,object,obligacion [alineación sistema monitoreo e informacion],,bracketed (implicit) Excel value
+bracket_stripped,147,direct_object,obligacion [alineación sistema monitoreo e informacion],T440,only the unbracketed (explicit) part is tagged
 empty_cell,148,attribute,,,Excel column E is empty
 empty_cell,148,deontic,,,Excel column G is empty
-empty_cell,148,object,,,Excel column I is empty
+empty_cell,148,direct_object,,,Excel column I is empty
 empty_cell,149,attribute,,,Excel column E is empty
 empty_cell,149,deontic,,,Excel column G is empty
-empty_cell,149,object,,,Excel column I is empty
+empty_cell,149,direct_object,,,Excel column I is empty
 empty_cell,150,attribute,,,Excel column E is empty
 empty_cell,150,deontic,,,Excel column G is empty
-empty_cell,150,object,,,Excel column I is empty
-non_literal,151,attribute,[Titulares de] grandes establecimientos,,bracketed (implicit) Excel value
-non_literal,152,attribute,[Titulares de] grandes establecimientos,,bracketed (implicit) Excel value
+empty_cell,150,direct_object,,,Excel column I is empty
+non_literal,151,attribute,[Titulares de] grandes establecimientos,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,151,attribute_property,existentes,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,152,attribute,[Titulares de] grandes establecimientos,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,152,attribute_property,existentes,,"Excel value not found in statement, even after whitespace / case / accent folding"
 non_literal,152,deontic,podrán,,"Excel value not found in statement, even after whitespace / case / accent folding"
-non_literal,153,attribute,[Titulares de] grandes establecimientos,,bracketed (implicit) Excel value
+non_literal,153,attribute,[Titulares de] grandes establecimientos,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,153,attribute_property,existentes,,"Excel value not found in statement, even after whitespace / case / accent folding"
 empty_cell,154,attribute,,,Excel column E is empty
 empty_cell,154,deontic,,,Excel column G is empty
-empty_cell,154,object,,,Excel column I is empty
+empty_cell,154,direct_object,,,Excel column I is empty
 non_literal,156,attribute,[Ministerio del Medio Ambiente],,bracketed (implicit) Excel value
 non_literal,156,deontic,[no podrá],,bracketed (implicit) Excel value
-non_literal,156,object,emisión másica superior a la autorizada vigente,,"Excel value not found in statement, even after whitespace / case / accent folding"
-non_literal,157,attribute,[Titulares de] grandes establecimientos,,statement span not found in document
-non_literal,157,deontic,podrán,,statement span not found in document
-non_literal,157,object,procesos existentes con concentraciones máximas Tabla VI-11: Emisiones tope por contaminante para grandes establecimientos existentes.,,statement span not found in document
-non_literal,158,attribute,[Titulares de] grandes establecimientos,,statement span not found in document
-non_literal,158,deontic,[deberán],,statement span not found in document
-non_literal,158,object,Tabla VI-12: Límites máximos de emisión complementarios para fuentes estacionarias de grandes establecimientos existentes],,statement span not found in document
-non_literal,159,attribute,[Titulares de] grandes establecimientos,,bracketed (implicit) Excel value
-non_literal,161,object,listado de grandes establecimeintos nuevos y existentes,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,156,direct_object,emisión másica superior a la autorizada vigente,,"Excel value not found in statement, even after whitespace / case / accent folding"
+bracket_stripped,157,attribute,[Titulares de] grandes establecimientos,T75,only the unbracketed (explicit) part is tagged
+ambiguous,157,attribute,[Titulares de] grandes establecimientos,T75,2 occurrences; picked the one closest to the anchor
+ambiguous,157,attribute_property,existentes,T219,3 occurrences; picked the one closest to the anchor
+non_literal,157,direct_object,procesos existentes con concentraciones máximas Tabla VI-11: Emisiones tope por contaminante para grandes establecimientos existentes.,,"Excel value not found in statement, even after whitespace / case / accent folding"
+bracket_stripped,158,attribute,[Titulares de] grandes establecimientos,T76,only the unbracketed (explicit) part is tagged
+ambiguous,158,attribute,[Titulares de] grandes establecimientos,T76,3 occurrences; picked the one closest to the anchor
+non_literal,158,deontic,[deberán],,bracketed (implicit) Excel value
+non_literal,158,direct_object,Tabla VI-12: Límites máximos de emisión complementarios para fuentes estacionarias de grandes establecimientos existentes],,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,158,direct_object_property,"en reemplazo de los establecidos en los artículos 36, 37, 38, 40 y 41",,"Excel value not found in statement, even after whitespace / case / accent folding"
+bracket_stripped,159,attribute,[Titulares de] grandes establecimientos,T77,only the unbracketed (explicit) part is tagged
+non_literal,161,direct_object,listado de grandes establecimeintos nuevos y existentes,,"Excel value not found in statement, even after whitespace / case / accent folding"
 non_literal,163,attribute,[SEREMI del Medio Ambiente],,bracketed (implicit) Excel value
-non_literal,163,object,planes de reducción de emisiones,,"Excel value not found in statement, even after whitespace / case / accent folding"
+snapped,163,deontic,podrá,T317,extended to word end: 'podrán'
+non_literal,163,direct_object,planes de reducción de emisiones,,"Excel value not found in statement, even after whitespace / case / accent folding"
 non_literal,164,attribute,[SEREMI del Medio Ambiente],,bracketed (implicit) Excel value
-non_literal,164,object,aprobación e planes,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,164,direct_object,aprobación e planes,,"Excel value not found in statement, even after whitespace / case / accent folding"
 non_literal,165,attribute,[SEREMI del Medio Ambiente],,bracketed (implicit) Excel value
-non_literal,165,object,criterios de evaluación indicados en los Artículos 63 y siguientes.,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,165,direct_object,criterios de evaluación indicados en los Artículos 63 y siguientes.,,"Excel value not found in statement, even after whitespace / case / accent folding"
 non_literal,166,attribute,[SEREMI del Medio Ambiente],,bracketed (implicit) Excel value
 non_literal,166,deontic,[deberá],,bracketed (implicit) Excel value
-non_literal,166,object,normas de emisión por concentración Art.58,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,166,direct_object,normas de emisión por concentración Art.58,,"Excel value not found in statement, even after whitespace / case / accent folding"
 empty_cell,167,attribute,,,Excel column E is empty
 empty_cell,167,deontic,,,Excel column G is empty
-empty_cell,167,object,,,Excel column I is empty
+empty_cell,167,direct_object,,,Excel column I is empty
 empty_cell,168,attribute,,,Excel column E is empty
 empty_cell,168,deontic,,,Excel column G is empty
-empty_cell,168,object,,,Excel column I is empty
+empty_cell,168,direct_object,,,Excel column I is empty
 non_literal,169,deontic,[deberá],,bracketed (implicit) Excel value
-non_literal,169,object,situación registrada repecto al cumplimiento de su emisión y compensación,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,169,direct_object,situación registrada repecto al cumplimiento de su emisión y compensación,,"Excel value not found in statement, even after whitespace / case / accent folding"
 non_literal,170,attribute,[Superintendencia del Medio Ambiente],,bracketed (implicit) Excel value
 non_literal,170,deontic,[deberá],,bracketed (implicit) Excel value
 empty_cell,172,attribute,,,Excel column E is empty
 empty_cell,172,deontic,,,Excel column G is empty
-empty_cell,172,object,,,Excel column I is empty
+empty_cell,172,direct_object,,,Excel column I is empty
 non_literal,173,deontic,[deberá],,bracketed (implicit) Excel value
 non_literal,174,deontic,[deberá],,bracketed (implicit) Excel value
-non_literal,174,object,programas de compensación de emisiones,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,174,direct_object,programas de compensación de emisiones,,"Excel value not found in statement, even after whitespace / case / accent folding"
 empty_cell,175,attribute,,,Excel column E is empty
 empty_cell,175,deontic,,,Excel column G is empty
-empty_cell,175,object,,,Excel column I is empty
-non_literal,176,attribute,[Titulares de] fuentes,,statement span not found in document
-non_literal,176,deontic,solo podrán,,statement span not found in document
-non_literal,176,object,emisiones,,statement span not found in document
-non_literal,177,attribute,[Titulares de] fuentes,,statement span not found in document
-non_literal,177,deontic,[no deben],,statement span not found in document
-non_literal,177,object,emisiones cedidas,,statement span not found in document
-non_literal,178,attribute,[Titulares de] fuentes,,statement span not found in document
-non_literal,178,deontic,solo podrán,,statement span not found in document
-non_literal,178,object,emisiones por reduccion adicionales,,statement span not found in document
-non_literal,179,attribute,[Titulares de] fuentes,,statement span not found in document
-non_literal,179,deontic,podrán,,statement span not found in document
-multi_value,179,object,"entre diversos tipos de fuentes, actividades [and] sectores economicos",,';'/newline or [AND]/[OR]; NOT split and no literal span
-non_literal,179,object,"entre diversos tipos de fuentes, actividades [and] sectores economicos",,statement span not found in document
+empty_cell,175,direct_object,,,Excel column I is empty
+bracket_stripped,176,attribute,[Titulares de] fuentes,T85,only the unbracketed (explicit) part is tagged
+ambiguous,176,attribute,[Titulares de] fuentes,T85,3 occurrences; picked the one closest to the anchor
+non_literal,176,deontic,solo podrán,,"Excel value not found in statement, even after whitespace / case / accent folding"
+ambiguous,176,direct_object,emisiones,T451,3 occurrences; picked the one closest to the anchor
+bracket_stripped,177,attribute,[Titulares de] fuentes,T85,only the unbracketed (explicit) part is tagged
+ambiguous,177,attribute,[Titulares de] fuentes,T85,2 occurrences; picked the one closest to the anchor
+non_literal,177,deontic,[no deben],,bracketed (implicit) Excel value
+non_literal,177,direct_object,emisiones cedidas,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,177,direct_object_property,por actividades o establecimientos que cierren o deban cerrar por incumplimiento de normativa ambiental o por término de vida útil,,"Excel value not found in statement, even after whitespace / case / accent folding"
+bracket_stripped,178,attribute,[Titulares de] fuentes,T85,only the unbracketed (explicit) part is tagged
+ambiguous,178,attribute,[Titulares de] fuentes,T85,2 occurrences; picked the one closest to the anchor
+non_literal,178,deontic,solo podrán,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,178,direct_object,emisiones por reduccion adicionales,,"Excel value not found in statement, even after whitespace / case / accent folding"
+bracket_stripped,179,attribute,[Titulares de] fuentes,T85,only the unbracketed (explicit) part is tagged
+ambiguous,179,attribute,[Titulares de] fuentes,T85,2 occurrences; picked the one closest to the anchor
+non_literal,179,direct_object,"entre diversos tipos de fuentes, actividades [and] sectores economicos",,"Excel value not found in statement, even after whitespace / case / accent folding"
 empty_cell,180,attribute,,,Excel column E is empty
 empty_cell,180,deontic,,,Excel column G is empty
-empty_cell,180,object,,,Excel column I is empty
-non_literal,181,attribute,[Titulares de] proyectos y actividades que ingresen modificaciones SEIA,,bracketed (implicit) Excel value
-non_literal,181,object,emisiones de las modificaciones o ampliaciones,,"Excel value not found in statement, even after whitespace / case / accent folding"
-non_literal,182,attribute,[Titulares de] establecimientos que no pertenecen al listado de grandes establecimientos existentes,,bracketed (implicit) Excel value
+empty_cell,180,direct_object,,,Excel column I is empty
+non_literal,181,attribute,[Titulares de] proyectos y actividades que ingresen modificaciones SEIA,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,181,direct_object,emisiones de las modificaciones o ampliaciones,,"Excel value not found in statement, even after whitespace / case / accent folding"
+orphan_property,181,direct_object_property,a las anteriores que forman parte del proyecto,T570,property is literal but its head (DirectObject) is not; span kept without a HasProperty relation
+bracket_stripped,182,attribute,[Titulares de] establecimientos que no pertenecen al listado de grandes establecimientos existentes,T86,only the unbracketed (explicit) part is tagged
 non_literal,183,deontic,[deberá],,bracketed (implicit) Excel value
-non_literal,184,attribute,[Titulares de] proyectos y actividades que ingresen SEIA,,statement span not found in document
-non_literal,184,deontic,deberán,,statement span not found in document
-non_literal,184,object,condiciones Tabla VI-14: Emisión máxima proyectos,,statement span not found in document
-non_literal,185,attribute,[Titulares de] proyectos y actividades que ingresen SEIA,,bracketed (implicit) Excel value
-multi_value,185,object,"estimación de sus emisiones de contaminantes [AND] la metodología utilizada, [AND] la cantidad de emisiones a compensar por contaminante [AND] un anexo con la memoria de cálculo",,';'/newline or [AND]/[OR]; NOT split and no literal span
-non_literal,185,object,"estimación de sus emisiones de contaminantes [AND] la metodología utilizada, [AND] la cantidad de emisiones a compensar por contaminante [AND] un anexo con la memoria de cálculo",,bracketed (implicit) Excel value
-non_literal,186,attribute,[Titulares de] proyectos y actividades que ingresen SEIA,,bracketed (implicit) Excel value
-non_literal,186,object,programa preliminar de compensaciones de emisiones,,"Excel value not found in statement, even after whitespace / case / accent folding"
-non_literal,187,attribute,[Titulares de] proyectos y actividades que ingresen SEIA,,bracketed (implicit) Excel value
+non_literal,184,attribute,[Titulares de] proyectos y actividades que ingresen SEIA,,"Excel value not found in statement, even after whitespace / case / accent folding"
+ambiguous,184,deontic,deberán,T324,2 occurrences; picked the one closest to the anchor
+non_literal,184,direct_object,condiciones Tabla VI-14: Emisión máxima proyectos,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,185,attribute,[Titulares de] proyectos y actividades que ingresen SEIA,,"Excel value not found in statement, even after whitespace / case / accent folding"
+split,185,direct_object,"estimación de sus emisiones de contaminantes [AND] la metodología utilizada, [AND] la cantidad de emisiones a compensar por contaminante [AND] un anexo con la memoria de cálculo",T454 T455 T456 T457,4 fragment span(s)
+non_literal,186,attribute,[Titulares de] proyectos y actividades que ingresen SEIA,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,186,direct_object,programa preliminar de compensaciones de emisiones,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,187,attribute,[Titulares de] proyectos y actividades que ingresen SEIA,,"Excel value not found in statement, even after whitespace / case / accent folding"
 non_literal,187,deontic,deberán,,"Excel value not found in statement, even after whitespace / case / accent folding"
 non_literal,188,attribute,[SEREMI del Medio Ambiente],,bracketed (implicit) Excel value
-multi_value,188,object,la obligación de compensar emisiones [AND] los montos por los que se deberá realizar,,';'/newline or [AND]/[OR]; NOT split and no literal span
-non_literal,188,object,la obligación de compensar emisiones [AND] los montos por los que se deberá realizar,,bracketed (implicit) Excel value
-non_literal,189,attribute,[Titulares de] grandes establecimientos,,bracketed (implicit) Excel value
+split,188,direct_object,la obligación de compensar emisiones [AND] los montos por los que se deberá realizar,T459 T460,2 fragment span(s)
+non_literal,189,attribute,[Titulares de] grandes establecimientos,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,189,attribute_property,existentes,,"Excel value not found in statement, even after whitespace / case / accent folding"
 non_literal,189,deontic,deberán,,"Excel value not found in statement, even after whitespace / case / accent folding"
-non_literal,191,object,estudio de emisiones COV,,"Excel value not found in statement, even after whitespace / case / accent folding"
-non_literal,192,attribute,[Titulares de] grupos electrógenos,,statement span not found in document
-non_literal,192,deontic,deberán,,statement span not found in document
-non_literal,192,object,"limites máximos de emision de CO, HC, HCNM, NOx MP",,statement span not found in document
-non_literal,193,attribute,[Titulares de] grupos electrógenos,,statement span not found in document
-non_literal,193,deontic,deberán,,statement span not found in document
-multi_value,193,object,"Límites máximos de emisión para grupos electrógenos en gramos por kilowatt hora (g/kWh) [AND] y en gramos por caballos de fuerza al freno hora (g/bhp-h), para desplazamiento volumétrico por cilindro del motor menor a 10 litros. Tabla VI-15 [AND] Límites máximos de emisión para grupos electrógenos en gramos por kilowatt hora (g/kWh) para desplazamiento volumétrico por cilindro del motor mayor o igual a 10 litros y menor a 30 litros.Tabla VI-16 [AND] Tabla VI-17: Límites máximos de emisión para grupos electrógenos en gramos por kilowatt hora (g/kWh) [AND] y en gramos por caballos de fuerza al freno hora (g/bhp-h) para desplazamiento volumétrico por cilindro del motor mayor o igual a 30 litros",,';'/newline or [AND]/[OR]; NOT split and no literal span
-non_literal,193,object,"Límites máximos de emisión para grupos electrógenos en gramos por kilowatt hora (g/kWh) [AND] y en gramos por caballos de fuerza al freno hora (g/bhp-h), para desplazamiento volumétrico por cilindro del motor menor a 10 litros. Tabla VI-15 [AND] Límites máximos de emisión para grupos electrógenos en gramos por kilowatt hora (g/kWh) para desplazamiento volumétrico por cilindro del motor mayor o igual a 10 litros y menor a 30 litros.Tabla VI-16 [AND] Tabla VI-17: Límites máximos de emisión para grupos electrógenos en gramos por kilowatt hora (g/kWh) [AND] y en gramos por caballos de fuerza al freno hora (g/bhp-h) para desplazamiento volumétrico por cilindro del motor mayor o igual a 30 litros",,statement span not found in document
-non_literal,194,attribute,[Titulares de] grupos electrógenos,,statement span not found in document
-non_literal,194,deontic,deberán,,statement span not found in document
-multi_value,194,object,"Límites máximos de emisión para grupos electrógenos en gramos por kilowatt hora (g/kWh) [AND] y en gramos por caballos de fuerza al freno hora (g/bhp-h), para desplazamiento volumétrico por cilindro del motor menor a 10 litros. Tabla VI-15 [AND] Límites máximos de emisión para grupos electrógenos en gramos por kilowatt hora (g/kWh) para desplazamiento volumétrico por cilindro del motor mayor o igual a 10 litros y menor a 30 litros.Tabla VI-16 [AND] Tabla VI-17: Límites máximos de emisión para grupos electrógenos en gramos por kilowatt hora (g/kWh) [AND] y en gramos por caballos de fuerza al freno hora (g/bhp-h) para desplazamiento volumétrico por cilindro del motor mayor o igual a 30 litros",,';'/newline or [AND]/[OR]; NOT split and no literal span
-non_literal,194,object,"Límites máximos de emisión para grupos electrógenos en gramos por kilowatt hora (g/kWh) [AND] y en gramos por caballos de fuerza al freno hora (g/bhp-h), para desplazamiento volumétrico por cilindro del motor menor a 10 litros. Tabla VI-15 [AND] Límites máximos de emisión para grupos electrógenos en gramos por kilowatt hora (g/kWh) para desplazamiento volumétrico por cilindro del motor mayor o igual a 10 litros y menor a 30 litros.Tabla VI-16 [AND] Tabla VI-17: Límites máximos de emisión para grupos electrógenos en gramos por kilowatt hora (g/kWh) [AND] y en gramos por caballos de fuerza al freno hora (g/bhp-h) para desplazamiento volumétrico por cilindro del motor mayor o igual a 30 litros",,statement span not found in document
+non_literal,191,direct_object,estudio de emisiones COV,,"Excel value not found in statement, even after whitespace / case / accent folding"
+bracket_stripped,192,attribute,[Titulares de] grupos electrógenos,T90,only the unbracketed (explicit) part is tagged
+split,192,attribute_property,nuevos [AND] que utilicen motores de combustion interna con enecendido por comprensión,T223,1 fragment span(s); not found: que utilicen motores de combustion interna con enecendido por comprensión
+non_literal,192,direct_object,"limites máximos de emision de CO, HC, HCNM, NOx MP",,"Excel value not found in statement, even after whitespace / case / accent folding"
+bracket_stripped,193,attribute,[Titulares de] grupos electrógenos,T91,only the unbracketed (explicit) part is tagged
+ambiguous,193,attribute,[Titulares de] grupos electrógenos,T91,4 occurrences; picked the one closest to the anchor
+split,193,direct_object,"Límites máximos de emisión para grupos electrógenos en gramos por kilowatt hora (g/kWh) [AND] y en gramos por caballos de fuerza al freno hora (g/bhp-h), para desplazamiento volumétrico por cilindro del motor menor a 10 litros. Tabla VI-15 [AND] Límites máximos de emisión para grupos electrógenos en gramos por kilowatt hora (g/kWh) para desplazamiento volumétrico por cilindro del motor mayor o igual a 10 litros y menor a 30 litros.Tabla VI-16 [AND] Tabla VI-17: Límites máximos de emisión para grupos electrógenos en gramos por kilowatt hora (g/kWh) [AND] y en gramos por caballos de fuerza al freno hora (g/bhp-h) para desplazamiento volumétrico por cilindro del motor mayor o igual a 30 litros",T463 T464 T465,"3 fragment span(s); not found: y en gramos por caballos de fuerza al freno hora (g/bhp-h), para desplazamiento volumétrico por cilindro del motor menor a 10 litros. Tabla VI-15; Límites máximos de emisión para grupos electrógenos en gramos por kilowatt hora (g/kWh) para desplazamiento volumétrico por cilindro del motor mayor o igual a 10 litros y menor a 30 litros.Tabla VI-16"
+ambiguous,193,direct_object,"Límites máximos de emisión para grupos electrógenos en gramos por kilowatt hora (g/kWh) [AND] y en gramos por caballos de fuerza al freno hora (g/bhp-h), para desplazamiento volumétrico por cilindro del motor menor a 10 litros. Tabla VI-15 [AND] Límites máximos de emisión para grupos electrógenos en gramos por kilowatt hora (g/kWh) para desplazamiento volumétrico por cilindro del motor mayor o igual a 10 litros y menor a 30 litros.Tabla VI-16 [AND] Tabla VI-17: Límites máximos de emisión para grupos electrógenos en gramos por kilowatt hora (g/kWh) [AND] y en gramos por caballos de fuerza al freno hora (g/bhp-h) para desplazamiento volumétrico por cilindro del motor mayor o igual a 30 litros",T463,3 occurrences; picked the one closest to the anchor
+bracket_stripped,194,attribute,[Titulares de] grupos electrógenos,T92,only the unbracketed (explicit) part is tagged
+ambiguous,194,attribute,[Titulares de] grupos electrógenos,T92,4 occurrences; picked the one closest to the anchor
+split,194,direct_object,"Límites máximos de emisión para grupos electrógenos en gramos por kilowatt hora (g/kWh) [AND] y en gramos por caballos de fuerza al freno hora (g/bhp-h), para desplazamiento volumétrico por cilindro del motor menor a 10 litros. Tabla VI-15 [AND] Límites máximos de emisión para grupos electrógenos en gramos por kilowatt hora (g/kWh) para desplazamiento volumétrico por cilindro del motor mayor o igual a 10 litros y menor a 30 litros.Tabla VI-16 [AND] Tabla VI-17: Límites máximos de emisión para grupos electrógenos en gramos por kilowatt hora (g/kWh) [AND] y en gramos por caballos de fuerza al freno hora (g/bhp-h) para desplazamiento volumétrico por cilindro del motor mayor o igual a 30 litros",T466 T467,"2 fragment span(s); not found: y en gramos por caballos de fuerza al freno hora (g/bhp-h), para desplazamiento volumétrico por cilindro del motor menor a 10 litros. Tabla VI-15; Límites máximos de emisión para grupos electrógenos en gramos por kilowatt hora (g/kWh) para desplazamiento volumétrico por cilindro del motor mayor o igual a 10 litros y menor a 30 litros.Tabla VI-16; Tabla VI-17: Límites máximos de emisión para grupos electrógenos en gramos por kilowatt hora (g/kWh)"
+ambiguous,194,direct_object,"Límites máximos de emisión para grupos electrógenos en gramos por kilowatt hora (g/kWh) [AND] y en gramos por caballos de fuerza al freno hora (g/bhp-h), para desplazamiento volumétrico por cilindro del motor menor a 10 litros. Tabla VI-15 [AND] Límites máximos de emisión para grupos electrógenos en gramos por kilowatt hora (g/kWh) para desplazamiento volumétrico por cilindro del motor mayor o igual a 10 litros y menor a 30 litros.Tabla VI-16 [AND] Tabla VI-17: Límites máximos de emisión para grupos electrógenos en gramos por kilowatt hora (g/kWh) [AND] y en gramos por caballos de fuerza al freno hora (g/bhp-h) para desplazamiento volumétrico por cilindro del motor mayor o igual a 30 litros",T466,3 occurrences; picked the one closest to the anchor
 non_literal,195,attribute,"Fabricantes representantes legales de grupos electrógenos, o sus distribuidores o importadores",,"Excel value not found in statement, even after whitespace / case / accent folding"
-non_literal,196,object,certificado de origen,,"Excel value not found in statement, even after whitespace / case / accent folding"
+orphan_property,195,attribute_property,de desplazamiento volumétrico por cilindro del motor menor a 30 litros,T226,property is literal but its head (Attribute) is not; span kept without a HasProperty relation
+non_literal,195,direct_object_property,tipo o familia de grupo electrógneo nuevo cumple con lo exigido con Tablas,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,196,direct_object,certificado de origen,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,196,direct_object_property,tipo o familia de grupo electrógneo nuevo cumple con lo exigido con Tablas,,"Excel value not found in statement, even after whitespace / case / accent folding"
 non_literal,197,deontic,[deberá],,bracketed (implicit) Excel value
-non_literal,197,object,protocolo para el desarrollo de la medición,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,197,direct_object,protocolo para el desarrollo de la medición,,"Excel value not found in statement, even after whitespace / case / accent folding"
 non_literal,198,attribute,[Titulares de grupos electrógenos],,bracketed (implicit) Excel value
-non_literal,199,attribute,[Titulares de] grupos electrógenos,,statement span not found in document
-non_literal,199,deontic,deberán,,statement span not found in document
-non_literal,199,object,mantenciones al motor y todos sus componentes,,statement span not found in document
-non_literal,200,attribute,[Titulares de] grupos electrógenos,,bracketed (implicit) Excel value
-non_literal,201,attribute,[Titulares de] planteles de porcinos,,bracketed (implicit) Excel value
+non_literal,198,attribute_property,de desplazamiento volumétrico por cilindro del motor mayor o igual a 30 litros,,"Excel value not found in statement, even after whitespace / case / accent folding"
+bracket_stripped,199,attribute,[Titulares de] grupos electrógenos,T95,only the unbracketed (explicit) part is tagged
+non_literal,200,attribute,[Titulares de] grupos electrógenos,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,200,attribute_property,de potencia neta del motor superior o igual a 50 kilowatts (kW),,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,201,attribute,[Titulares de] planteles de porcinos,,"Excel value not found in statement, even after whitespace / case / accent folding"
 non_literal,202,attribute,Empresas productora de cerdos,,"Excel value not found in statement, even after whitespace / case / accent folding"
+orphan_property,202,attribute_property,"que cuente con planteles en la Región Metropolitana de engorda, crianza, reproductoras, o bien del tipo destete-venta",T229,property is literal but its head (Attribute) is not; span kept without a HasProperty relation
 non_literal,202,deontic,deberán,,"Excel value not found in statement, even after whitespace / case / accent folding"
-non_literal,202,object,medidas para reducir emisiones de amoniaco,,"Excel value not found in statement, even after whitespace / case / accent folding"
-non_literal,203,attribute,[Titulares de] planteles de porcinos,,statement span not found in document
-non_literal,203,deontic,podrán,,statement span not found in document
-non_literal,203,object,reducciones,,statement span not found in document
-non_literal,204,attribute,[Titulares de] planteles de porcinos,,bracketed (implicit) Excel value
+non_literal,202,direct_object,medidas para reducir emisiones de amoniaco,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,203,attribute,[Titulares de] planteles de porcinos,,"Excel value not found in statement, even after whitespace / case / accent folding"
+bracket_stripped,204,attribute,[Titulares de] planteles de porcinos,T96,only the unbracketed (explicit) part is tagged
+split,204,attribute_property,que posean método de crianza de camas calientes y que por tanto se asocia a un sistema seco de manejo [OR] que posean sistemas de tratamiento de purines aerobios y/o biodigestores.,T230 T231,2 fragment span(s)
 non_literal,204,deontic,[no deben],,bracketed (implicit) Excel value
-non_literal,204,object,medida [reducciones amoniaco ART 70],,bracketed (implicit) Excel value
+bracket_stripped,204,direct_object,medida [reducciones amoniaco ART 70],T474,only the unbracketed (explicit) part is tagged
+ambiguous,204,direct_object,medida [reducciones amoniaco ART 70],T474,2 occurrences; picked the one closest to the anchor
 non_literal,205,attribute,Titulares de planteles de porcinos,,"Excel value not found in statement, even after whitespace / case / accent folding"
-non_literal,205,object,plan de cumplimiento de exigencia art 70,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,205,direct_object,plan de cumplimiento de exigencia art 70,,"Excel value not found in statement, even after whitespace / case / accent folding"
+orphan_property,205,direct_object_property,incluirá una línea base de emisiones y una estimación de la reducción de emisiones,T572,property is literal but its head (DirectObject) is not; span kept without a HasProperty relation
 non_literal,206,deontic,[deberá],,bracketed (implicit) Excel value
-non_literal,206,object,plan de cumplimiento exigencia,,"Excel value not found in statement, even after whitespace / case / accent folding"
-non_literal,207,attribute,[Titulares de] planteles de porcinos,,bracketed (implicit) Excel value
-multi_value,207,object,sistemas de limpieza al interior de los pabellones [OR] alojamiento de los animales,,';'/newline or [AND]/[OR]; NOT split and no literal span
-non_literal,207,object,sistemas de limpieza al interior de los pabellones [OR] alojamiento de los animales,,bracketed (implicit) Excel value
-non_literal,208,attribute,[Titulares de] planteles de porcinos,,statement span not found in document
-non_literal,208,deontic,deberán,,statement span not found in document
-non_literal,208,object,cubiertas,,statement span not found in document
-non_literal,209,attribute,[Titulares de] planteles de aves de corral,,bracketed (implicit) Excel value
-non_literal,209,object,acciones de aseguramiento de buen manejo guano,,"Excel value not found in statement, even after whitespace / case / accent folding"
-non_literal,210,attribute,[Titulares de] planteles de aves de corral,,bracketed (implicit) Excel value
-non_literal,211,attribute,[Titulares de] planteles de aves de corral,,bracketed (implicit) Excel value
+non_literal,206,direct_object,plan de cumplimiento exigencia,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,207,attribute,[Titulares de] planteles de porcinos,,"Excel value not found in statement, even after whitespace / case / accent folding"
+orphan_property,207,attribute_property,nuevos,T232,property is literal but its head (Attribute) is not; span kept without a HasProperty relation
+split,207,direct_object,sistemas de limpieza al interior de los pabellones [OR] alojamiento de los animales,T475 T476,2 fragment span(s)
+split,207,direct_object_property,"1) Sistema pit, o 2) Sistema flushing, o 3) Deep Bedding.",T573 T574 T575,3 fragment span(s)
+bracket_stripped,208,attribute,[Titulares de] planteles de porcinos,T98,only the unbracketed (explicit) part is tagged
+ambiguous,208,attribute,[Titulares de] planteles de porcinos,T98,2 occurrences; picked the one closest to the anchor
+bracket_stripped,209,attribute,[Titulares de] planteles de aves de corral,T99,only the unbracketed (explicit) part is tagged
+non_literal,209,direct_object,acciones de aseguramiento de buen manejo guano,,"Excel value not found in statement, even after whitespace / case / accent folding"
+orphan_property,209,direct_object_property,de las aves al interior y exterior de los planteles,T577,property is literal but its head (DirectObject) is not; span kept without a HasProperty relation
+bracket_stripped,210,attribute,[Titulares de] planteles de aves de corral,T100,only the unbracketed (explicit) part is tagged
+split,210,attribute_property,para producción de huevos [AND] que NO posean instalaciones de aves en piso,T233 T234,2 fragment span(s)
+non_literal,211,attribute,[Titulares de] planteles de aves de corral,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,211,attribute_property,para producción de huevos [AND] que NO posean instalaciones de aves en piso,,"Excel value not found in statement, even after whitespace / case / accent folding"
 non_literal,211,deontic,[podrán],,bracketed (implicit) Excel value
-non_literal,212,attribute,[Titulares de] planteles de aves de corral,,bracketed (implicit) Excel value
+non_literal,212,attribute,[Titulares de] planteles de aves de corral,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,212,attribute_property,para producción de huevos [AND] que NO posean instalaciones de aves en piso,,"Excel value not found in statement, even after whitespace / case / accent folding"
 non_literal,212,deontic,[deberán],,bracketed (implicit) Excel value
-non_literal,212,object,retiro guano,,"Excel value not found in statement, even after whitespace / case / accent folding"
-non_literal,213,attribute,[Titulares de] planteles de aves de corral,,bracketed (implicit) Excel value
-non_literal,214,attribute,[Titulares de] planteles de aves de corral,,bracketed (implicit) Excel value
+non_literal,212,direct_object,retiro guano,,"Excel value not found in statement, even after whitespace / case / accent folding"
+orphan_property,212,direct_object_property,acumulado al exterior del galpón y dentro del perímetro del plantel.,T578,property is literal but its head (DirectObject) is not; span kept without a HasProperty relation
+bracket_stripped,213,attribute,[Titulares de] planteles de aves de corral,T101,only the unbracketed (explicit) part is tagged
+split,213,attribute_property,para producción de huevos [AND] que posean instalaciones de aves en piso,T235 T236,2 fragment span(s)
+non_literal,214,attribute,[Titulares de] planteles de aves de corral,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,214,attribute_property,para producción de huevos [AND] que posean instalaciones de aves en piso,,"Excel value not found in statement, even after whitespace / case / accent folding"
 non_literal,214,deontic,[no deben],,bracketed (implicit) Excel value
-non_literal,215,attribute,[Titulares de] planteles de aves de corral,,bracketed (implicit) Excel value
+non_literal,215,attribute,[Titulares de] planteles de aves de corral,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,215,attribute_property,para producción de huevos [AND] que posean instalaciones de aves en piso,,"Excel value not found in statement, even after whitespace / case / accent folding"
 non_literal,215,deontic,[deberán],,bracketed (implicit) Excel value
-non_literal,215,object,retiro guano,,"Excel value not found in statement, even after whitespace / case / accent folding"
-non_literal,216,attribute,[Titulares de] planteles de aves de corral,,bracketed (implicit) Excel value
-non_literal,216,object,guano del plantel,,"Excel value not found in statement, even after whitespace / case / accent folding"
-non_literal,217,attribute,[Titulares de] planteles de aves de corral,,bracketed (implicit) Excel value
+non_literal,215,direct_object,retiro guano,,"Excel value not found in statement, even after whitespace / case / accent folding"
+orphan_property,215,direct_object_property,acumulado al exterior del galpón y dentro del perímetro del plantel.,T579,property is literal but its head (DirectObject) is not; span kept without a HasProperty relation
+bracket_stripped,216,attribute,[Titulares de] planteles de aves de corral,T102,only the unbracketed (explicit) part is tagged
+non_literal,216,attribute_property,para producción de carne,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,216,direct_object,guano del plantel,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,217,attribute,[Titulares de] planteles de aves de corral,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,217,attribute_property,para producción de carne,,"Excel value not found in statement, even after whitespace / case / accent folding"
 non_literal,217,deontic,[no deben],,bracketed (implicit) Excel value
-non_literal,218,attribute,[Titulares de] planteles de aves de corral,,bracketed (implicit) Excel value
+non_literal,218,attribute,[Titulares de] planteles de aves de corral,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,218,attribute_property,para producción de carne,,"Excel value not found in statement, even after whitespace / case / accent folding"
 non_literal,218,deontic,[deberán],,bracketed (implicit) Excel value
-non_literal,218,object,retiro guano,,"Excel value not found in statement, even after whitespace / case / accent folding"
-non_literal,219,attribute,[Titulares de] planteles de aves de corral,,bracketed (implicit) Excel value
+non_literal,218,direct_object,retiro guano,,"Excel value not found in statement, even after whitespace / case / accent folding"
+orphan_property,218,direct_object_property,acumulado al exterior del galpón y dentro del perímetro del plantel.,T580,property is literal but its head (DirectObject) is not; span kept without a HasProperty relation
+bracket_stripped,219,attribute,[Titulares de] planteles de aves de corral,T103,only the unbracketed (explicit) part is tagged
+non_literal,219,direct_object_property,"registro del periodo de cada actividad que contenga el deatlle de las acciones del transporte , acopio y aplicación del guano",,"Excel value not found in statement, even after whitespace / case / accent folding"
 non_literal,220,deontic,[deberá],,bracketed (implicit) Excel value
-non_literal,221,attribute,[Usuarios de] artefactos de calefacción residencial,,bracketed (implicit) Excel value
+non_literal,221,attribute,[Usuarios de] artefactos de calefacción residencial,,"Excel value not found in statement, even after whitespace / case / accent folding"
 non_literal,221,deontic,[no deben],,bracketed (implicit) Excel value
-multi_value,221,object,calderas de calefacción de uso domiciliario [AND] calefactores [AND] cocinas,,';'/newline or [AND]/[OR]; NOT split and no literal span
-non_literal,221,object,calderas de calefacción de uso domiciliario [AND] calefactores [AND] cocinas,,bracketed (implicit) Excel value
-non_literal,222,attribute,[Usuarios de] artefactos de calefacción residencial,,bracketed (implicit) Excel value
+split,221,direct_object,calderas de calefacción de uso domiciliario [AND] calefactores [AND] cocinas,T485 T486 T487,3 fragment span(s)
+non_literal,222,attribute,[Usuarios de] artefactos de calefacción residencial,,"Excel value not found in statement, even after whitespace / case / accent folding"
 non_literal,222,deontic,solo [podrán],,bracketed (implicit) Excel value
 non_literal,223,deontic,[deberá],,bracketed (implicit) Excel value
-non_literal,223,object,medida art 74,,"Excel value not found in statement, even after whitespace / case / accent folding"
-non_literal,224,attribute,[Usuarios de] calefactores,,bracketed (implicit) Excel value
+non_literal,223,direct_object,medida art 74,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,223,direct_object_property,ZONA A uso de artefactos a pellet madera y prohibido uso de calderas de calefaccion de uso domiciliario,,"Excel value not found in statement, even after whitespace / case / accent folding"
+bracket_stripped,224,attribute,[Usuarios de] calefactores,T106,only the unbracketed (explicit) part is tagged
 non_literal,224,deontic,[no deben],,bracketed (implicit) Excel value
-non_literal,224,object,calefactores nuevos que incumplan limite art 83,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,224,direct_object,calefactores nuevos que incumplan limite art 83,,"Excel value not found in statement, even after whitespace / case / accent folding"
 non_literal,225,deontic,[deberá],,bracketed (implicit) Excel value
-non_literal,225,object,medida art 75,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,225,direct_object,medida art 75,,"Excel value not found in statement, even after whitespace / case / accent folding"
 non_literal,226,deontic,[deberá],,bracketed (implicit) Excel value
 non_literal,227,attribute,Ministerio del Medio Ambiente,,"Excel value not found in statement, even after whitespace / case / accent folding"
 non_literal,227,deontic,[deberá],,bracketed (implicit) Excel value
-non_literal,228,attribute,[Usuarios de] artefactos de calefacción residencial,,bracketed (implicit) Excel value
+non_literal,228,attribute,[Usuarios de] artefactos de calefacción residencial,,"Excel value not found in statement, even after whitespace / case / accent folding"
 non_literal,228,deontic,[no deben],,bracketed (implicit) Excel value
-multi_value,228,object,salamandras [AND] braseros [AND] chimeneas de hogar abierto [AND] calefactores hechizos u otros artefactos similares,,';'/newline or [AND]/[OR]; NOT split and no literal span
-non_literal,228,object,salamandras [AND] braseros [AND] chimeneas de hogar abierto [AND] calefactores hechizos u otros artefactos similares,,bracketed (implicit) Excel value
+split,228,direct_object,salamandras [AND] braseros [AND] chimeneas de hogar abierto [AND] calefactores hechizos u otros artefactos similares,T491 T492 T493 T494,4 fragment span(s)
 non_literal,229,deontic,[deberá],,bracketed (implicit) Excel value
-non_literal,229,object,medida art 77,,"Excel value not found in statement, even after whitespace / case / accent folding"
-non_literal,230,attribute,[Usuarios de] calefactores,,statement span not found in document
-non_literal,230,deontic,[no deben],,statement span not found in document
-non_literal,230,object,calefactores,,statement span not found in document
-non_literal,231,attribute,[Titulares de] hoteles u otra clase de hospedajes,,bracketed (implicit) Excel value
+non_literal,229,direct_object,medida art 77,,"Excel value not found in statement, even after whitespace / case / accent folding"
+conflict_dropped,230,attribute,[Usuarios de] calefactores,,bracket-stripped span 'calefactores' dropped: another component tags that text explicitly
+non_literal,230,attribute,[Usuarios de] calefactores,,bracketed; its explicit part overlaps a span another component tags explicitly
+non_literal,230,deontic,[no deben],,bracketed (implicit) Excel value
+bracket_stripped,231,attribute,[Titulares de] hoteles u otra clase de hospedajes,T110,only the unbracketed (explicit) part is tagged
 non_literal,231,deontic,[no deben],,bracketed (implicit) Excel value
-non_literal,232,attribute,[Usuarios de] calefactores,,bracketed (implicit) Excel value
+non_literal,231,direct_object_property,"que utilicen o puedan utilizar leña, carbón vegetal y otros derivados de la madera",,"Excel value not found in statement, even after whitespace / case / accent folding"
+bracket_stripped,232,attribute,[Usuarios de] calefactores,T111,only the unbracketed (explicit) part is tagged
 non_literal,232,deontic,[no deben],,bracketed (implicit) Excel value
-non_literal,232,object,medida ART 78,,"Excel value not found in statement, even after whitespace / case / accent folding"
-non_literal,233,attribute,[Usuarios de] calefactores,,bracketed (implicit) Excel value
+non_literal,232,direct_object,medida ART 78,,"Excel value not found in statement, even after whitespace / case / accent folding"
+conflict_dropped,233,attribute,[Usuarios de] calefactores,,bracket-stripped span 'calefactores' dropped: another component tags that text explicitly
+non_literal,233,attribute,[Usuarios de] calefactores,,bracketed; its explicit part overlaps a span another component tags explicitly
+non_literal,233,direct_object_property,"que utilicen o puedan utilizar leña, carbón vegetal y otros derivados de la madera",,"Excel value not found in statement, even after whitespace / case / accent folding"
 non_literal,234,deontic,[deberá],,bracketed (implicit) Excel value
-non_literal,234,object,medida ART 78,,"Excel value not found in statement, even after whitespace / case / accent folding"
-non_literal,235,attribute,[Usuarios de] calefactores,,bracketed (implicit) Excel value
+non_literal,234,direct_object,medida ART 78,,"Excel value not found in statement, even after whitespace / case / accent folding"
+bracket_stripped,235,attribute,[Usuarios de] calefactores,T113,only the unbracketed (explicit) part is tagged
 non_literal,235,deontic,[no deben],,bracketed (implicit) Excel value
 non_literal,236,deontic,[deberá],,bracketed (implicit) Excel value
-non_literal,236,object,medida ART 79,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,236,direct_object,medida ART 79,,"Excel value not found in statement, even after whitespace / case / accent folding"
 non_literal,237,deontic,[deberá],,bracketed (implicit) Excel value
 non_literal,239,deontic,[deberá],,bracketed (implicit) Excel value
-multi_value,239,object,catastro de parrillas [AND] hornos de barro [AND] carros ambulantes para uso comercial,,';'/newline or [AND]/[OR]; NOT split and no literal span
-non_literal,239,object,catastro de parrillas [AND] hornos de barro [AND] carros ambulantes para uso comercial,,bracketed (implicit) Excel value
+split,239,direct_object,catastro de parrillas [AND] hornos de barro [AND] carros ambulantes para uso comercial,T501 T502 T503,3 fragment span(s)
 non_literal,240,attribute,[SEREMI del Medio Ambiente],,bracketed (implicit) Excel value
 non_literal,240,deontic,[deberá],,bracketed (implicit) Excel value
-multi_value,240,object,"retiro, recambio [AND] chatarrizacion de calefactores",,';'/newline or [AND]/[OR]; NOT split and no literal span
-non_literal,240,object,"retiro, recambio [AND] chatarrizacion de calefactores",,bracketed (implicit) Excel value
-non_literal,241,attribute,[Comercializadores de] calefactores,,statement span not found in document
-non_literal,241,deontic,solo [podrán],,statement span not found in document
-multi_value,241,object,calefactores nuevos a leña [AND] pellet de madera,,';'/newline or [AND]/[OR]; NOT split and no literal span
-non_literal,241,object,calefactores nuevos a leña [AND] pellet de madera,,statement span not found in document
-non_literal,242,attribute,[Comercializadores de] calefactores,,statement span not found in document
-non_literal,242,deontic,deberán,,statement span not found in document
-multi_value,242,object,calefactores nuevos a leña [AND] pellet de madera,,';'/newline or [AND]/[OR]; NOT split and no literal span
-non_literal,242,object,calefactores nuevos a leña [AND] pellet de madera,,statement span not found in document
-non_literal,243,attribute,[Comercializadores de] calefactores,,bracketed (implicit) Excel value
+split,240,direct_object,"retiro, recambio [AND] chatarrizacion de calefactores",T504 T505,2 fragment span(s)
+conflict_dropped,241,attribute,[Comercializadores de] calefactores,,bracket-stripped span 'calefactores' dropped: another component tags that text explicitly
+non_literal,241,attribute,[Comercializadores de] calefactores,,bracketed; its explicit part overlaps a span another component tags explicitly
+non_literal,241,deontic,solo [podrán],,bracketed (implicit) Excel value
+split,241,direct_object,calefactores nuevos a leña [AND] pellet de madera,T506 T507,2 fragment span(s)
+non_literal,241,direct_object_property,que posean emisiones de MP según Tabla VII-1 Emisión de calefactores,,"Excel value not found in statement, even after whitespace / case / accent folding"
+bracket_stripped,242,attribute,[Comercializadores de] calefactores,T118,only the unbracketed (explicit) part is tagged
+split,242,direct_object,calefactores nuevos a leña [AND] pellet de madera,T508,1 fragment span(s); not found: calefactores nuevos a leña
+bracket_stripped,243,attribute,[Comercializadores de] calefactores,T119,only the unbracketed (explicit) part is tagged
+non_literal,243,attribute_property,certificados según D.S.N°39 de 2011,,"Excel value not found in statement, even after whitespace / case / accent folding"
 non_literal,243,deontic,[no deben],,bracketed (implicit) Excel value
-non_literal,243,object,límites de emisión ART 83,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,243,direct_object,límites de emisión ART 83,,"Excel value not found in statement, even after whitespace / case / accent folding"
 non_literal,244,deontic,[deberá],,bracketed (implicit) Excel value
-non_literal,244,object,incumplimiento art 83,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,244,direct_object,incumplimiento art 83,,"Excel value not found in statement, even after whitespace / case / accent folding"
 non_literal,245,deontic,[deberá],,bracketed (implicit) Excel value
 non_literal,246,deontic,[deberá],,bracketed (implicit) Excel value
-non_literal,246,object,listado de calefactores a leña y pellet de madera que cumplan con la norma de emision art 83,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,246,direct_object,listado de calefactores a leña y pellet de madera que cumplan con la norma de emision art 83,,"Excel value not found in statement, even after whitespace / case / accent folding"
 non_literal,247,deontic,[deberá],,bracketed (implicit) Excel value
-non_literal,247,object,informacion para consumidores acerca de las restricciones de uso de calefactores que los afectan,,"Excel value not found in statement, even after whitespace / case / accent folding"
-non_literal,248,attribute,[Comercializadores de] leña,,bracketed (implicit) Excel value
+non_literal,247,direct_object,informacion para consumidores acerca de las restricciones de uso de calefactores que los afectan,,"Excel value not found in statement, even after whitespace / case / accent folding"
+bracket_stripped,248,attribute,[Comercializadores de] leña,T124,only the unbracketed (explicit) part is tagged
+ambiguous,248,attribute,[Comercializadores de] leña,T124,2 occurrences; picked the one closest to the anchor
 non_literal,248,deontic,deberán,,"Excel value not found in statement, even after whitespace / case / accent folding"
 empty_cell,249,attribute,,,Excel column E is empty
 empty_cell,249,deontic,,,Excel column G is empty
-empty_cell,249,object,,,Excel column I is empty
+empty_cell,249,direct_object,,,Excel column I is empty
 non_literal,250,deontic,[deberá],,bracketed (implicit) Excel value
+ambiguous,253,attribute,Ministerio de Vivienda y Urbanismo,T128,2 occurrences; picked the one closest to the anchor
 non_literal,253,deontic,[deberá],,bracketed (implicit) Excel value
 non_literal,254,deontic,[deberá],,bracketed (implicit) Excel value
+non_literal,254,direct_object_property,para acondicionamiento térmico de viviendas que utilicen leña para calefección,,"Excel value not found in statement, even after whitespace / case / accent folding"
 non_literal,255,attribute,[Ministerio de Vivienda y Urbanismo],,bracketed (implicit) Excel value
 non_literal,255,deontic,[deberá],,bracketed (implicit) Excel value
-non_literal,255,object,estandares técnicos para el acondicionamiento,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,255,direct_object,estandares técnicos para el acondicionamiento,,"Excel value not found in statement, even after whitespace / case / accent folding"
 non_literal,256,attribute,[Ministerio de Vivienda y Urbanismo],,bracketed (implicit) Excel value
 non_literal,256,deontic,[deberá],,bracketed (implicit) Excel value
 non_literal,257,deontic,[deberá],,bracketed (implicit) Excel value
-non_literal,257,object,estudio para diseño de viviendas de baja demanda térmica,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,257,direct_object,estudio para diseño de viviendas de baja demanda térmica,,"Excel value not found in statement, even after whitespace / case / accent folding"
+orphan_property,257,direct_object_property,en la Región Metropolitana de Santiago.,T595,property is literal but its head (DirectObject) is not; span kept without a HasProperty relation
+ambiguous,258,direct_object,resultados del estudio,T517,2 occurrences; picked the one closest to the anchor
 non_literal,259,deontic,[deberá],,bracketed (implicit) Excel value
-non_literal,259,object,estudio que evalúe las mejores alternativas disponibles para la generacion de proyectos de vivienda y calefaccion sustentable,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,259,direct_object,estudio que evalúe las mejores alternativas disponibles para la generacion de proyectos de vivienda y calefaccion sustentable,,"Excel value not found in statement, even after whitespace / case / accent folding"
+orphan_property,259,direct_object_property,en la Región Metropolitana de Santiago.,T597,property is literal but its head (DirectObject) is not; span kept without a HasProperty relation
 non_literal,260,deontic,[deberá],,bracketed (implicit) Excel value
-non_literal,261,object,resultados del estudio,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,261,direct_object,resultados del estudio,,"Excel value not found in statement, even after whitespace / case / accent folding"
+orphan_property,261,direct_object_property,en los programas de vivienda,T599,property is literal but its head (DirectObject) is not; span kept without a HasProperty relation
 non_literal,262,deontic,[deberán],,bracketed (implicit) Excel value
-non_literal,262,object,informe de pre-factibilidad sobre creación de un sistema de certificación de emisiones y/o etiquetado de emisiones y eficiencia energética,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,262,direct_object,informe de pre-factibilidad sobre creación de un sistema de certificación de emisiones y/o etiquetado de emisiones y eficiencia energética,,"Excel value not found in statement, even after whitespace / case / accent folding"
+orphan_property,262,direct_object_property,para equipos de calefacción que utilicen gas o kerosene,T600,property is literal but its head (DirectObject) is not; span kept without a HasProperty relation
 non_literal,263,attribute,[Ministerio del Medio Ambiente en conjunto con Ministerio de Energía],,bracketed (implicit) Excel value
 non_literal,263,deontic,[deberán],,bracketed (implicit) Excel value
 non_literal,264,attribute,[Ministerio del Medio Ambiente en conjunto con Ministerio de Energía],,bracketed (implicit) Excel value
 non_literal,264,deontic,[deberán],,bracketed (implicit) Excel value
-non_literal,264,object,canales que permitan ir mejorando especificaciones técnicas de los artefactos que se vendan en el mercado,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,264,direct_object,canales que permitan ir mejorando especificaciones técnicas de los artefactos que se vendan en el mercado,,"Excel value not found in statement, even after whitespace / case / accent folding"
 non_literal,265,deontic,[deberán],,bracketed (implicit) Excel value
 empty_cell,266,attribute,,,Excel column E is empty
 empty_cell,266,deontic,,,Excel column G is empty
-empty_cell,266,object,,,Excel column I is empty
+empty_cell,266,direct_object,,,Excel column I is empty
 non_literal,267,attribute,[el Ministerio del Medio Ambiente en conjunto con el Ministerio de Energía],,statement span not found in document
 non_literal,267,deontic,podrá,,statement span not found in document
-multi_value,267,object,esquemas de incentivos la transferencia tecnológica [AND] esquemas tarifarios especialmente concebidos para la promoción de energías y tecnologías con el menor impacto ambiental.,,';'/newline or [AND]/[OR]; NOT split and no literal span
-non_literal,267,object,esquemas de incentivos la transferencia tecnológica [AND] esquemas tarifarios especialmente concebidos para la promoción de energías y tecnologías con el menor impacto ambiental.,,statement span not found in document
+non_literal,267,direct_object,esquemas de incentivos la transferencia tecnológica [AND] esquemas tarifarios especialmente concebidos para la promoción de energías y tecnologías con el menor impacto ambiental.,,statement span not found in document
 non_literal,268,attribute,[Toda persona],,bracketed (implicit) Excel value
 non_literal,268,deontic,[no debe],,bracketed (implicit) Excel value
-non_literal,268,object,hojas secas y todo tipo de residuos,,"Excel value not found in statement, even after whitespace / case / accent folding"
-non_literal,269,attribute,"[Titulares/operadores de] terrenos agrícolas, ganaderos o de aptitud forestal",,statement span not found in document
-non_literal,269,deontic,[no deben],,statement span not found in document
-non_literal,269,object,fuego,,statement span not found in document
+non_literal,268,direct_object,hojas secas y todo tipo de residuos,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,269,attribute,"[Titulares/operadores de] terrenos agrícolas, ganaderos o de aptitud forestal",,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,269,deontic,[no deben],,bracketed (implicit) Excel value
+non_literal,269,direct_object_property,"parar quema de rastrojos y cualquier tipo de vegetación viva o muerta en terrenos agricolas, ganaderos o forestal",,"Excel value not found in statement, even after whitespace / case / accent folding"
 non_literal,270,attribute,"Servicio Agrícola y Ganadero Servicio Agrícola y Ganadero (SAG), y a la Corporación Nacional Forestal (CONAF)",,"Excel value not found in statement, even after whitespace / case / accent folding"
 non_literal,270,deontic,[deberán],,bracketed (implicit) Excel value
-non_literal,270,object,medida ART 95 y 96,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,270,direct_object,medida ART 95 y 96,,"Excel value not found in statement, even after whitespace / case / accent folding"
 non_literal,271,attribute,Corporación Nacional Forestal,,"Excel value not found in statement, even after whitespace / case / accent folding"
 non_literal,272,deontic,[deberán],,bracketed (implicit) Excel value
 non_literal,273,deontic,[deberá],,bracketed (implicit) Excel value
-non_literal,273,object,programa de minimización de quemas agricolas,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,273,direct_object,programa de minimización de quemas agricolas,,"Excel value not found in statement, even after whitespace / case / accent folding"
+orphan_property,273,direct_object_property,"generando alternativas a dicha práctica,",T604,property is literal but its head (DirectObject) is not; span kept without a HasProperty relation
 non_literal,274,attribute,[Ministerio de Agricultura],,bracketed (implicit) Excel value
 non_literal,274,deontic,[deberá],,bracketed (implicit) Excel value
-non_literal,274,object,programa de minimización de quemas agricolas,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,274,direct_object,programa de minimización de quemas agricolas,,"Excel value not found in statement, even after whitespace / case / accent folding"
+split,274,direct_object_property,"a) Caracterizar las actividades agrícolas asociadas al uso del fuego y definición de alternativas para el manejo de residuos agrícolas y preparación de suelos[and] b) Programa de educación y difusión de buenas prácticas agrícolas, con énfasis en la erradicación del uso del fuego. [and] c) Programa de fiscalización y asistencia dirigido a agricultores, ganaderos y silvicultores, en el que se apoye el uso de alternativas al fuego.",T605 T606 T607,3 fragment span(s)
+orphan_property,274,direct_object_property,"a) Caracterizar las actividades agrícolas asociadas al uso del fuego y definición de alternativas para el manejo de residuos agrícolas y preparación de suelos[and] b) Programa de educación y difusión de buenas prácticas agrícolas, con énfasis en la erradicación del uso del fuego. [and] c) Programa de fiscalización y asistencia dirigido a agricultores, ganaderos y silvicultores, en el que se apoye el uso de alternativas al fuego.",T605 T606 T607,property is literal but its head (DirectObject) is not; span kept without a HasProperty relation
 non_literal,275,deontic,[deberá],,bracketed (implicit) Excel value
 non_literal,276,attribute,[Gobierno Regional Metropolitano de Santiago],,bracketed (implicit) Excel value
 non_literal,276,deontic,[deberá],,bracketed (implicit) Excel value
-non_literal,276,object,aprobación recursos del FNDR u otras fuentes de financiamiento,,"Excel value not found in statement, even after whitespace / case / accent folding"
-non_literal,277,attribute,[Gobierno Regional Metropolitano de Santiago],,statement span not found in document
-non_literal,277,deontic,[deberá],,statement span not found in document
-non_literal,277,object,programa gestión de áreas verdes,,statement span not found in document
+non_literal,276,direct_object,aprobación recursos del FNDR u otras fuentes de financiamiento,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,277,attribute,[Gobierno Regional Metropolitano de Santiago],,bracketed (implicit) Excel value
+non_literal,277,deontic,[deberá],,bracketed (implicit) Excel value
+non_literal,277,direct_object,programa gestión de áreas verdes,,"Excel value not found in statement, even after whitespace / case / accent folding"
+orphan_property,277,direct_object_property,habilitación prioritaria de áreas verdes y espacios públicos en aquellas comunas más deficitarias en este tipo de áreas y espacios,T609,property is literal but its head (DirectObject) is not; span kept without a HasProperty relation
 non_literal,278,attribute,[Gobierno Regional Metropolitano de Santiago],,bracketed (implicit) Excel value
 non_literal,278,deontic,[deberá],,bracketed (implicit) Excel value
-non_literal,278,object,programa para gestión de masas de vegetación,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,278,direct_object,programa para gestión de masas de vegetación,,"Excel value not found in statement, even after whitespace / case / accent folding"
 non_literal,279,deontic,[deberá],,bracketed (implicit) Excel value
-non_literal,279,object,aumento areas verdes,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,279,direct_object,aumento areas verdes,,"Excel value not found in statement, even after whitespace / case / accent folding"
 non_literal,280,deontic,[deberá],,bracketed (implicit) Excel value
-non_literal,280,object,"sistema oficial, actualizado y público de áreas verdes urbanas",,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,280,direct_object,"sistema oficial, actualizado y público de áreas verdes urbanas",,"Excel value not found in statement, even after whitespace / case / accent folding"
+orphan_property,280,direct_object_property,"incluyendo su ubicación referenciadas geográficamente,",T610,property is literal but its head (DirectObject) is not; span kept without a HasProperty relation
 non_literal,281,deontic,[deberá],,bracketed (implicit) Excel value
-non_literal,281,object,obtención recursos,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,281,direct_object,obtención recursos,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,281,direct_object_property,ampliando cobertura y utilizando tecnología certificada para recolección de polvo,,"Excel value not found in statement, even after whitespace / case / accent folding"
 non_literal,282,deontic,[deberá],,bracketed (implicit) Excel value
-non_literal,282,object,realización estudios de factibilidad técnica y economica,,"Excel value not found in statement, even after whitespace / case / accent folding"
-non_literal,283,attribute,"Gobierno Regional Metropolitano de Santiagoel Gobierno Regional de la Región Metropolitana de Santiago, en coordinación con el Ministerio de Vivienda y Urbanismo, el Ministerio de Obras Públicas, el Ministerio deTransportes y Telecomunicaciones, y otras instituciones con atribuciones para la construcción de infraestructura pública",,statement span not found in document
-non_literal,283,deontic,deberá,,statement span not found in document
-non_literal,283,object,recursos,,statement span not found in document
-non_literal,284,object,documentos MINVU,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,282,direct_object,realización estudios de factibilidad técnica y economica,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,283,attribute,"Gobierno Regional Metropolitano de Santiagoel Gobierno Regional de la Región Metropolitana de Santiago, en coordinación con el Ministerio de Vivienda y Urbanismo, el Ministerio de Obras Públicas, el Ministerio deTransportes y Telecomunicaciones, y otras instituciones con atribuciones para la construcción de infraestructura pública",,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,283,direct_object_property,construccion de 300 kilométro de ciclorutas y 3000 biciestacionamientos públicos en elmarco del plan maestro de ciclovias del gran santiago,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,284,direct_object,documentos MINVU,,"Excel value not found in statement, even after whitespace / case / accent folding"
 non_literal,285,deontic,[deberá],,bracketed (implicit) Excel value
-non_literal,285,object,Plan de desarrollo Intermodal RMS,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,285,direct_object,Plan de desarrollo Intermodal RMS,,"Excel value not found in statement, even after whitespace / case / accent folding"
+orphan_property,285,direct_object_property,"cuyo objetivo principal será mejorar la integración modal y la experiencia de transbordos en el sistema, con nueva infraestructura especializada, así como asegurar el acceso a los sistemas de transporte público.",T611,property is literal but its head (DirectObject) is not; span kept without a HasProperty relation
 non_literal,286,deontic,[deberá],,bracketed (implicit) Excel value
+snapped,287,attribute,El Ministerio del Medio Ambiente y el Ministerio de Transportes y Telecomunicacione,T147,extended to word end: 'Ministerio del Medio Ambiente y el Ministerio de Transportes y Telecomunicaciones'
 non_literal,287,deontic,[deberán],,bracketed (implicit) Excel value
-non_literal,287,object,Municipio de Santiago,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,287,direct_object,Municipio de Santiago,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,287,direct_object_property,promoción de acciones para implementación de la zona verde para el transporte en STGO ZVTS iniciativa inscrita en NAMA acción de mitigación nacionalmente apropiada,,"Excel value not found in statement, even after whitespace / case / accent folding"
 non_literal,288,deontic,[deberá],,bracketed (implicit) Excel value
+non_literal,288,direct_object_property,"temas de emisión de gases efecto invernadero, sistema de medición, reporte y verificacion, facilitación de acceso a oportunidades de fondos disponibles en el marco del financiamiento del clima y promoción internacional",,"Excel value not found in statement, even after whitespace / case / accent folding"
 non_literal,289,deontic,[deberá],,bracketed (implicit) Excel value
-non_literal,289,object,cooperación técnica espcecializada en temas de transito y transporte,,"Excel value not found in statement, even after whitespace / case / accent folding"
-multi_value,290,attribute,"el Ministerio del Medio Ambiente, junto con la Intendencia Regional Metropolitana, Ministerios y Servicios competentes",T81,';'/newline or [AND]/[OR]; NOT split -- linked as one span
+non_literal,289,direct_object,cooperación técnica espcecializada en temas de transito y transporte,,"Excel value not found in statement, even after whitespace / case / accent folding"
+orphan_property,289,direct_object_property,en el marco de la planificacion e implementación del proyecto ZVTS,T613,property is literal but its head (DirectObject) is not; span kept without a HasProperty relation
 non_literal,290,deontic,[deberán],,bracketed (implicit) Excel value
-multi_value,291,attribute,"[el Ministerio del Medio Ambiente, junto con la Intendencia Regional Metropolitana, Ministerios y Servicios competentes]",,';'/newline or [AND]/[OR]; NOT split and no literal span
-non_literal,291,attribute,"[el Ministerio del Medio Ambiente, junto con la Intendencia Regional Metropolitana, Ministerios y Servicios competentes]",,bracketed (implicit) Excel value
+non_literal,290,direct_object_property,"objetivo inciar el diseño, desarrollo e implementación de programas relalivos a la prevención y descontaminación atmosferica",,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,291,attribute,"[el Ministerio del Medio Ambiente, junto con la Intendencia Regional Metropolitana, Ministerios y Servicios competentes]",,"Excel value not found in statement, even after whitespace / case / accent folding"
 non_literal,291,deontic,[deberán],,bracketed (implicit) Excel value
-non_literal,291,object,acciones que peuda desarrollar organismos de la sociedad civil,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,291,direct_object,acciones que peuda desarrollar organismos de la sociedad civil,,"Excel value not found in statement, even after whitespace / case / accent folding"
 non_literal,292,deontic,[deberán],,bracketed (implicit) Excel value
-non_literal,292,object,Implementación programas y acciones,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,292,direct_object,Implementación programas y acciones,,"Excel value not found in statement, even after whitespace / case / accent folding"
 non_literal,293,attribute,[la SEREMI del Medio Ambiente en conjunto con la SEREMI de Educación RM],,bracketed (implicit) Excel value
 non_literal,293,deontic,[deberán],,bracketed (implicit) Excel value
-multi_value,293,object,programas [AND] material de apoyo pedagogico de educación ambiental,,';'/newline or [AND]/[OR]; NOT split and no literal span
-non_literal,293,object,programas [AND] material de apoyo pedagogico de educación ambiental,,bracketed (implicit) Excel value
+split,293,direct_object,programas [AND] material de apoyo pedagogico de educación ambiental,T529 T530,2 fragment span(s)
+non_literal,293,direct_object_property,en calidad de aire,,"Excel value not found in statement, even after whitespace / case / accent folding"
 non_literal,294,attribute,[la SEREMI del Medio Ambiente en conjunto con la SEREMI de Educación RM],,bracketed (implicit) Excel value
 non_literal,294,deontic,[deberán],,bracketed (implicit) Excel value
-non_literal,294,object,incorporar temas de prevención y descontaminación atmosférica de la RMS,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,294,direct_object,incorporar temas de prevención y descontaminación atmosférica de la RMS,,"Excel value not found in statement, even after whitespace / case / accent folding"
 non_literal,295,deontic,[deberá],,bracketed (implicit) Excel value
 non_literal,296,attribute,[SEREMI del Medio Ambiente],,bracketed (implicit) Excel value
 non_literal,296,deontic,[deberá],,bracketed (implicit) Excel value
-non_literal,296,object,Plan capacitacion,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,296,direct_object,Plan capacitacion,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,296,direct_object_property,"en creación/gestión/promoción y aplcación instrumentos de gestión ambiental local, con énfasis en la implementación de medidas establecidas en el presente Plan de Prevención y Descontaminación Atmosférica.",,"Excel value not found in statement, even after whitespace / case / accent folding"
 non_literal,297,attribute,[SEREMI del Medio Ambiente],,bracketed (implicit) Excel value
 non_literal,297,deontic,[deberá],,bracketed (implicit) Excel value
-non_literal,297,object,programa capacitación y concientización,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,297,direct_object,programa capacitación y concientización,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,297,direct_object_property,en materias calidad de aire y DA,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,297,indirect_object,miembros organizaciones de interes publico,,"Excel value not found in statement, even after whitespace / case / accent folding"
 non_literal,298,attribute,[SEREMI del Medio Ambiente],,bracketed (implicit) Excel value
 non_literal,298,deontic,[deberá],,bracketed (implicit) Excel value
+non_literal,298,direct_object_property,sobre experiencias y resultados de la dimension ambiental,,"Excel value not found in statement, even after whitespace / case / accent folding"
 non_literal,299,deontic,[deberá],,bracketed (implicit) Excel value
 non_literal,300,attribute,[SEREMI del Medio Ambiente],,bracketed (implicit) Excel value
 non_literal,300,deontic,[deberá],,bracketed (implicit) Excel value
 non_literal,301,attribute,[SEREMI del Medio Ambiente],,bracketed (implicit) Excel value
 non_literal,301,deontic,[deberá],,bracketed (implicit) Excel value
-non_literal,301,object,incorporacion de contenidos en páginas web instituciones públicas RMS,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,301,direct_object,incorporacion de contenidos en páginas web instituciones públicas RMS,,"Excel value not found in statement, even after whitespace / case / accent folding"
+orphan_property,301,direct_object_property,"referidos a temáticas de calidad del aire y descontaminación atmosférica,",T615,property is literal but its head (DirectObject) is not; span kept without a HasProperty relation
 non_literal,302,deontic,[deberá],,bracketed (implicit) Excel value
+non_literal,302,indirect_object,municipios RMS,,"Excel value not found in statement, even after whitespace / case / accent folding"
 non_literal,303,deontic,[deberá],,bracketed (implicit) Excel value
-non_literal,303,object,Programa Integral Educación Energética,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,303,direct_object,Programa Integral Educación Energética,,"Excel value not found in statement, even after whitespace / case / accent folding"
 non_literal,304,deontic,[deberá],,bracketed (implicit) Excel value
-non_literal,304,object,niveles de emisión de equipos de calefacción,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,304,direct_object,niveles de emisión de equipos de calefacción,,"Excel value not found in statement, even after whitespace / case / accent folding"
 non_literal,305,attribute,SEREMI del Medio Ambiente la SEREMI del Medio Ambiente en coordinación con la SEREMI de Energía RM y la SEREMI de Vivienda y Urbanismo RM,,"Excel value not found in statement, even after whitespace / case / accent folding"
 non_literal,305,deontic,[deberán],,bracketed (implicit) Excel value
-non_literal,306,attribute,La SEREMI del Medio Ambiente con el apoyo de la Intendencia Regional,,statement span not found in document
-non_literal,306,deontic,[deberán],,statement span not found in document
-non_literal,306,object,Plan Operacional de Gestión de Episodios Críticos,,statement span not found in document
+non_literal,305,direct_object_property,sobre calefaccion residencial,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,306,deontic,[deberán],,bracketed (implicit) Excel value
 empty_cell,307,attribute,,,Excel column E is empty
 empty_cell,307,deontic,,,Excel column G is empty
-empty_cell,307,object,,,Excel column I is empty
+empty_cell,307,direct_object,,,Excel column I is empty
 empty_cell,308,attribute,,,Excel column E is empty
 empty_cell,308,deontic,,,Excel column G is empty
-empty_cell,308,object,,,Excel column I is empty
+empty_cell,308,direct_object,,,Excel column I is empty
 non_literal,309,deontic,[deberán],,bracketed (implicit) Excel value
-non_literal,309,object,Programa de Fiscalización POGEC,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,309,direct_object,Programa de Fiscalización POGEC,,"Excel value not found in statement, even after whitespace / case / accent folding"
+orphan_property,309,direct_object_property,"entendido como el conjunto de acciones orientadas a la adecuada implementación de las medidas del Plan Operacional de GEC,",T617,property is literal but its head (DirectObject) is not; span kept without a HasProperty relation
 empty_cell,310,attribute,,,Excel column E is empty
 empty_cell,310,deontic,,,Excel column G is empty
-empty_cell,310,object,,,Excel column I is empty
+empty_cell,310,direct_object,,,Excel column I is empty
 non_literal,311,deontic,[deberán],,bracketed (implicit) Excel value
-non_literal,311,object,información POGEC,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,311,direct_object,información POGEC,,"Excel value not found in statement, even after whitespace / case / accent folding"
 empty_cell,312,attribute,,,Excel column E is empty
 empty_cell,312,deontic,,,Excel column G is empty
-empty_cell,312,object,,,Excel column I is empty
+empty_cell,312,direct_object,,,Excel column I is empty
 non_literal,313,deontic,[deberá],,bracketed (implicit) Excel value
+non_literal,313,direct_object_property,medidas tendientes a agilizar viajes y compensar efectos de reduccion de oferta de transporte por restricción en GEC,,"Excel value not found in statement, even after whitespace / case / accent folding"
 non_literal,314,attribute,"[Ministerio de Transportes y Telecomunicaciones, a través de la SEREMI de Transportes y Telecomunicaciones RM]",,bracketed (implicit) Excel value
 non_literal,314,deontic,[deberá],,bracketed (implicit) Excel value
-non_literal,314,object,Implementación Plan de gestión de tránsito,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,314,direct_object,Implementación Plan de gestión de tránsito,,"Excel value not found in statement, even after whitespace / case / accent folding"
 non_literal,315,attribute,"[Ministerio de Transportes y Telecomunicaciones, a través de la SEREMI de Transportes y Telecomunicaciones RM]",,bracketed (implicit) Excel value
-non_literal,315,object,"prohibición de estacionamiento, sentidos y honorarios exclusivos",,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,315,direct_object,"prohibición de estacionamiento, sentidos y honorarios exclusivos",,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,315,direct_object_property,para uso de vías por el transporte público,,"Excel value not found in statement, even after whitespace / case / accent folding"
 non_literal,316,attribute,"[Ministerio de Transportes y Telecomunicaciones, a través de la SEREMI de Transportes y Telecomunicaciones RM]",,bracketed (implicit) Excel value
 non_literal,316,deontic,[deberá],,bracketed (implicit) Excel value
-non_literal,316,object,detalle de medidas consideradas,,"Excel value not found in statement, even after whitespace / case / accent folding"
-non_literal,317,attribute,Ministerio de Transportes y Telecomunicaciones,,statement span not found in document
-non_literal,317,deontic,[deberá],,statement span not found in document
-non_literal,317,object,restricción vehicular permanente,,statement span not found in document
-non_literal,318,object,"fechas, horarios, zonas y perimetros especiales y excepciones",,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,316,direct_object,detalle de medidas consideradas,,"Excel value not found in statement, even after whitespace / case / accent folding"
+split,316,indirect_object,SEREMI del Medio Ambiente [AND] Intendente Regional,T657 T658,2 fragment span(s)
+non_literal,317,deontic,[deberá],,bracketed (implicit) Excel value
+non_literal,318,direct_object,"fechas, horarios, zonas y perimetros especiales y excepciones",,"Excel value not found in statement, even after whitespace / case / accent folding"
+orphan_property,318,direct_object_property,a la aplicación de esta medida.,T618,property is literal but its head (DirectObject) is not; span kept without a HasProperty relation
 non_literal,319,attribute,Ministerio de Agricultura a través de la CONAF,,"Excel value not found in statement, even after whitespace / case / accent folding"
-non_literal,319,object,fiscalización DS N100/1990,,"Excel value not found in statement, even after whitespace / case / accent folding"
-non_literal,320,object,fiscalización DS18/2001,,"Excel value not found in statement, even after whitespace / case / accent folding"
-non_literal,321,attribute,[Titulares de] viviendas,,bracketed (implicit) Excel value
+non_literal,319,direct_object,fiscalización DS N100/1990,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,319,direct_object_property,establece prohibición de quemas agrícolas RMS,,"Excel value not found in statement, even after whitespace / case / accent folding"
+ambiguous,320,attribute,Ministerio de Transportes y Telecomunicaciones,T163,2 occurrences; picked the one closest to the anchor
+non_literal,320,direct_object,fiscalización DS18/2001,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,320,direct_object_property,establece prohibición de circulación de vehiculos de carga según antigüedad,,"Excel value not found in statement, even after whitespace / case / accent folding"
+bracket_stripped,321,attribute,[Titulares de] viviendas,T164,only the unbracketed (explicit) part is tagged
 non_literal,321,deontic,solo [podrán],,bracketed (implicit) Excel value
-non_literal,321,object,artefactos de calección,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,321,direct_object,artefactos de calección,,"Excel value not found in statement, even after whitespace / case / accent folding"
 empty_cell,322,attribute,,,Excel column E is empty
 empty_cell,322,deontic,,,Excel column G is empty
-empty_cell,322,object,,,Excel column I is empty
-non_literal,323,attribute,Ministerio de Transportes y Telecomunicaciones,,statement span not found in document
-non_literal,323,deontic,[deberá],,statement span not found in document
-non_literal,323,object,medida de restricción vehicular,,statement span not found in document
-non_literal,324,object,"fechas, horarios, zonas, perímetros, excepciones restricción",,"Excel value not found in statement, even after whitespace / case / accent folding"
-non_literal,325,attribute,[Titulares de] calefactores de uso residencial,,bracketed (implicit) Excel value
+empty_cell,322,direct_object,,,Excel column I is empty
+ambiguous,323,attribute,Ministerio de Transportes y Telecomunicaciones,T165,2 occurrences; picked the one closest to the anchor
+non_literal,323,deontic,[deberá],,bracketed (implicit) Excel value
+non_literal,324,direct_object,"fechas, horarios, zonas, perímetros, excepciones restricción",,"Excel value not found in statement, even after whitespace / case / accent folding"
+orphan_property,324,direct_object_property,a la aplicación de esta medida.,T618,property is literal but its head (DirectObject) is not; span kept without a HasProperty relation
+bracket_stripped,325,attribute,[Titulares de] calefactores de uso residencial,T166,only the unbracketed (explicit) part is tagged
 non_literal,326,deontic,[deberá],,bracketed (implicit) Excel value
-non_literal,326,object,medida de prohibición de artefactos de calefacción residencial que usen leña u otros derivados de la madera en la RMS,,"Excel value not found in statement, even after whitespace / case / accent folding"
-non_literal,327,object,modificación actividad física,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,326,direct_object,medida de prohibición de artefactos de calefacción residencial que usen leña u otros derivados de la madera en la RMS,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,327,direct_object,modificación actividad física,,"Excel value not found in statement, even after whitespace / case / accent folding"
+orphan_property,327,direct_object_property,"abordando objetivos de aprendizaje que impliquen menor desplazamiento, idealmente realizándolas bajo techo",T620,property is literal but its head (DirectObject) is not; span kept without a HasProperty relation
 non_literal,329,attribute,Organismos competentes,,statement span not found in document
 non_literal,329,deontic,[deberán],,statement span not found in document
-non_literal,329,object,fiscalización,,statement span not found in document
+non_literal,329,direct_object,fiscalización,,statement span not found in document
 non_literal,330,deontic,[deberá],,bracketed (implicit) Excel value
 empty_cell,331,attribute,,,Excel column E is empty
 empty_cell,331,deontic,,,Excel column G is empty
-empty_cell,331,object,,,Excel column I is empty
+empty_cell,331,direct_object,,,Excel column I is empty
 non_literal,332,deontic,[deberá],,bracketed (implicit) Excel value
-non_literal,333,object,"fechas, horarios, zonas, corredores ambientales, perimetros especiales y excepciones",,"Excel value not found in statement, even after whitespace / case / accent folding"
-non_literal,334,attribute,[Titulares de] establecimientos,,statement span not found in document
-non_literal,334,deontic,deberán,,statement span not found in document
-non_literal,334,object,establecimientos,,statement span not found in document
-non_literal,335,attribute,[Titulares de] calefactores de uso residencial,,bracketed (implicit) Excel value
+non_literal,333,direct_object,"fechas, horarios, zonas, corredores ambientales, perimetros especiales y excepciones",,"Excel value not found in statement, even after whitespace / case / accent folding"
+orphan_property,333,direct_object_property,a la aplicación de esta medida,T621,property is literal but its head (DirectObject) is not; span kept without a HasProperty relation
+conflict_dropped,334,attribute,[Titulares de] establecimientos,,bracket-stripped span 'establecimientos' dropped: another component tags that text explicitly
+non_literal,334,attribute,[Titulares de] establecimientos,,bracketed; its explicit part overlaps a span another component tags explicitly
+non_literal,334,attribute_property,[fuentes estacionarias],,bracketed (implicit) Excel value
+conflict_dropped,335,attribute,[Titulares de] calefactores de uso residencial,,bracket-stripped span 'calefactores de uso residencial' dropped: another component tags that text explicitly
+non_literal,335,attribute,[Titulares de] calefactores de uso residencial,,bracketed; its explicit part overlaps a span another component tags explicitly
 non_literal,336,deontic,[deberá],,bracketed (implicit) Excel value
-non_literal,336,object,medida de prohibición de artefactos de calefacción residencial que utilicen leña u derivados de la madera,,"Excel value not found in statement, even after whitespace / case / accent folding"
-non_literal,337,object,modificación de la actividad fisica en colegios,,"Excel value not found in statement, even after whitespace / case / accent folding"
-non_literal,338,object,clases educación física,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,336,direct_object,medida de prohibición de artefactos de calefacción residencial que utilicen leña u derivados de la madera,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,337,direct_object,modificación de la actividad fisica en colegios,,"Excel value not found in statement, even after whitespace / case / accent folding"
+orphan_property,337,direct_object_property,"abordando objetivos de aprendizaje que impliquen menor desplazamiento, idealmente realizándolas bajo techo.",T623,property is literal but its head (DirectObject) is not; span kept without a HasProperty relation
+non_literal,338,direct_object,clases educación física,,"Excel value not found in statement, even after whitespace / case / accent folding"
 non_literal,339,attribute,Organismos competentes,,statement span not found in document
 non_literal,339,deontic,[deberán],,statement span not found in document
-non_literal,339,object,fiscalización,,statement span not found in document
+non_literal,339,direct_object,fiscalización,,statement span not found in document
 non_literal,340,deontic,[deberá],,bracketed (implicit) Excel value
-non_literal,340,object,programa aspirado y lavado de calles,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,340,direct_object,programa aspirado y lavado de calles,,"Excel value not found in statement, even after whitespace / case / accent folding"
 empty_cell,341,attribute,,,Excel column E is empty
 empty_cell,341,deontic,,,Excel column G is empty
-empty_cell,341,object,,,Excel column I is empty
-non_literal,342,attribute,Ministerio de Transportes y Telecomunicaciones,,statement span not found in document
-non_literal,342,deontic,[deberá],,statement span not found in document
-non_literal,342,object,medidas de restriccion vehicular Tabla XII 3: Restricción Vehicular - Emergencia Ambiental,,statement span not found in document
-non_literal,343,object,"fechas, horarios, zonas, corredores ambientales, perimetros especiales y excepciones",,"Excel value not found in statement, even after whitespace / case / accent folding"
-non_literal,344,attribute,[Titulares de] establecimientos,,statement span not found in document
-non_literal,344,deontic,deberán,,statement span not found in document
-non_literal,344,object,establecimientos,,statement span not found in document
-non_literal,345,attribute,[Titulares de] calefactores de uso residencial,,bracketed (implicit) Excel value
+empty_cell,341,direct_object,,,Excel column I is empty
+non_literal,342,deontic,[deberá],,bracketed (implicit) Excel value
+non_literal,342,direct_object,medidas de restriccion vehicular Tabla XII 3: Restricción Vehicular - Emergencia Ambiental,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,343,direct_object,"fechas, horarios, zonas, corredores ambientales, perimetros especiales y excepciones",,"Excel value not found in statement, even after whitespace / case / accent folding"
+orphan_property,343,direct_object_property,la aplicación de esta medida.,T624,property is literal but its head (DirectObject) is not; span kept without a HasProperty relation
+conflict_dropped,344,attribute,[Titulares de] establecimientos,,bracket-stripped span 'establecimientos' dropped: another component tags that text explicitly
+non_literal,344,attribute,[Titulares de] establecimientos,,bracketed; its explicit part overlaps a span another component tags explicitly
+non_literal,344,attribute_property,[fuentes estacionarias],,bracketed (implicit) Excel value
+conflict_dropped,345,attribute,[Titulares de] calefactores de uso residencial,,bracket-stripped span 'calefactores de uso residencial' dropped: another component tags that text explicitly
+non_literal,345,attribute,[Titulares de] calefactores de uso residencial,,bracketed; its explicit part overlaps a span another component tags explicitly
 non_literal,346,attribute,SEREMI de Salud,,"Excel value not found in statement, even after whitespace / case / accent folding"
 non_literal,346,deontic,[deberá],,bracketed (implicit) Excel value
-non_literal,346,object,medida de prohibición de artefactos de calefacción residencial que utilicen leña u derivados de la madera,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,346,direct_object,medida de prohibición de artefactos de calefacción residencial que utilicen leña u derivados de la madera,,"Excel value not found in statement, even after whitespace / case / accent folding"
 non_literal,347,attribute,SEREMI de Educación RM,,statement span not found in document
 non_literal,347,deontic,podrá,,statement span not found in document
-non_literal,347,object,modificación de la actividad fisica en colegios,,statement span not found in document
-non_literal,348,object,clases educación física,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,347,direct_object,modificación de la actividad fisica en colegios,,statement span not found in document
+non_literal,347,direct_object_property,"abordando objetivos de aprendizaje que impliquen menor desplazamiento, idealmente realizándolas bajo techo.",,statement span not found in document
+non_literal,348,direct_object,clases educación física,,"Excel value not found in statement, even after whitespace / case / accent folding"
 non_literal,349,attribute,Organismos competentes,,statement span not found in document
 non_literal,349,deontic,[deberán],,statement span not found in document
-non_literal,349,object,fiscalización,,statement span not found in document
+non_literal,349,direct_object,fiscalización,,statement span not found in document
 non_literal,350,attribute,Gobierno Regional de la Región Metropolitana de Santiago,,"Excel value not found in statement, even after whitespace / case / accent folding"
 non_literal,350,deontic,[deberá],,bracketed (implicit) Excel value
-non_literal,350,object,programa aspirado y lavado de calles,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,350,direct_object,programa aspirado y lavado de calles,,"Excel value not found in statement, even after whitespace / case / accent folding"
 empty_cell,351,attribute,,,Excel column E is empty
 empty_cell,351,deontic,,,Excel column G is empty
-empty_cell,351,object,,,Excel column I is empty
+empty_cell,351,direct_object,,,Excel column I is empty
 non_literal,352,deontic,[deberá],,bracketed (implicit) Excel value
-multi_value,352,object,pronóstico de calidad del aire [AND] evolución condiciones de ventilación de la cuenca [AND] resultados del sistema de pronósticos de calidad del aire,,';'/newline or [AND]/[OR]; NOT split and no literal span
-non_literal,352,object,pronóstico de calidad del aire [AND] evolución condiciones de ventilación de la cuenca [AND] resultados del sistema de pronósticos de calidad del aire,,bracketed (implicit) Excel value
+split,352,direct_object,pronóstico de calidad del aire [AND] evolución condiciones de ventilación de la cuenca [AND] resultados del sistema de pronósticos de calidad del aire,T549,1 fragment span(s); not found: evolución condiciones de ventilación de la cuenca; resultados del sistema de pronósticos de calidad del aire
 non_literal,353,deontic,[deberá],,bracketed (implicit) Excel value
 non_literal,354,attribute,Intendente,,"Excel value not found in statement, even after whitespace / case / accent folding"
 non_literal,354,deontic,[deberá],,bracketed (implicit) Excel value
-non_literal,354,object,medidas de prevención/mitigación,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,354,direct_object,medidas de prevención/mitigación,,"Excel value not found in statement, even after whitespace / case / accent folding"
 non_literal,355,deontic,[deberá],,bracketed (implicit) Excel value
-non_literal,355,object,"situación preemergencia y emergencia para MP10 y MP2,5",,"Excel value not found in statement, even after whitespace / case / accent folding"
-non_literal,356,object,declaración episodio critico o adoptar medidas correspondientes a niveles menos estricto,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,355,direct_object,"situación preemergencia y emergencia para MP10 y MP2,5",,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,356,direct_object,declaración episodio critico o adoptar medidas correspondientes a niveles menos estricto,,"Excel value not found in statement, even after whitespace / case / accent folding"
 non_literal,357,deontic,[deberá],,bracketed (implicit) Excel value
-non_literal,357,object,"situación de episodios e alterta, preemergencia y emergencia fuera POGEC",,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,357,direct_object,"situación de episodios e alterta, preemergencia y emergencia fuera POGEC",,"Excel value not found in statement, even after whitespace / case / accent folding"
 non_literal,358,deontic,[deberá],,bracketed (implicit) Excel value
-non_literal,358,object,medidas del PDDA,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,358,direct_object,medidas del PDDA,,"Excel value not found in statement, even after whitespace / case / accent folding"
 non_literal,359,deontic,[deberá],,bracketed (implicit) Excel value
-non_literal,359,object,estado de avance de las medidas PDDA,,"Excel value not found in statement, even after whitespace / case / accent folding"
-non_literal,360,object,estado de avance de las medidas PDDA,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,359,direct_object,estado de avance de las medidas PDDA,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,360,direct_object,estado de avance de las medidas PDDA,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,360,indirect_object,Superintendencia del Medio Ambiente,,"Excel value not found in statement, even after whitespace / case / accent folding"
 non_literal,361,attribute,Superintendencia del Medio Ambiente,,"Excel value not found in statement, even after whitespace / case / accent folding"
 non_literal,361,deontic,[deberá],,bracketed (implicit) Excel value
-non_literal,361,object,informe de avance medidas del plan y fiscalización,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,361,direct_object,informe de avance medidas del plan y fiscalización,,"Excel value not found in statement, even after whitespace / case / accent folding"
 non_literal,362,deontic,[deberá],,bracketed (implicit) Excel value
-non_literal,362,object,informe de avance medidas del plan y fiscalización,,"Excel value not found in statement, even after whitespace / case / accent folding"
+non_literal,362,direct_object,informe de avance medidas del plan y fiscalización,,"Excel value not found in statement, even after whitespace / case / accent folding"
 non_literal,364,attribute,Servicios públicos,,"Excel value not found in statement, even after whitespace / case / accent folding"
 non_literal,364,deontic,[deberán],,bracketed (implicit) Excel value
 non_literal,365,deontic,[deberán],,bracketed (implicit) Excel value

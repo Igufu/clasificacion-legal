@@ -2,51 +2,221 @@
   "roles": {
     "attribute": {
       "label": "Attribute",
-      "verbatim": 106,
-      "fuzzy": 10,
-      "literal": 116,
-      "non_literal": 207,
+      "column": "E",
+      "verbatim": 109,
+      "fuzzy": 12,
+      "partial": 74,
+      "literal": 195,
+      "non_literal": 128,
+      "non_literal_breakdown": {
+        "bracketed": 47,
+        "not_found": 67,
+        "statement_not_found": 5,
+        "conflict": 9
+      },
+      "partial_breakdown": {
+        "bracket_stripped": 74,
+        "split": 0
+      },
+      "snapped": 2,
+      "from_anchored_statement": 35,
       "empty": 42,
       "with_value": 323,
-      "verbatim_ratio": 0.3281733746130031,
-      "fuzzy_ratio": 0.030959752321981424,
-      "non_literal_ratio": 0.6408668730650154
+      "spans": 190,
+      "verbatim_ratio": 0.33746130030959753,
+      "fuzzy_ratio": 0.03715170278637771,
+      "partial_ratio": 0.22910216718266255,
+      "non_literal_ratio": 0.39628482972136225
+    },
+    "attribute_property": {
+      "label": "AttributeProperty",
+      "column": "F",
+      "verbatim": 35,
+      "fuzzy": 1,
+      "partial": 7,
+      "literal": 43,
+      "non_literal": 30,
+      "non_literal_breakdown": {
+        "bracketed": 2,
+        "not_found": 28,
+        "statement_not_found": 0,
+        "conflict": 0
+      },
+      "partial_breakdown": {
+        "bracket_stripped": 0,
+        "split": 7
+      },
+      "snapped": 0,
+      "from_anchored_statement": 13,
+      "empty": 292,
+      "with_value": 73,
+      "spans": 48,
+      "verbatim_ratio": 0.4794520547945205,
+      "fuzzy_ratio": 0.0136986301369863,
+      "partial_ratio": 0.0958904109589041,
+      "non_literal_ratio": 0.410958904109589
     },
     "deontic": {
       "label": "Deontic",
-      "verbatim": 103,
-      "fuzzy": 3,
-      "literal": 106,
-      "non_literal": 217,
+      "column": "G",
+      "verbatim": 132,
+      "fuzzy": 7,
+      "partial": 0,
+      "literal": 139,
+      "non_literal": 184,
+      "non_literal_breakdown": {
+        "bracketed": 165,
+        "not_found": 14,
+        "statement_not_found": 5,
+        "conflict": 0
+      },
+      "partial_breakdown": {
+        "bracket_stripped": 0,
+        "split": 0
+      },
+      "snapped": 1,
+      "from_anchored_statement": 33,
       "empty": 42,
       "with_value": 323,
-      "verbatim_ratio": 0.3188854489164087,
-      "fuzzy_ratio": 0.009287925696594427,
-      "non_literal_ratio": 0.6718266253869969
+      "spans": 138,
+      "verbatim_ratio": 0.4086687306501548,
+      "fuzzy_ratio": 0.021671826625386997,
+      "partial_ratio": 0.0,
+      "non_literal_ratio": 0.5696594427244582
     },
-    "object": {
+    "direct_object": {
       "label": "DirectObject",
-      "verbatim": 90,
-      "fuzzy": 23,
-      "literal": 113,
-      "non_literal": 209,
+      "column": "I",
+      "verbatim": 101,
+      "fuzzy": 25,
+      "partial": 26,
+      "literal": 152,
+      "non_literal": 170,
+      "non_literal_breakdown": {
+        "bracketed": 0,
+        "not_found": 165,
+        "statement_not_found": 5,
+        "conflict": 0
+      },
+      "partial_breakdown": {
+        "bracket_stripped": 5,
+        "split": 21
+      },
+      "snapped": 1,
+      "from_anchored_statement": 19,
       "empty": 43,
       "with_value": 322,
-      "verbatim_ratio": 0.2795031055900621,
-      "fuzzy_ratio": 0.07142857142857142,
-      "non_literal_ratio": 0.6490683229813664
+      "spans": 177,
+      "verbatim_ratio": 0.3136645962732919,
+      "fuzzy_ratio": 0.07763975155279502,
+      "partial_ratio": 0.08074534161490683,
+      "non_literal_ratio": 0.5279503105590062
+    },
+    "direct_object_property": {
+      "label": "DirectObjectProperty",
+      "column": "K",
+      "verbatim": 52,
+      "fuzzy": 8,
+      "partial": 5,
+      "literal": 65,
+      "non_literal": 35,
+      "non_literal_breakdown": {
+        "bracketed": 1,
+        "not_found": 33,
+        "statement_not_found": 1,
+        "conflict": 0
+      },
+      "partial_breakdown": {
+        "bracket_stripped": 0,
+        "split": 5
+      },
+      "snapped": 0,
+      "from_anchored_statement": 4,
+      "empty": 265,
+      "with_value": 100,
+      "spans": 72,
+      "verbatim_ratio": 0.52,
+      "fuzzy_ratio": 0.08,
+      "partial_ratio": 0.05,
+      "non_literal_ratio": 0.35
+    },
+    "indirect_object": {
+      "label": "IndirectObject",
+      "column": "L",
+      "verbatim": 27,
+      "fuzzy": 8,
+      "partial": 1,
+      "literal": 36,
+      "non_literal": 7,
+      "non_literal_breakdown": {
+        "bracketed": 0,
+        "not_found": 7,
+        "statement_not_found": 0,
+        "conflict": 0
+      },
+      "partial_breakdown": {
+        "bracket_stripped": 0,
+        "split": 1
+      },
+      "snapped": 0,
+      "from_anchored_statement": 1,
+      "empty": 322,
+      "with_value": 43,
+      "spans": 37,
+      "verbatim_ratio": 0.627906976744186,
+      "fuzzy_ratio": 0.18604651162790697,
+      "partial_ratio": 0.023255813953488372,
+      "non_literal_ratio": 0.16279069767441862
+    },
+    "indirect_object_property": {
+      "label": "IndirectObjectProperty",
+      "column": "N",
+      "verbatim": 1,
+      "fuzzy": 0,
+      "partial": 0,
+      "literal": 1,
+      "non_literal": 0,
+      "non_literal_breakdown": {
+        "bracketed": 0,
+        "not_found": 0,
+        "statement_not_found": 0,
+        "conflict": 0
+      },
+      "partial_breakdown": {
+        "bracket_stripped": 0,
+        "split": 0
+      },
+      "snapped": 0,
+      "from_anchored_statement": 0,
+      "empty": 364,
+      "with_value": 1,
+      "spans": 1,
+      "verbatim_ratio": 1.0,
+      "fuzzy_ratio": 0.0,
+      "partial_ratio": 0.0,
+      "non_literal_ratio": 0.0
     }
   },
   "relations": {
-    "AttrDeontic": 38,
-    "AttrObject": 46,
-    "DeonticObject": 54
+    "AttrDeontic": 89,
+    "AttrObject": 96,
+    "DeonticObject": 81,
+    "AttrIndObject": 20,
+    "DeonticIndObject": 16,
+    "AttrHasProperty": 43,
+    "ObjectHasProperty": 49,
+    "IndObjectHasProperty": 1
   },
   "statuses": {
-    "pair": 84,
+    "complete": 41,
     "all_cells_empty": 42,
-    "single": 113,
-    "complete": 18,
-    "no_literal_span": 108
+    "single": 98,
+    "partial": 157,
+    "no_literal_span": 27
+  },
+  "statement_match": {
+    "exact": 305,
+    "anchored": 55,
+    "not_found": 5
   }
 }

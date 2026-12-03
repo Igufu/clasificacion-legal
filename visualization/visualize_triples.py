@@ -1,17 +1,17 @@
-"""Render triples.ann (T + binary R lines) as:
+"""Render ig_components.ann (T + binary R lines, all IG roles in
+statements/scripts/ig_schema.py) as:
 
   - a top banner with the non-literal ratio for each role, so a reader
     knows up front what fraction of Excel values the Excel describes but
     the document doesn't carry verbatim;
   - one card per Excel row that produced at least one literal span: a
-    small arc diagram with the row's Attribute / Deontic / DirectObject
-    pseudo-tokens and one arc per binary relation present (AttrDeontic /
-    AttrObject / DeonticObject), plus a detail row per span. Rows whose
+    small arc diagram with the row's literal spans as pseudo-tokens and
+    one arc per binary relation present, plus a detail row per span. Rows whose
     cells exist in Excel but didn't land literally in the text are listed
     separately with the reason;
   - the full document text with every span highlighted inline. Two
     optional overlays, togglable in the filter bar:
-      * "Gold" (triples.ann)         — colored underline, chip with Stmt no.
+      * "Gold" (ig_components.ann)         — colored underline, chip with Stmt no.
       * "Predictions" (if available) — dashed-outline box, same role color.
     Overlapping spans from different sources are shown independently.
 """
@@ -27,12 +27,13 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "statements" / "scripts"))
 
 from paths import (  # noqa: E402
+    IG_ANN_PATH,
+    IG_JSONL_PATH,
+    IG_TXT_PATH,
     LITERACY_JSON_PATH,
-    TRIPLES_ANN_PATH,
-    TRIPLES_JSONL_PATH,
-    TRIPLES_TXT_PATH,
     TRIPLES_VIZ_HTML_PATH,
 )
+from ig_schema import ROLES, ROLE_OF_LABEL, RELATION_ARG_LABELS  # noqa: E402
 
 REPO_DIR = Path(__file__).resolve().parent.parent
 DEFAULT_PRED_ANN = REPO_DIR / "token_classifier" / "predictions" / "predictions_literal_only.ann"
@@ -41,18 +42,18 @@ TLINE = re.compile(r"^(T\d+)\t(\S+) (\d+) (\d+)\t(.*)$")
 RLINE = re.compile(r"^(R\d+)\t(\S+) Arg1:(T\d+) Arg2:(T\d+)$")
 
 TYPE_COLORS = {
-    "Deontic":      "#f6c177",
-    "Attribute":    "#9ccfd8",
-    "DirectObject": "#c4a7e7",
+    "Attribute":              "#9ccfd8",
+    "AttributeProperty":      "#d3ecf0",
+    "Deontic":                "#f6c177",
+    "DirectObject":           "#c4a7e7",
+    "DirectObjectProperty":   "#e6dbf6",
+    "IndirectObject":         "#a6d8a8",
+    "IndirectObjectProperty": "#d8efd9",
 }
 DEFAULT_COLOR = "#dcd7d2"
-ROLE_LABELS = ("Attribute", "Deontic", "DirectObject")
+ROLE_LABELS = tuple(r.label for r in ROLES)
 
-RELATION_PAIR = {
-    "AttrDeontic":   ("Attribute", "Deontic"),
-    "AttrObject":    ("Attribute", "DirectObject"),
-    "DeonticObject": ("Deontic", "DirectObject"),
-}
+RELATION_PAIR = RELATION_ARG_LABELS
 
 CHAPTER_MARKER = "CAPÍTULO III"
 
@@ -213,15 +214,12 @@ def render_row_arcs(spans, row_relations):
 
 # --- Row cards ---------------------------------------------------------------
 
-ROLE_KEYS_IN_ORDER = (
-    ("attribute", "Attribute"),
-    ("deontic",   "Deontic"),
-    ("object",    "DirectObject"),
-)
+ROLE_KEYS_IN_ORDER = tuple((r.key, r.label) for r in ROLES)
 
 TIER_LABEL = {
     "verbatim":    "verbatim",
     "fuzzy":       "fuzzy",
+    "partial":     "partial",
     "non_literal": "no match",
 }
 
@@ -237,13 +235,10 @@ def render_row_card(row, terms):
 
     spans = []
     for key, label in ROLE_KEYS_IN_ORDER:
-        tid = row[f"{key}_tid"]
-        if tid is None:
-            continue
-        term = terms.get(tid)
-        if term is None:
-            continue
-        spans.append((label, tid, term))
+        for sp in row["roles"][key]["spans"]:
+            term = terms.get(sp["tid"])
+            if term is not None:
+                spans.append((label, sp["tid"], term))
 
     row_relations = [(rel["label"], rel["arg1"], rel["arg2"])
                      for rel in row.get("relations", [])]
@@ -251,27 +246,26 @@ def render_row_card(row, terms):
 
     rows_html = []
     for key, label in ROLE_KEYS_IN_ORDER:
-        excel = row[f"{key}_excel"]
-        literal = row[f"{key}_literal"]
-        tid = row[f"{key}_tid"]
-        text = row[f"{key}_text"]
-        reason = row[f"{key}_reason"]
-        tier = row[f"{key}_tier"]
-        if excel is None and tid is None:
+        info = row["roles"][key]
+        excel = info["excel"]
+        literal = info["literal"]
+        reason = info["reason"]
+        tier = info["tier"]
+        if excel is None and not info["spans"]:
             # Empty Excel cell AND no span. Skip the row entirely.
             continue
 
         meta_parts = [_tier_badge(tier)]
-        if literal and tid:
+        for sp in info["spans"]:
             meta_parts.append(
-                f'<span class="offs">{tid} '
-                f'[{row[f"{key}_span"][0]}&ndash;{row[f"{key}_span"][1]}]</span>'
+                f'<span class="offs">{sp["tid"]} [{sp["span"][0]}&ndash;{sp["span"][1]}]</span>'
             )
         meta = " ".join(meta_parts)
 
-        if literal and tid:
-            body_lines = [f'<div class="row-text">{html.escape(text)}</div>']
-            if tier == "fuzzy":
+        if literal:
+            body_lines = [f'<div class="row-text">{html.escape(sp["text"])}</div>'
+                          for sp in info["spans"]]
+            if tier != "verbatim":
                 # Show the Excel version alongside so a reviewer can see what
                 # was folded (case, accents, both).
                 body_lines.append(
@@ -313,10 +307,10 @@ def render_row_card(row, terms):
     # can be hidden when none of its visible roles are selected.
     roles_present = ",".join(
         key for key, _ in ROLE_KEYS_IN_ORDER
-        if (row[f"{key}_excel"] is not None) or row[f"{key}_tid"]
+        if (row["roles"][key]["excel"] is not None) or row["roles"][key]["spans"]
     )
     roles_literal = ",".join(
-        key for key, _ in ROLE_KEYS_IN_ORDER if row[f"{key}_tid"]
+        key for key, _ in ROLE_KEYS_IN_ORDER if row["roles"][key]["spans"]
     )
     return (f'<section class="row-card" data-roles-present="{roles_present}" '
             f'data-roles-literal="{roles_literal}">{header}{arcs}'
@@ -371,8 +365,7 @@ def render_annotated_text(text, gold_terms, pred_terms, offset, tid_to_stmt, tid
         stmt_nos = [n for n in stmt_nos if n is not None]
         return "St. " + ",".join(str(n) for n in stmt_nos) if stmt_nos else ""
 
-    label_to_role = {"Attribute": "attribute", "Deontic": "deontic",
-                     "DirectObject": "object"}
+    label_to_role = ROLE_OF_LABEL
 
     def _span_tier(s):
         """Gold spans carry a tier; predictions don't — mark them 'pred'."""
@@ -384,6 +377,8 @@ def render_annotated_text(text, gold_terms, pred_terms, offset, tid_to_stmt, tid
             return "verbatim"
         if "fuzzy" in tiers:
             return "fuzzy"
+        if "partial" in tiers:
+            return "partial"
         return "unknown"
 
     def open_tag(s):
@@ -442,7 +437,7 @@ def render_annotated_text(text, gold_terms, pred_terms, offset, tid_to_stmt, tid
 
 HTML_SHELL = """<!doctype html>
 <html lang="es"><head><meta charset="utf-8">
-<title>Triples visualization — DTO-31_24</title>
+<title>IG components — DTO-31_24</title>
 <style>
   :root {{ color-scheme: light; }}
   body {{ font-family: Inter, system-ui, sans-serif; margin: 2rem auto;
@@ -458,7 +453,7 @@ HTML_SHELL = """<!doctype html>
   .chip {{ display: inline-block; padding: 2px 10px; border-radius: 10px;
            font-size: 12px; }}
 
-  .literacy {{ display: grid; grid-template-columns: repeat(3, 1fr);
+  .literacy {{ display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
                gap: .75rem; margin: .5rem 0 1rem; }}
   .lit-card {{ border: 1px solid #ececec; border-radius: 8px;
                padding: .6rem .85rem; background: #fff; }}
@@ -471,6 +466,7 @@ HTML_SHELL = """<!doctype html>
   .lit-bar > span {{ display: block; height: 100%; }}
   .lit-bar .seg-verbatim    {{ background: #7fb286; }}
   .lit-bar .seg-fuzzy       {{ background: #e2c477; }}
+  .lit-bar .seg-partial     {{ background: #8fb3d9; }}
   .lit-bar .seg-non_literal {{ background: #d08b8b; }}
   .lit-breakdown {{ color: #666; font-size: 12px; margin-top: .25rem;
                      display: flex; gap: .5rem; flex-wrap: wrap; }}
@@ -491,7 +487,7 @@ HTML_SHELL = """<!doctype html>
                    padding: 2px 8px; border-radius: 10px;
                    background: #eee; color: #333; }}
   .status-complete {{ background: #d7eadc; color: #1e4a2d; }}
-  .status-pair     {{ background: #e4e4f2; color: #333; }}
+  .status-partial  {{ background: #e4e4f2; color: #333; }}
   .status-single   {{ background: #f4e4d8; color: #624020; }}
   .status-no_literal_span {{ background: #f4d8d8; color: #7a2626; }}
   .status-all_cells_empty {{ background: #f0f0f0; color: #666; }}
@@ -525,6 +521,8 @@ HTML_SHELL = """<!doctype html>
                   border: 1px solid transparent; }}
   .tier-verbatim    {{ background: #dceadc; color: #1e4a2d;
                         border-color: #b8d6ba; }}
+  .tier-partial     {{ background: #dbe7f5; color: #23446b;
+                        border-color: #b5cbe6; }}
   .tier-fuzzy       {{ background: #f6ecc8; color: #6a4b14;
                         border-color: #e2d59a; }}
   .tier-non_literal {{ background: #f3d2d2; color: #7a2626;
@@ -606,14 +604,15 @@ HTML_SHELL = """<!doctype html>
   .pred-missing {{ color: #a06060; font-style: italic; font-size: 13px;
                     margin-left: .5rem; }}
 </style></head><body>
-<h1>Triples — DTO-31_24</h1>
+<h1>IG components — DTO-31_24</h1>
 <p class="muted">Each Excel row looked up literally in its statement's text.
-Binary relations (AttrDeontic / AttrObject / DeonticObject) connect every
-pair of literal spans on the same row — no deontic trigger required.</p>
+Binary relations ({relation_names}) connect related literal spans on the
+same row.</p>
 
 <h2>Match tiers per role</h2>
 <p class="muted small">verbatim = span text matches the Excel cell up to whitespace.
 fuzzy = required case / Spanish-accent folding (e.g. <code>amoniaco → amoníaco</code>).
+partial = only fragments found: the explicit part of a bracketed cell, or some pieces of an [AND]/[OR]/; cell.
 no match = bracketed/implicit cell, or value not present in the statement at all.</p>
 <div class="literacy">{literacy_cards}</div>
 
@@ -623,12 +622,7 @@ no match = bracketed/implicit cell, or value not present in the statement at all
 <div class="filter-bar">
   <strong>Roles:</strong>
   <div class="filter-group">
-    <label><input type="checkbox" class="role-toggle" data-role="attribute" checked>
-      Attribute</label>
-    <label><input type="checkbox" class="role-toggle" data-role="deontic" checked>
-      Deontic</label>
-    <label><input type="checkbox" class="role-toggle" data-role="object" checked>
-      DirectObject</label>
+    {role_toggles}
   </div>
   <span class="sep">|</span>
   <strong>Tiers:</strong>
@@ -637,6 +631,8 @@ no match = bracketed/implicit cell, or value not present in the statement at all
       verbatim</label>
     <label><input type="checkbox" class="tier-toggle" data-tier="fuzzy" checked>
       fuzzy</label>
+    <label><input type="checkbox" class="tier-toggle" data-tier="partial" checked>
+      partial</label>
     <label><input type="checkbox" class="tier-toggle" data-tier="non_literal" checked>
       no match</label>
   </div>
@@ -662,8 +658,8 @@ no match = bracketed/implicit cell, or value not present in the statement at all
 
 <script>
 (function () {{
-  var ROLES   = ["attribute", "deontic", "object"];
-  var TIERS   = ["verbatim", "fuzzy", "non_literal"];
+  var ROLES   = {roles_js};
+  var TIERS   = ["verbatim", "fuzzy", "partial", "non_literal"];
   var SOURCES = ["gold", "pred"];
   var roleBoxes = {{}}, tierBoxes = {{}}, sourceBoxes = {{}};
   ROLES.forEach(function (r) {{
@@ -690,7 +686,7 @@ no match = bracketed/implicit cell, or value not present in the statement at all
       }});
     }});
     // Tier filter (only applies to gold spans — predictions don't have a tier).
-    ["verbatim", "fuzzy"].forEach(function (t) {{
+    ["verbatim", "fuzzy", "partial"].forEach(function (t) {{
       document.querySelectorAll('.passage .ann-tier-' + t).forEach(function (el) {{
         el.classList.toggle('hidden-tier', !tierOn[t]);
       }});
@@ -707,7 +703,7 @@ no match = bracketed/implicit cell, or value not present in the statement at all
       card.querySelectorAll('.row-grid > .row').forEach(function (row) {{
         var role = row.getAttribute('data-role');
         var tier = (row.querySelector('.tier-badge') || {{}}).className || '';
-        var tierClass = (tier.match(/tier-(verbatim|fuzzy|non_literal)/) || [,""])[1];
+        var tierClass = (tier.match(/tier-(verbatim|fuzzy|partial|non_literal)/) || [,""])[1];
         var show = roleOn[role] && (!tierClass || tierOn[tierClass]);
         row.style.display = show ? "" : "none";
         if (show) visibleSpans++;
@@ -733,7 +729,8 @@ def _literacy_card(role_info):
     with_val = role_info["with_value"]
     verb_pct = int(round(role_info["verbatim_ratio"]    * 100))
     fuzz_pct = int(round(role_info["fuzzy_ratio"]       * 100))
-    nolit_pct = max(0, 100 - verb_pct - fuzz_pct) if with_val else 0
+    part_pct = int(round(role_info.get("partial_ratio", 0) * 100))
+    nolit_pct = max(0, 100 - verb_pct - fuzz_pct - part_pct) if with_val else 0
     head_ratio = (f"{role_info['non_literal_ratio']:.1%} no match"
                   if with_val else "n/a")
     return (
@@ -744,17 +741,20 @@ def _literacy_card(role_info):
         f'</div>'
         f'<div class="lit-sub">'
         f'{role_info["verbatim"]} verbatim · {role_info["fuzzy"]} fuzzy · '
+        f'{role_info.get("partial", 0)} partial · '
         f'{role_info["non_literal"]} no match '
         f'(de {with_val} celdas con valor; {role_info["empty"]} vacías)'
         f'</div>'
         f'<span class="lit-bar">'
         f'<span class="seg-verbatim"    style="width:{verb_pct}%"></span>'
         f'<span class="seg-fuzzy"       style="width:{fuzz_pct}%"></span>'
+        f'<span class="seg-partial"     style="width:{part_pct}%"></span>'
         f'<span class="seg-non_literal" style="width:{nolit_pct}%"></span>'
         f'</span>'
         f'<div class="lit-breakdown">'
         f'<span class="seg"><span class="dot" style="background:#7fb286"></span>verbatim</span>'
         f'<span class="seg"><span class="dot" style="background:#e2c477"></span>fuzzy</span>'
+        f'<span class="seg"><span class="dot" style="background:#8fb3d9"></span>partial</span>'
         f'<span class="seg"><span class="dot" style="background:#d08b8b"></span>no match</span>'
         f'</div>'
         f'</div>'
@@ -768,8 +768,8 @@ def main():
                          f"auto-detects {DEFAULT_PRED_ANN}.")
     args = ap.parse_args()
 
-    terms, _ = parse_ann(TRIPLES_ANN_PATH)
-    with open(TRIPLES_JSONL_PATH, encoding="utf-8") as f:
+    terms, _ = parse_ann(IG_ANN_PATH)
+    with open(IG_JSONL_PATH, encoding="utf-8") as f:
         rows = [json.loads(line) for line in f]
     with open(LITERACY_JSON_PATH, encoding="utf-8") as f:
         literacy = json.load(f)
@@ -796,16 +796,12 @@ def main():
 
     tid_to_stmt, tid_to_tier = {}, {}
     for row in rows:
-        for key, tier_key in (
-            ("attribute_tid", "attribute_tier"),
-            ("deontic_tid",   "deontic_tier"),
-            ("object_tid",    "object_tier"),
-        ):
-            if row[key]:
-                tid_to_stmt[row[key]] = row["statement_no"]
-                tid_to_tier[row[key]] = row[tier_key]
+        for info in row["roles"].values():
+            for sp in info["spans"]:
+                tid_to_stmt.setdefault(sp["tid"], row["statement_no"])
+                tid_to_tier[sp["tid"]] = info["tier"]
 
-    raw_text = TRIPLES_TXT_PATH.read_text(encoding="utf-8")
+    raw_text = IG_TXT_PATH.read_text(encoding="utf-8")
     text, offset = slice_from_chapter_iii(raw_text)
 
     rows_visible = [r for r in rows if r["status"] != "all_cells_empty"]
@@ -819,8 +815,14 @@ def main():
     )
     literacy_cards = "".join(
         _literacy_card(literacy["roles"][role])
-        for role in ("attribute", "deontic", "object")
+        for role in (r.key for r in ROLES)
     )
+    role_toggles = "".join(
+        f'<label><input type="checkbox" class="role-toggle" data-role="{r.key}" checked> '
+        f'{r.label}</label>'
+        for r in ROLES
+    )
+    roles_js = json.dumps([r.key for r in ROLES])
 
     # Count visible gold spans in the sliced passage (what's actually overlaid).
     n_gold = sum(1 for t in terms.values()
@@ -830,6 +832,9 @@ def main():
     TRIPLES_VIZ_HTML_PATH.write_text(
         HTML_SHELL.format(
             literacy_cards=literacy_cards,
+            relation_names=" / ".join(RELATION_PAIR),
+            role_toggles=role_toggles,
+            roles_js=roles_js,
             legend=legend,
             cards=cards,
             passage=passage,
