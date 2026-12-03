@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Pipeline Excel → brat — clasificacion-legal</title>
+<style>
+  @page { size: A4; margin: 16mm 16mm; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    font-family: -apple-system, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+    font-size: 10pt; line-height: 1.4; color: #111; margin: 0;
+  }
+  h1 { font-size: 16pt; margin: 0 0 2pt; }
+  h2 { font-size: 11.5pt; margin: 14pt 0 4pt; padding-bottom: 2pt; border-bottom: 1px solid #bbb; }
+  h3 { font-size: 10.5pt; margin: 8pt 0 2pt; color: #222; }
+  .meta { color: #666; font-size: 9pt; margin: 0 0 10pt; }
+  code, pre { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 9pt; }
+  code { background: #f1f1f1; padding: 0 3px; border-radius: 2px; }
+  pre {
+    background: #f6f6f6; border: 1px solid #e0e0e0; border-radius: 3px;
+    padding: 8px 10px; margin: 4pt 0; white-space: pre; line-height: 1.3;
+  }
+  table { border-collapse: collapse; width: 100%; margin: 4pt 0 8pt; font-size: 9pt; }
+  th, td { border: 1px solid #d0d0d0; padding: 4px 6px; text-align: left; vertical-align: top; }
+  th { background: #f0f0f0; font-weight: 600; }
+  ul, ol { margin: 2pt 0 6pt; padding-left: 18pt; }
+  li { margin: 1pt 0; }
+  .tag { display: inline-block; padding: 0 5px; border-radius: 2px; font-size: 8.5pt; font-weight: 600; }
+  .t-a { background: #e3f2fd; color: #0d47a1; }
+  .t-d { background: #f3e5f5; color: #4a148c; }
+  .t-o { background: #e8f5e9; color: #1b5e20; }
+  .ok { color: #157f3f; font-weight: 600; }
+  .warn { color: #a06500; font-weight: 600; }
+  .bad { color: #a81c1c; font-weight: 600; }
+  .mono { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 9pt; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8pt; }
+  .pb { page-break-before: always; }
+</style>
+</head>
+<body>
+
+<h1>Pipeline Excel → brat standoff</h1>
+<p class="meta">Qué palabras exactas termina escribiendo <code>build_triples.py</code> en <code>triples.ann</code>, y por qué.</p>
+
+<h2>Lo que quieres saber en una línea</h2>
+<p>Por cada fila del Excel, el pipeline intenta <strong>ubicar el string de cada celda E/G/I dentro del párrafo del decreto</strong>. Si lo encuentra, emite una T line con <strong>el substring literal del decreto en esas posiciones</strong> (no el string del Excel). Si no, lo descarta y lo cuenta en reports.</p>
+
+<h2>Los cuatro insumos</h2>
+<table>
+<tr><td><code>inputs/PLAN_INSUMO.xlsx</code></td><td>Hoja <code>DECRETO 31</code>. Header en fila 2, data desde fila 3. Columnas usadas: <strong>Statement No.</strong>, <strong>Raw Statement</strong>, <strong>Attribute</strong> (E), <strong>Deontic</strong> (G), <strong>Direct Object (Content)</strong> (I).</td></tr>
+<tr><td><code>inputs/leychile_raw.xml</code></td><td>Export oficial del DS 31/24.</td></tr>
+<tr><td><code>statements/data/document.txt</code></td><td>Texto plano reconstruido del XML. Fuente única de offsets.</td></tr>
+<tr><td><code>inputs/Notas guia_IG2_DS31....pdf</code></td><td>No la lee el pipeline. La respetó el coder al llenar el Excel.</td></tr>
+</table>
+
+<h2>Flujo</h2>
+<pre>leychile_raw.xml ──► document_extractor.build_document_text() ──► document.txt
+PLAN_INSUMO.xlsx ──► excel_to_json.extract_statements()         ──► [stmts]
+                                                                     │
+ brat_io.load_document_text()  ─── reconstruye y compara ===     document.txt
+                                                                     │
+ compute_statement_spans()  ────── span (start,end) por statement ◄──┘
+                                                                     │
+ extract_row()  ──────────────────  por celda: verbatim|fuzzy|non_literal
+                                                                     │
+ collect_entities_and_relations()  T ids por label, R ids por par en la fila
+                                                                     │
+ write_outputs()  ────────────────  triples.ann + triples.txt + triples.jsonl
+                                    + reports/join.csv + edge_cases.csv
+                                    + reports/literacy.json</pre>
+
+<h2>Qué saca <code>excel_to_json</code> de cada fila</h2>
+<pre>{
+  stmt_no:          int (col. Statement No.)
+  raw_statement:    str(celda Raw Statement)      ← se usa para localizar el párrafo
+  attribute:        str (col. E) o None
+  deontic:          str (col. G) o None            ← el canónico; puede venir "[deberá]"
+  direct_object:    str (col. I) o None
+  deontic_surface:  concat de los runs en NEGRITA dentro de Raw Statement, o None
+}</pre>
+<p class="meta">Nota: <code>deontic_surface</code> se extrae pero <strong>no</strong> se usa en <code>build_triples.py</code> (lo usaba el tagger legacy).</p>
+
+<h2>Cómo se localiza el párrafo del statement</h2>
+<p><code>compute_statement_spans()</code> recorre los statements en orden con un cursor. Para cada uno llama <code>find_statement_span(doc, raw_statement, search_from=cursor)</code>:</p>
+<ol>
+<li><code>doc.find(raw_statement, cursor)</code>. Si cae, span = <code>(idx, idx+len)</code>.</li>
+<li>Si no, <code>doc.find(raw_statement)</code> desde el inicio.</li>
+<li>Si no, colapsa whitespace en ambos lados (<code>normalize_with_map</code>: runs de <code>\s</code> → un solo espacio; guarda <code>index_map</code>) y busca sobre eso, primero desde el cursor normalizado, luego desde 0. Traduce el offset normalizado de vuelta con el map.</li>
+</ol>
+<p>Si los 3 intentos fallan, el statement <strong>no tiene span</strong> y ninguna de sus celdas se emite. El cursor avanza al <code>end</code> del hit tras cada éxito (orden del Excel ≈ orden del documento).</p>
+
+<h2>Cómo decide literal vs. no-literal por celda</h2>
+<p><code>extract_row()</code>, para cada rol en orden <code>[attribute, deontic, object]</code>:</p>
+<pre>value = celda normalizada (runs de whitespace colapsados, strip)
+
+if value is None                   → non_literal   "empty cell"
+if stmt_span is None               → non_literal   "statement span not found"
+if "[" in value                    → non_literal   "bracketed (implicit) Excel value"
+hit = find_literal(doc, stmt_span, value)
+if hit is None                     → non_literal   "not found even after folding"
+else                               → literal       tier = verbatim | fuzzy</pre>
+
+<h3>Qué hace <code>find_literal</code></h3>
+<p>Se restringe a <code>doc_text[stmt_span.start : stmt_span.end]</code> (solo mira dentro del párrafo) y llama <code>find_diacritic_insensitive(substr, value)</code>:</p>
+<ol>
+<li>Colapsa whitespace en <em>value</em> y en <em>substr</em> (guarda map hacia offsets originales).</li>
+<li>Aplica NFD y descarta <em>combining marks</em>, luego <code>lower()</code>, en ambos (guarda un segundo map).</li>
+<li>Busca el <em>needle</em> plegado en el <em>haystack</em> plegado con <code>str.find</code>.</li>
+<li>Compone los dos maps y devuelve <code>(start_original, end_original, doc_text[start_original:end_original])</code>.</li>
+</ol>
+<p><code>reject_multiline</code> descarta el match si el substring devuelto contiene <code>\n</code> o <code>\r</code> (brat no permite spans multi-línea).</p>
+
+<h3>Verbatim vs. fuzzy</h3>
+<p>Una vez hay hit, <code>_match_tier</code> compara el value del Excel (whitespace-colapsado) contra el texto <em>matched</em> del documento (whitespace-colapsado):</p>
+<ul>
+<li><span class="ok">verbatim</span>: iguales. Diferían solo en whitespace.</li>
+<li><span class="warn">fuzzy</span>: distintos. Hizo falta el plegado de mayúsculas o diacríticos para encajar.</li>
+</ul>
+
+<h2>Qué palabra exactamente queda en la T line</h2>
+<p>El texto de la T line es <strong>siempre <code>doc_text[start:end]</code></strong>, no el valor del Excel. Es decir: conserva la capitalización, las tildes y el whitespace interno <em>del decreto</em>. El Excel solo sirvió como consulta.</p>
+
+<h3>Ejemplos</h3>
+<table>
+<thead><tr><th>Excel (celda)</th><th>Párrafo del decreto</th><th>Tier</th><th>Texto en la T line</th></tr></thead>
+<tbody>
+<tr><td class="mono">amoniaco</td><td class="mono">…emite amoníaco a la atmósfera…</td><td><span class="warn">fuzzy</span></td><td class="mono">amoníaco</td></tr>
+<tr><td class="mono">Buses</td><td class="mono">…los buses del sistema…</td><td><span class="warn">fuzzy</span></td><td class="mono">buses</td></tr>
+<tr><td class="mono">deberán contar con filtro</td><td class="mono">… deberán contar con filtro …</td><td><span class="ok">verbatim</span></td><td class="mono">deberán contar con filtro</td></tr>
+<tr><td class="mono">[Titulares de] Buses</td><td>— (tiene <code>[</code>)</td><td><span class="bad">non_literal</span></td><td>— no se emite</td></tr>
+<tr><td class="mono">cumplir con la normativa</td><td>no aparece como tal</td><td><span class="bad">non_literal</span></td><td>— no se emite</td></tr>
+</tbody>
+</table>
+
+<h2>Cómo se arman los IDs de brat</h2>
+<h3>T lines</h3>
+<p>Pasada en este orden exacto: <strong>todos los Attribute en orden de statement</strong>, luego <strong>todos los Deontic</strong>, luego <strong>todos los DirectObject</strong>. IDs consecutivos desde <code>T1</code>. Formato:</p>
+<pre>T{n}\t{Label} {start} {end}\t{doc_text[start:end]}</pre>
+
+<h3>R lines</h3>
+<p>Por cada statement, itera sobre los pares de roles presentes (orden fijo <code>attribute &lt; deontic &lt; object</code>) y emite todas las combinaciones:</p>
+<table>
+<thead><tr><th>Par</th><th>Label</th><th>Arg1</th><th>Arg2</th></tr></thead>
+<tbody>
+<tr><td>attr + deontic</td><td><code>AttrDeontic</code></td><td>T del Attribute</td><td>T del Deontic</td></tr>
+<tr><td>attr + object</td><td><code>AttrObject</code></td><td>T del Attribute</td><td>T del DirectObject</td></tr>
+<tr><td>deontic + object</td><td><code>DeonticObject</code></td><td>T del Deontic</td><td>T del DirectObject</td></tr>
+</tbody>
+</table>
+<pre>R{n}\t{Label} Arg1:T{a} Arg2:T{b}</pre>
+<p>No hay eventos, ni trigger, ni nested. Si solo hay un rol literal en la fila, no hay R lines; igual queda la T.</p>
+
+<h2>Outputs</h2>
+<h3><code>statements/data/</code></h3>
+<table>
+<tr><td><code>triples.ann</code></td><td>Las T lines, luego las R lines. Es lo que importas a INCEPTION vía <code>brat_to_tsv.py</code>.</td></tr>
+<tr><td><code>triples.txt</code></td><td>Copia byte-a-byte de <code>document.txt</code> (brat exige <code>.txt</code> al lado del <code>.ann</code>).</td></tr>
+<tr><td><code>triples.jsonl</code></td><td>Una línea por fila del Excel: valor, literal/tier/reason/span/T id por rol + lista de R ids. Es el sidecar para auditar.</td></tr>
+</table>
+
+<h3><code>statements/reports/</code></h3>
+<table>
+<tr><td><code>join.csv</code></td><td>Tabla por statement: status, # roles literales, # relaciones, y por rol excel/literal/tid/text/reason. El primero que miras.</td></tr>
+<tr><td><code>edge_cases.csv</code></td><td>Flags <code>empty_cell</code>, <code>non_literal</code>, <code>multi_value</code> (celda con <code>;</code>, newline, <code>[AND]</code>/<code>[OR]</code> — <strong>no se parte</strong>, se anota como un solo span si cae).</td></tr>
+<tr><td><code>literacy.json</code></td><td>Conteos agregados: verbatim/fuzzy/non_literal/empty por rol; AttrDeontic/AttrObject/DeonticObject por relación; statuses (<code>complete</code>, <code>pair</code>, <code>single</code>, <code>no_literal_span</code>, <code>all_cells_empty</code>).</td></tr>
+<tr><td><code>summary.md</code>, <code>validation.json</code></td><td>El validador chequea offsets, texto coincide con <code>doc_text[start:end]</code>, ids consecutivos, args de R lines válidos y en la misma fila, consistencia con el jsonl. Sale ≠0 si algo falla.</td></tr>
+</table>
+
+<h2>Números del último run</h2>
+<table>
+<thead><tr><th>Rol</th><th>verbatim</th><th>fuzzy</th><th>non_literal</th><th>empty</th><th>%&nbsp;no-literal (de las con valor)</th></tr></thead>
+<tbody>
+<tr><td><span class="tag t-a">Attribute</span></td><td>106</td><td>10</td><td>207</td><td>42</td><td class="warn">64%</td></tr>
+<tr><td><span class="tag t-d">Deontic</span></td><td>103</td><td>3</td><td>217</td><td>42</td><td class="warn">67%</td></tr>
+<tr><td><span class="tag t-o">DirectObject</span></td><td>90</td><td>23</td><td>209</td><td>43</td><td class="warn">65%</td></tr>
+</tbody>
+</table>
+<p>Relaciones: <code>AttrDeontic</code>=38, <code>AttrObject</code>=46, <code>DeonticObject</code>=54. Status: complete=18, pair=84, single=113, no_literal_span=108, all_cells_empty=42.</p>
+
+<h2>Cómo correrlo</h2>
+<pre>cd /Users/igufumin/Documents/clasificacion-legal
+venv/bin/python statements/scripts/build_triples.py
+venv/bin/python statements/scripts/validate_report.py
+venv/bin/python visualization/visualize_triples.py
+
+# preparar INCEPTION:
+cp statements/data/triples.ann inception_import/document.ann
+cp statements/data/triples.txt inception_import/document.txt
+venv/bin/python inception_import/brat_to_tsv.py   # → inception_import/document.tsv</pre>
+
+<h2>Dónde está cada cosa en el código</h2>
+<table>
+<tr><td>Extracción del texto</td><td><code>statements/scripts/document_extractor.py</code> · <code>build_document_text()</code></td></tr>
+<tr><td>Lectura del Excel</td><td><code>statements/scripts/excel_to_json.py</code> · <code>extract_statements()</code></td></tr>
+<tr><td>Localizar párrafo</td><td><code>statements/scripts/tag_attribute.py</code> · <code>find_statement_span()</code></td></tr>
+<tr><td>Match literal con plegado</td><td><code>statements/scripts/matching.py</code> · <code>find_diacritic_insensitive()</code>, <code>normalize_with_map()</code>, <code>strip_diacritics_with_map()</code></td></tr>
+<tr><td>Decisión por celda</td><td><code>statements/scripts/build_triples.py</code> · <code>extract_row()</code>, <code>find_literal()</code>, <code>_match_tier()</code></td></tr>
+<tr><td>T/R y escritura</td><td><code>build_triples.py</code> · <code>collect_entities_and_relations()</code>, <code>write_outputs()</code></td></tr>
+<tr><td>Validación</td><td><code>statements/scripts/validate_report.py</code></td></tr>
+<tr><td>brat → WebAnno TSV v3.3</td><td><code>inception_import/brat_to_tsv.py</code></td></tr>
+</table>
+
+</body>
+</html>
